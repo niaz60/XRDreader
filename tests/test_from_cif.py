@@ -288,3 +288,70 @@ def test_derived_number_reads_back_as_derived(tmp_path):
     doc, _ = _round_trip(TWO_FIGS, tmp_path)
     (e,) = doc["figures"][0]["xrd_metadata"]["space_group_number"]
     assert e["value"] == "189" and e["derived"]
+
+
+def test_preparation_steps_read_back_one_per_step(tmp_path):
+    steps = {"pdf": "x.pdf", "title": "t", "figures": [
+        {"figure_number": 1, "page": 1, "caption": "XRD of the film",
+         "xrd_metadata": {"synthesis_temperature": [
+             _v("300", "dried at 300 °C", "°C", note="drying"),
+             _v("500", "annealed at 500 °C", "°C", note="annealing")]}}]}  # fmt: skip
+    doc, log = _round_trip(steps, tmp_path)
+    got = doc["figures"][0]["xrd_metadata"]["synthesis_temperature"]
+    assert [(e["value"], e["unit"], e["note"]) for e in got] == [
+        ("300", "°C", "drying"), ("500", "°C", "annealing")]  # fmt: skip
+    # the specimen / sample IDs are links, not values
+    assert not log["cif_unmapped"]
+
+
+def test_same_figure_number_twice_stays_two_figures(tmp_path):
+    twice = {"pdf": "x.pdf", "title": "t", "figures": [
+        {"figure_number": 2, "page": 4, "material": "ZnO", "xrd_metadata": {}},
+        {"figure_number": 2, "page": 4, "material": "NiO", "xrd_metadata": {}}]}  # fmt: skip
+    doc, _ = _round_trip(twice, tmp_path)
+    assert [f["material"] for f in doc["figures"]] == ["ZnO", "NiO"]
+
+
+def test_curve_blocks_join_their_figure(tmp_path):
+    curves = {"pdf": "x.pdf", "title": "t", "figures": [
+        {"figure_number": 3, "page": 1,
+         "caption": "XRD of films calcined at 500 and 600 °C",
+         "xrd_metadata": {"synthesis_temperature": [
+             _v("500", "q", "°C"), _v("600", "q", "°C")]}}]}  # fmt: skip
+    doc, _ = _round_trip(curves, tmp_path)
+    (fig,) = doc["figures"]
+    got = fig["xrd_metadata"]["synthesis_temperature"]
+    # the paper's own form comes back, not the CIF's kelvin
+    assert sorted((e["value"], e["unit"]) for e in got) == [
+        ("500", "°C"), ("600", "°C")]  # fmt: skip
+
+
+def test_paper_wording_and_greek_letters_come_back(tmp_path):
+    final = {"pdf": r"C:\some\folder\x.pdf", "title": "Stabilizing the ζ–Cu10Sn3 phase",
+             "figures": [{"figure_number": 1, "page": 1, "xrd_metadata": {
+                 "chemical_formula": [_v("Np2O5", "Np2O5 crystallizes")],
+                 "space_group": [_v("P2/c", "space group P2/c")],
+                 "measurement_temperature": [_v("30", "at 30 °C", "°C")]}}]}  # fmt: skip
+    doc, _ = _round_trip(final, tmp_path)
+    m = doc["figures"][0]["xrd_metadata"]
+    assert m["chemical_formula"][0]["value"] == "Np2O5"
+    assert m["space_group"][0]["value"] == "P2/c"
+    t = m["measurement_temperature"][0]
+    assert (t["value"], t["unit"], t["evidence_span"]) == ("30", "°C", "at 30 °C")
+    assert "ζ" in doc["title"]
+
+
+def test_second_round_trip_gives_the_same_cif(tmp_path):
+    from diffai.xrdreader.schema.convert_legacy import convert_document
+    from diffai.xrdreader.schema.from_cif import cif_to_documents
+    from diffai.xrdreader.schema.to_cif import document_to_cif
+
+    def again(path):
+        ((doc, _),) = cif_to_documents(path)
+        text = document_to_cif(convert_document(doc))
+        path.write_text(text, encoding="utf-8")
+        return [x for x in text.splitlines() if "creation_date" not in x]
+
+    f = tmp_path / "x.cif"
+    f.write_text(document_to_cif(convert_document(TWO_FIGS)), encoding="utf-8")
+    assert again(f) == again(f)

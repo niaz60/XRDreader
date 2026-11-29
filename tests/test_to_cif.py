@@ -122,8 +122,9 @@ def test_one_pattern_block_per_measurement_temperature():
     ]
     temps = re.findall(r"^_diffrn.ambient_temperature\s+(\S+)", cif, re.M)
     assert temps == ["100", "320"]
+    # the figure as a whole (its phases, legend) + one block per curve
     ids = re.findall(r"^_diffrn.id\s+(\S+)", cif, re.M)
-    assert len(set(ids)) == 2
+    assert ids == ["T_test_fig2_D", "T_test_fig2_100K_D", "T_test_fig2_320K_D"]
     assert check_names(cif) == []
 
 
@@ -315,3 +316,26 @@ def test_pipeline_run_uses_its_step2_file_for_evidence(tmp_path):
         tmp_path / "out" / "results" / "p" / "XRDreader_per_paper.cif"
     ).read_text(encoding="utf-8")
     assert "refined with GSAS-II" in cif
+
+
+def test_paper_code_is_short_and_unique():
+    from diffai.xrdreader.schema.to_cif import _paper_code
+
+    long = {
+        "xrdreader": {
+            "title": "International Journal of Modelling & Applied Science",
+            "doi": "10.1/x",
+        }
+    }
+    other = {
+        "xrdreader": {
+            "title": "International Journal of Modelling & Applied Science",
+            "doi": "10.1/y",
+        }
+    }
+    code = _paper_code(long)
+    assert re.fullmatch(r"International_[0-9a-f]{6}", code), code
+    assert code != _paper_code(other)  # same title, other paper
+    assert (
+        _paper_code({"xrdreader": {"title": "T test"}}) == "T_test"
+    )  # short: unchanged

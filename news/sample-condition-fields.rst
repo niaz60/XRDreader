@@ -337,6 +337,20 @@
 * Pattern blocks with sample items carry the pdCIF links
   ``_pd_diffractogram.spec_id`` -> ``_pd_spec.id`` and ``_pd_spec.prep_id`` ->
   ``_pd_prep.id``.
+* A figure split into curves (several measurement or preparation
+  temperatures) is written as one block for the figure as a whole, with its
+  phases, peaks and legend, and one block per curve with only that curve's
+  values and the shared setup. Phases and peaks are no longer copied into
+  every curve block: the record gives them for the figure, not per curve.
+
+* CIF reader (``from_cif``): reads ``_pd_prep.conditions`` back as one
+  preparation temperature per step, skips the specimen/sample IDs, keeps two
+  records of the same figure apart, and joins curve blocks to their figure
+  through the new ``_xrdreader_figure.curve_of`` item.
+
+* CIF writer: all Greek letters are written with their CIF codes (ζ, η, χ, ψ
+  were dropped before). CIF reader: the paper's wording and quote of every
+  value come back, so CIF -> JSON -> CIF gives the same file again.
 
 **Security:**
 

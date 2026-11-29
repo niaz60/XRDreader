@@ -110,6 +110,22 @@ _type.contents                Text
 _description.text             'Material shown in the figure, as reported.'
 save_
 
+save_xrdreader_figure.curve_of
+_definition.id                '_xrdreader_figure.curve_of'
+_alias.definition_id          '_xrdreader_figure_curve_of'
+_name.category_id             xrdreader_figure
+_name.object_id               'curve_of'
+_type.purpose                 Link
+_type.source                  Assigned
+_type.container               Single
+_type.contents                Code
+_description.text
+;
+    Block code of the figure this pattern is one curve of. The phases,
+    peaks and legend of the figure are given in that block.
+;
+save_
+
 save_XRDREADER_SAMPLE
 _definition.id                XRDREADER_SAMPLE
 _definition.scope             Category

@@ -39,7 +39,8 @@ from diffai.xrdreader.condition_fields import (
     coerce,
 )
 from diffai.xrdreader.schema import load_cif_fields
-from diffai.xrdreader.schema.to_cif import XRD_CATEGORIES
+from diffai.xrdreader.schema.convert_legacy import _kelvin, formula_sum
+from diffai.xrdreader.schema.to_cif import GREEK, XRD_CATEGORIES
 
 # --------------------------------------------------------------------------
 # a small CIF reader (CIF 1.1 and the CIF 2.0 subset used by data files)
@@ -122,20 +123,13 @@ def parse_cif(text):
 # CIF name -> XRDreader field (Tables 1 and 2, read backwards)
 # --------------------------------------------------------------------------
 
-# CIF markup in values (only what a reader needs: Greek, angstrom, degree)
+# CIF markup in values: angstrom, degree, times, then all Greek letters
 _MARKUP = [
     (r"\%A", "Å"),
     (r"\%", "°"),
-    (r"\a", "α"),
-    (r"\b", "β"),
-    (r"\g", "γ"),
-    (r"\q", "θ"),
-    (r"\l", "λ"),
-    (r"\m", "μ"),
-    (r"\f", "φ"),
-    (r"\w", "ω"),
-    (r"\y", "ψ"),
-    (r"\s", "σ"),
+    (r"\\times", "×"),  # as to_cif writes it
+    (r"\times", "×"),  # before the Greek codes: '\t' is tau
+    *((f"\\{code}", char) for char, code in GREEK.items()),
 ]
 
 
@@ -261,6 +255,10 @@ STRUCTURE = {
     "xrdreader_legend_id",
     "xrdreader_source_evidence_id",
     "xrdreader_other_measurement_id",
+    "pd_diffractogram_spec_id",
+    "pd_spec_id",
+    "pd_spec_prep_id",
+    "pd_prep_id",
 }
 # the database an entry comes from, when the file names its own code
 OWN_CODE = {"_cod_database_code": "COD"}
@@ -277,14 +275,15 @@ class _Block:
         self.paper, self.figure, self.legend = {}, {}, []
         self.other = []  # _xrdreader_other_measurement rows
         self.links = {}
+        self.curve_of = None  # figure block this curve belongs to
         self._read_items()
         self._read_loops()
 
     # -- one value -------------------------------------------------------
-    def put(self, field, value, tag, raw=None):
+    def put(self, field, value, tag, raw=None, note=""):
         ev = f"{self.source}: {tag} {raw if raw is not None else value}"
         if field in CONDITION_FIELDS:
-            entry = {"value": value, "note": "", "evidence": ev}
+            entry = {"value": value, "note": note, "evidence": ev}
             if CONDITION_FIELDS[field][0] == "list":
                 self.values.setdefault(field, []).append(entry)
             else:
@@ -337,6 +336,10 @@ class _Block:
                 self.paper.setdefault("main_material", value)
             elif field == "xrdreader_record_source_file":
                 self.paper["pdf"] = value
+            elif field == "xrdreader_figure_curve_of":
+                self.curve_of = value
+            elif field == "pd_prep_conditions":
+                self._prep_steps(value, tag, raw)
             elif field in FIGURE:
                 self.figure[FIGURE[field]] = (
                     int(value) if value.isdigit() else value
@@ -380,6 +383,23 @@ class _Block:
             }
             self.evidence["lattice_parameters"] = (
                 f"{self.source}: " + ", ".join(f"{t} {v}" for t, v in cell_raw)
+            )
+
+    def _prep_steps(self, text, tag, raw):
+        """'300 °C (drying, 10 min); 500 °C (annealing)': one preparation
+        temperature per step, the bracket as its note. Free text that is
+        not a list of temperatures stays one value."""
+        steps = [s.strip() for s in text.split(";") if s.strip()]
+        parsed = [
+            re.match(r"^(-?[\d.]+\s*(?:°C|K|°F))\s*(?:\((.*)\))?$", s)
+            for s in steps
+        ]
+        if not all(parsed):
+            self.put("synthesis_temperature", text, tag, raw)
+            return
+        for m in parsed:
+            self.put(
+                "synthesis_temperature", m.group(1), tag, raw, m.group(2) or ""
             )
 
     # -- loops -----------------------------------------------------------
@@ -606,25 +626,109 @@ def _paper_quotes(rows):
     return out
 
 
-def _with_paper_quote(entry, field, quotes):
-    """An XRDreader CIF keeps the paper's quote and whether a value was
-    derived (_xrdreader_source_evidence): use them instead of the CIF item
-    reference, when the item and value match one row."""
-    m = re.search(r":\s*(_[\w.\-\[\]]+)", entry.get("evidence_span") or "")
-    rows = quotes.get(_tag_key(m.group(1))) if m else None
-    if not rows:
-        return entry
+# -- the paper's wording and quote, back from _xrdreader_source_evidence --
+# A CIF holds the standard form of a value (303.15 K, 'Np2 O5', 'P 2/c');
+# an XRDreader CIF also keeps, per value, the paper's form ('30 °C (room
+# temperature)'), its quote and whether it was derived. They are put back
+# so that CIF -> JSON -> CIF gives the same file.
+
+_TEMPERATURES = ("measurement_temperature", "synthesis_temperature")
+
+
+def _split_reported(text):
+    """'30 °C (room temperature (Fig. 3))' -> ('30 °C', 'room temperature
+    (Fig. 3)'); to_cif writes a value as reported as 'value (note)'."""
+    text = str(text or "").strip()
+    i = text.find(" (")
+    if i > 0 and text.endswith(")"):
+        return text[:i].strip(), text[i + 2 : -1].strip()
+    return text, ""
+
+
+def _key(text):
+    # 'Co-Kα' = 'Co Kα', 'P2/c' = 'P 2/c', 'thin films' = 'thin film'
+    return re.sub(r"[\W_]+", "", str(text).lower()).removesuffix("s")
+
+
+def _same_value(entry, field, reported):
+    """Is 'reported' (the paper's form) the value of this entry?"""
+    val = str(entry.get("value"))
+    unit = str(entry.get("unit") or "")
+    if _key(reported) in (_key(val), _key(f"{val} {unit}")):
+        return True
+    if field in _TEMPERATURES:  # compared in K
+        k = _kelvin(f"{val} {unit}")
+        return k is not None and k == _kelvin(reported.replace("°c", "°C"))
+    if field == "sample_form" and val == "other":
+        return True  # a form not in the list ('crystal') is written 'other'
+    if field == "chemical_formula":  # '(ZnO)0.5 (ZrO2)0.5' = 'O1.5 Zn0.5 Zr0.5'
+        try:
+            return _key(formula_sum(reported) or "") == _key(val)
+        except Exception:  # not a formula
+            return False
+    return False
+
+
+def _first_value(entry):
+    # a lattice is matched by its first length
+    val = entry.get("value")
+    if isinstance(val, dict) and val:
+        val = next(iter(val.values())).get("value")
+    return str(val)
+
+
+def _source_row(entry, field, quotes):
+    """The one evidence row of this value, or None."""
+    ev = entry.get("evidence_span") or ""
+    m = re.search(r":\s*(_[\w.\-\[\]]+)", ev)
+    if not m:
+        return None
+    tag = _tag_key(m.group(1))
+    rows = quotes.get(tag)
+    if not rows and " loop " in ev:
+        # '_diffrn_radiation_wavelength loop 0.71073': rows of that table
+        rows = [r for k, v in quotes.items() if k.startswith(tag) for r in v]
+    # a split figure repeats its rows in every curve block: keep one each
+    rows = list(
+        {
+            (r.get("as_reported"), r.get("quote"), r.get("derived")): r
+            for r in rows or []
+        }.values()
+    )
     if len(rows) > 1:
-        rows = [
+        # the row reported as this value; 'ZnO' is in 'Na-ZnO' too, so an
+        # exact match wins over a substring
+        same = [
             r
             for r in rows
-            if str(entry.get("value")) in str(r.get("as_reported") or "")
+            if _same_value(entry, field, _split_reported(r["as_reported"])[0])
         ]
-    if len(rows) != 1:
+        val = _first_value(entry)
+        rows = same or [
+            r for r in rows if val in str(r.get("as_reported") or "")
+        ]
+    return rows[0] if len(rows) == 1 else None
+
+
+def _with_paper_quote(entry, field, quotes):
+    """Quote, wording, note and 'derived' of the paper, when the CIF has
+    them for this value."""
+    r = _source_row(entry, field, quotes)
+    if r is None:
         return entry
-    r = rows[0]
     if r.get("quote"):
         entry["evidence_span"] = r["quote"]
+    reported, note = _split_reported(r.get("as_reported"))
+    if _same_value(entry, field, reported):
+        if field in _TEMPERATURES:
+            # '30 °C', not the CIF's 303.15 K
+            num = re.match(r"^(-?[\d.]+(?:\(\d+\))?)\s*([^\d\s-].*)$", reported)
+            if num:
+                entry["value"], entry["unit"] = num.group(1), num.group(2)
+        elif not entry.get("unit") and isinstance(entry.get("value"), str):
+            entry["value"] = reported  # 'Np2O5', 'P2/c'
+        if note and not entry.get("note"):
+            entry["note"] = note
     if str(r.get("derived") or "").lower() == "yes":
         entry["derived"] = True
         if field == "space_group_number" and not entry.get("note"):
@@ -643,7 +747,7 @@ def _to_v2(values, evidence, as_reported=None):
         ev = evidence.get(k) if isinstance(evidence.get(k), str) else ""
         if k == "lattice_parameters":
             out[k] = [
-                o
+                _with_paper_quote(o, k, quotes)
                 for phase, p in v
                 for o in coerce(k, {"value": p, "note": phase or ""}, ev)
             ]
@@ -662,6 +766,11 @@ def _to_v2(values, evidence, as_reported=None):
     return out
 
 
+# curve blocks of files written before _xrdreader_figure.curve_of existed
+# ("Paper_fig3_300K", "Paper_fig3_prep773_15K")
+_CURVE_SUFFIX = re.compile(r"_(?:prep)?\d+(?:_\d+)?K(?:_\d+)?$")
+
+
 def _document(blocks, source):
     """XRDreader document + import log from the blocks of one file.
 
@@ -677,14 +786,20 @@ def _document(blocks, source):
         "cif_unmapped": {},
     }
     figures, by_diffrn = {}, {}
+    names = {b.b["name"] for b in blocks}
     for blk in blocks:
         for k, v in blk.paper.items():
             doc[k] = doc[k] or v
         if blk.figure.get("figure_number") is not None:
             num = blk.figure["figure_number"]
-            # 'Fig. 1' and 'Extended Data Fig. 1' share a number: the page
-            # tells them apart (one figure per pattern block otherwise)
-            key = blk.fig_key = (num, blk.figure.get("page"))
+            # one figure per pattern block; a curve block joins its figure
+            # (curve_of; older files: the name with a temperature suffix,
+            # 'Paper_fig3_300K')
+            name = blk.b["name"]
+            base = _CURVE_SUFFIX.sub("", name)
+            key = blk.fig_key = blk.curve_of or (
+                base if base in names else name
+            )
             fig = figures.setdefault(
                 key,
                 {
@@ -786,6 +901,7 @@ def main(argv=None):
         return 1
     pairs = cif_to_documents(argv[0])
     out = Path(argv[1])
+    out.parent.mkdir(parents=True, exist_ok=True)
     for i, (doc, log) in enumerate(pairs):
         stem = out.stem if len(pairs) == 1 else f"{out.stem}_{i + 1}"
         target = out.with_name(stem + out.suffix)

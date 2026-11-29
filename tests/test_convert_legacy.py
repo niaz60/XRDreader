@@ -1740,3 +1740,30 @@ def test_two_paper_level_instruments_get_their_own_measurement_blocks():
         r"^_diffrn_measurement\.device_make\s+'Bruker D8 Discover'", cif, re.M
     )
     assert not re.search(r"_pd_diffractogram\.diffrn_id\s+\S+_doc_D\d", cif)
+
+
+def test_split_figure_keeps_phases_in_one_figure_block():
+    """Samples at 500 and 600 °C in one figure with phases ZnO and ZrO2:
+    the phases belong to the figure, not to each curve."""
+    from diffai.xrdreader.schema.convert_legacy import convert_document
+    from diffai.xrdreader.schema.to_cif import document_to_cif
+
+    def E(v, unit="", note=None):
+        return {"value": v, "unit": unit, "note": note, "evidence_span": "q"}
+
+    final = {"title": "T", "figures": [{
+        "figure_number": 3, "page": 1,
+        "caption": "XRD of films calcined at 500 and 600 °C",
+        "xrd_metadata": {"synthesis_temperature": [E("500", "°C"), E("600", "°C")],
+                         "reported_phases": [E("ZnO"), E("ZrO2")]}}]}  # fmt: skip
+    cif = document_to_cif(convert_document(final))
+    blocks = re.findall(r"^data_(\S+)$", cif, re.M)
+    assert blocks == ["T", "T_fig3", "T_fig3_P1", "T_fig3_P2",
+                      "T_fig3_prep773_15K", "T_fig3_prep873_15K"]  # fmt: skip
+    # the phases point to the figure block's measurement
+    assert set(re.findall(r"^_structure\.diffrn_id\s+(\S+)", cif, re.M)) == {"T_fig3_D"}
+    # each curve block has its own temperature and no phase
+    curves = cif.split("data_T_fig3_prep")[1:]
+    assert [re.search(r"_pd_prep\.temperature\s+(\S+)", c).group(1) for c in curves] == [
+        "773.15", "873.15"]  # fmt: skip
+    assert "_pd_prep.temperature" not in cif.split("data_T_fig3_P1")[0].split("data_T_fig3\n")[1]

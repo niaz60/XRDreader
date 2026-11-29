@@ -39,6 +39,7 @@ programs that only read those (e.g. checkCIF). Items that exist only in
 the DDLm dictionaries keep their DDLm name in the copy.
 """
 
+import hashlib
 import json
 import re
 import sys
@@ -57,7 +58,6 @@ NOT_WRITTEN_NAME = "XRDreader_not_written.json"  # log next to the CIF
 OUT_NAME = (
     "XRDreader_per_paper.cif"  # whole paper: linked blocks (pdCIF layout)
 )
-PATTERN_CATEGORIES = ("diffrn", "pd_meas", "pd_proc", "computing", "pd_peak")
 # order of the single-valued items in each block
 PHASE_ORDER = (
     "pd_phase_name", "chemical_formula_sum", "chemical_formula_weight",
@@ -93,7 +93,7 @@ DDL1_OVERRIDE = {"diffrn_radiation_wavelength_type": "_diffrn_radiation_type"}
 XRDREADER_DIC = ("cif_xrdreader.dic", "0.3.0")
 XRD_CATEGORIES = {
     "xrdreader_record": ("source_file",),
-    "xrdreader_figure": ("number", "page", "caption", "material"),
+    "xrdreader_figure": ("number", "page", "caption", "material", "curve_of"),
     "xrdreader_sample": ("form",),
     "xrdreader_legend": ("id", "panel", "label", "color", "linestyle"),
     "xrdreader_source_evidence": (
@@ -121,13 +121,17 @@ XRD_ITEMS = {
     for cat, objs in XRD_CATEGORIES.items()
     for obj in objs
 }
-# CIF 1.1 is ASCII: common symbols are written with the CIF markup codes
+# CIF 1.1 is ASCII: Greek letters and common symbols are written with the
+# CIF markup codes (IUCr: \a = alpha, \A = Alpha, ...); the rest is folded
+# to ASCII
+GREEK = dict(zip("αβχδεφγηικλμνοπθρστυωξψζ", "abcdefghiklmnopqrstuwxyz"))
+GREEK.update({k.upper(): v.upper() for k, v in GREEK.items()})
 CIF_MARKUP = {
-    "α": r"\a", "β": r"\b", "γ": r"\g", "δ": r"\d", "ε": r"\e", "θ": r"\q",
-    "λ": r"\l", "μ": r"\m", "µ": r"\m", "σ": r"\s", "φ": r"\f", "ω": r"\w",
-    "Δ": r"\D", "Θ": r"\Q", "Å": r"\%A", "°": r"\%", "×": r"\\times",
+    **{k: "\\" + v for k, v in GREEK.items()},
+    "µ": r"\m",  # micro sign, not Greek mu
+    "Å": r"\%A", "°": r"\%", "℃": r"\%C", "×": r"\\times",
     "±": "+-", "−": "-", "–": "-", "—": "-", "≈": "~", "’": "'", "‘": "'",
-    "“": '"', "”": '"', "·": ".", "℃": r"\%C",
+    "“": '"', "”": '"', "·": ".",
 }  # fmt: skip
 
 
@@ -479,6 +483,7 @@ def _figure_items(b, fig):
         ("page", "page"),
         ("caption", "caption"),
         ("material", "plotted_material"),
+        ("curve_of", "curve_of"),
     ):
         if x.get(key) not in (None, ""):
             b.item(f"xrdreader_figure_{obj}", x[key])
@@ -489,6 +494,12 @@ def _pattern_block(code, fig, diffrn_id, ddl1):
     b.item("pd_diffractogram_id", code)
     b.item("pd_diffractogram_diffrn_id", diffrn_id)
     b.item("diffrn_id", diffrn_id)
+    whole = fig.get("xrdreader", {}).get("curve_of")
+    if whole:
+        b.comment(
+            f"one curve of the figure in block {whole}; its phases, peaks "
+            "and legend are given for the figure as a whole, there"
+        )
     sample = fig.get("sample", {})
     if any(k in sample for k in SAMPLE_ITEMS):
         # pdCIF links: the pattern was collected from a specimen
@@ -586,10 +597,21 @@ def _pattern_items(b, fig, only_phase=None):
                     [r[:2] for r in rows],
                     notes,
                 )
+    # the phase a peak belongs to, by name; peaks of no named phase get none
+    names = {
+        sec["pd_phase_id"]: (sec.get("pd_phase_name") or {}).get("value")
+        for sec in fig.get("phases", [])
+    }
+
+    def peak_note(p):
+        phase = names.get(p[2])
+        reported = f"reported: {p[3]['reported']}"
+        return f"{phase}; {reported}" if phase else reported
+
     b.loop(
         ["pd_peak_id", "pd_peak_2theta_maximum", "pd_peak_width_2theta"],
         [[i, p[0], p[1]] for i, p in enumerate(peaks, 1)],
-        [f"phase {p[2]}; reported: {p[3]['reported']}" for p in peaks],
+        [peak_note(p) for p in peaks],
     )
 
 
@@ -677,28 +699,89 @@ def _split_by_measurement_temperature(fig):
 
 
 def _figure_codes(doc, paper):
-    """(block code, figure) for each figure (one per measurement
-    temperature); codes unique in a file."""
+    """(block code, figure) for every pattern block, codes unique in the
+    file.
+
+    A figure with several curves (temperatures or samples) gives one block
+    for the figure as a whole, with what is only known per figure (phases,
+    peaks, legend), and one block per curve with that curve's own value.
+    Copying the phases into every curve block would claim each curve shows
+    every phase, which the record does not say."""
     seen = set()
+
+    def unique(base):
+        code, k = base, 1
+        while code in seen:
+            k += 1
+            code = f"{base}_{k}"
+        seen.add(code)
+        return code
+
     for whole in doc.get("figures", []):
-        n = whole.get("xrdreader", {}).get("figure_number")
-        for sfx, fig in _split_by_temperature(whole):
-            fcode = base = (
-                f"{paper}_doc"
-                if fig.get("xrdreader", {}).get("document_level")
-                else f"{paper}_fig{_slug(str(n), 10)}"
-            ) + sfx
-            k = 1
-            while fcode in seen:
-                k += 1
-                fcode = f"{base}_{k}"
-            seen.add(fcode)
-            yield fcode, fig
+        x = whole.get("xrdreader", {})
+        base = (
+            f"{paper}_doc"
+            if x.get("document_level")
+            else f"{paper}_fig{_slug(str(x.get('figure_number')), 10)}"
+        )
+        parts = _split_by_temperature(whole)
+        if len(parts) == 1:
+            yield unique(base), whole
+            continue
+        fcode = unique(base)
+        yield fcode, _whole_figure(whole)
+        for sfx, part in parts:
+            yield unique(base + sfx), _one_curve(part, fcode)
 
 
-def _paper_code(doc):
+def _whole_figure(fig):
+    """The figure-level block of a split figure: everything but the values
+    that differ between its curves."""
+    meas = dict(fig.get("measurement", {}))
+    sample = dict(fig.get("sample", {}))
+    for sec, field in ((meas, "diffrn_ambient_temperature"),
+                       (sample, "pd_prep_temperature")):  # fmt: skip
+        if len({v["value"] for v in _values(sec.get(field, []))}) > 1:
+            sec.pop(field)  # differs between curves: in the curve blocks
+    return dict(fig, measurement=meas, sample=sample)
+
+
+def _one_curve(part, figure_code):
+    """One curve of a split figure: its own temperature / sample and the
+    setup shared by all curves; no phases, peaks or legend (those are in
+    the figure block)."""
+    x = {
+        k: v
+        for k, v in part.get("xrdreader", {}).items()
+        if k not in ("caption", "legend", "curve_labels")
+    }
+    return dict(part, phases=[], xrdreader={**x, "curve_of": figure_code})
+
+
+def _paper_code(doc, limit=20):
+    """Block-name prefix for a paper: the title's first words, and a short
+    hash when the title is cut, so codes stay short but unique
+    ('International_3f9a1c' rather than 40 characters of title)."""
     meta = doc.get("xrdreader", {})
-    return _slug(meta.get("title") or meta.get("pdf") or "xrdreader")
+    title = meta.get("title") or meta.get("pdf") or "xrdreader"
+    full = _slug(title, 1000)
+    if len(full) <= limit:
+        return full
+    short = ""
+    for word in full.split("_"):
+        if short and len(short) + 1 + len(word) > limit:
+            break
+        short = f"{short}_{word}" if short else word[:limit]
+    # DOI and PDF name too: some papers share a (wrongly read) title. The
+    # file name only, not its folder: a CIF keeps just the name
+    pdf = re.split(r"[\\/]", str(meta.get("pdf") or ""))[-1]
+    key = "|".join(
+        [str(meta.get(k) or "") for k in ("doi", "published_doi")] + [pdf]
+    )
+    # the ASCII slug, not the title: a CIF title is ASCII and must give
+    # the same code when read back
+    digest = hashlib.sha1(f"{key}|{full}".encode()).hexdigest()[:6]
+    return f"{short}_{digest}"
 
 
 def _check(blocks):

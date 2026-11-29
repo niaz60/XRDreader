@@ -516,32 +516,6 @@ LATTICE_SYSTEM = [
 ]  # fmt: skip
 
 
-def crystal_system_of(number):
-    """ITA space-group number -> CIF crystal system."""
-    for top, system in ((2, "triclinic"), (15, "monoclinic"),
-                        (74, "orthorhombic"), (142, "tetragonal"),
-                        (167, "trigonal"), (194, "hexagonal"),
-                        (230, "cubic")):  # fmt: skip
-        if number <= top:
-            return system
-    return None
-
-
-# structure types and the crystal system they usually have. NOT used to
-# write _space_group.crystal_system (2026-11-28: only a system the paper
-# states is written; e.g. hausmannite is a tetragonal spinel); kept for
-# reference
-STRUCTURE_TYPE_SYSTEM = [
-    (r"wurtzite", "hexagonal"), (r"zinc[- ]?blende|sphalerite", "cubic"),
-    (r"spinel", "cubic"), (r"rock ?salt|nacl-type", "cubic"),
-    (r"fluorite", "cubic"), (r"cscl-type", "cubic"), (r"garnet", "cubic"),
-    (r"pyrochlore", "cubic"), (r"heusler", "cubic"),
-    (r"chalcopyrite", "tetragonal"), (r"rutile", "tetragonal"),
-    (r"anatase", "tetragonal"), (r"brookite", "orthorhombic"),
-    (r"olivine", "orthorhombic"), (r"brownmillerite", "orthorhombic"),
-    (r"corundum", "trigonal"), (r"delafossite", "trigonal"),
-    (r"nasicon", "trigonal"),
-]  # fmt: skip
 SUBSCRIPTS = str.maketrans("₀₁₂₃₄₅₆₇₈₉", "0123456789")
 SUPERSCRIPTS = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
 
@@ -1286,7 +1260,7 @@ UNLINKED_FIELDS = (
     "diffrn_source_beamline", "pd_instr_geometry",
     "diffrn_ambient_environment", "diffrn_ambient_pressure",
 )  # fmt: skip
-# lattice words written like formulas ('cubic (FCC)'): never a phase
+# lattice words that look like formulas ('cubic (FCC)'): never a phase
 _LATTICE_ABBREVIATIONS = {
     "FCC",
     "BCC",
@@ -1306,6 +1280,7 @@ SINGLE_MEASUREMENT_FIELDS = (
 )  # fmt: skip
 # text items that name every program used ('SHELXL and Olex2' in IUCr CIFs)
 LIST_TEXT_FIELDS = ("computing_structure_refinement",)
+# one scan: min, max and step are kept or dropped together
 SCAN_RANGE_FIELDS = (
     "pd_meas_2theta_range_min", "pd_meas_2theta_range_max",
     "pd_meas_2theta_range_inc",
@@ -1322,6 +1297,7 @@ SINGLE_PHASE_FIELDS = (
 
 @lru_cache(maxsize=1)
 def _legacy_of():
+    """Schema field -> XRDreader field it comes from (for the log)."""
     from diffai.xrdreader.schema import load_field_map
 
     fm = load_field_map()
@@ -1332,15 +1308,19 @@ def _legacy_of():
     }
 
 
+def _same_key(value):
+    # 'pseudo-Voigt' and 'pseudo Voigt' are the same value
+    return re.sub(r"[\W_]+", "", str(value).lower())
+
+
 def _distinct(entry):
-    """The values of an entry, each different value once (case, spaces and
-    punctuation ignored: 'pseudo-Voigt' = 'pseudo Voigt')."""
+    """The values of an entry, each different value once."""
     items = entry if isinstance(entry, list) else [entry]
     out, seen = [], set()
     for v in items:
         if not isinstance(v, dict) or "value" not in v:
             continue
-        key = re.sub(r"[\W_]+", "", str(v["value"]).lower())
+        key = _same_key(v["value"])
         if key not in seen:
             seen.add(key)
             out.append(v)
@@ -1744,52 +1724,87 @@ class FigureConverter:
         """Context used to recognise rocking-curve (omega-scan) widths."""
         return self._context("fwhm")
 
-    def _one_value_per_block(self):
-        """IUCr: the items below are in Set categories (_diffrn, _pd_prep,
-        _pd_instr, _cell, _space_group, ...): one value per data block.
-        Several different values mean several samples, measurements or
-        phases, which CIF writes as separate blocks:
+    # -- one value per CIF block -------------------------------------------
+    # IUCr puts _diffrn, _pd_prep, _pd_instr, _cell, _space_group, ... in Set
+    # categories: one value per data block. Several different values mean
+    # several samples, setups or phases, so they are sorted out here.
 
-        - preparation temperatures the caption / legend names as separate
-          samples -> one block per sample (to_cif); otherwise they are the
-          steps of one sample -> all in _pd_prep.conditions, no
-          _pd_prep.temperature (which one would be a guess);
-        - any other item with several values for one pattern or phase ->
-          not written, logged (they are not linked to separate blocks).
-        Repeats of the same value are written once."""
+    def _one_value_per_block(self):
         for sec in (self.measurement, self.sample, self.document):
             self._prep_temperatures(sec)
-            for field in LIST_TEXT_FIELDS:
-                if field in sec:
-                    vals = _distinct(sec[field])
-                    if len(vals) > 1:
-                        names = ", ".join(str(v["value"]) for v in vals)
-                        sec[field] = [
-                            {
-                                **vals[0],
-                                "value": names,
-                                "reported": "; ".join(
-                                    str(v.get("reported")) for v in vals
-                                ),
-                            }
-                        ]
+            self._join_programs(sec)
             for field in SINGLE_MEASUREMENT_FIELDS:
                 self._only_one(sec, field, "measurement")
-            group = [f for f in SCAN_RANGE_FIELDS if f in sec]
-            if any(len(_distinct(sec[f])) > 1 for f in group):
-                for f in group:
+            # min / max / step of one scan: all or none
+            scan = [f for f in SCAN_RANGE_FIELDS if f in sec]
+            if any(len(_distinct(sec[f])) > 1 for f in scan):
+                for f in scan:
                     self._several(sec, f, "measurement")
         self._to_phases_named_in_brackets()
         for sec in [*self.phases.values(), self.figure_phase]:
             for field in SINGLE_PHASE_FIELDS:
                 self._only_one(sec, field, "phase")
 
+    def _join_programs(self, sec):
+        # refinement software is free text: 'EXPGUI, PDFgui' is one value
+        for field in LIST_TEXT_FIELDS:
+            vals = _distinct(sec.get(field, []))
+            if len(vals) > 1:
+                sec[field] = [
+                    {
+                        **vals[0],
+                        "value": ", ".join(str(v["value"]) for v in vals),
+                        "reported": "; ".join(
+                            str(v.get("reported")) for v in vals
+                        ),
+                    }
+                ]
+
+    def _prep_temperatures(self, sec):
+        """One temperature: written. Several, each a curve the caption or
+        legend names ('annealed at 500, 600 and 700 °C'): one sample block
+        each (to_cif). Otherwise they are steps of one sample: all go to
+        _pd_prep.conditions and no single temperature is picked."""
+        from diffai.xrdreader.temperature_filter import (
+            figure_temperatures,
+            matches,
+        )
+
+        if "pd_prep_temperature" not in sec:
+            return
+        vals = _distinct(sec["pd_prep_temperature"])
+        sec["pd_prep_temperature"] = vals
+        if len(vals) < 2:
+            return
+        plot = self.fig.get("plot_info") or {}
+        named, rt = figure_temperatures(
+            self.fig.get("caption"), plot.get("legend_entries")
+        )
+        if all(
+            v.get("value") is not None and matches(str(v["value"]), named, rt)
+            for v in vals
+        ):
+            for v in vals:
+                v["one_block_per_value"] = True
+            return
+        del sec["pd_prep_temperature"]
+        steps = "; ".join(str(v.get("reported") or v["value"]) for v in vals)
+        # steps read from one sentence share its quote: give it once
+        quotes = dict.fromkeys(
+            (v.get("evidence") or {}).get("text") for v in vals
+        )
+        sec["pd_prep_conditions"] = V(
+            steps,
+            steps,
+            evidence={"text": " ... ".join(q for q in quotes if q) or None},
+            note="preparation steps; several temperatures, so no single "
+            "_pd_prep.temperature",
+        )
+
     def _to_phases_named_in_brackets(self):
-        """Several values not tied to a named phase, each naming its phase
-        in brackets ('bcc (Mo)', 'hcp (Re)'): each goes to that phase's
-        block (made if needed). Only when the bracket holds an element or a
-        formula ('(14)' after a space group is its number, not a phase) and
-        the phase has no other value for the field."""
+        """'bcc (Mo)' and 'hcp (Re)' with no phase attached: each goes to the
+        phase in its brackets, unless that phase already has another
+        value for the field."""
         sec = self.figure_phase
         for field in SINGLE_PHASE_FIELDS:
             vals = _distinct(sec.get(field, []))
@@ -1801,68 +1816,64 @@ class FigureConverter:
                 own = _distinct(target.get(field, [])) if target else []
                 if target is None or (own and _distinct(own + [v]) != own):
                     left.append(v)
-                    continue
-                target[field] = own or [v]
+                else:
+                    target[field] = own or [v]
             if left:
                 sec[field] = left
             else:
                 sec.pop(field)
 
     def _bracket_phase(self, text):
-        """The phase named in brackets: an element or formula that the
-        figure itself names (caption, material, legend, phases), not a
-        lattice abbreviation ('cubic (FCC)': F-C-C is no phase)."""
+        """The phase a bracket names, or None. It must be an element or a
+        formula the figure itself mentions; '(FCC)' or '(14)' is not."""
         fig_text = self._figure_text()
         for inner in re.findall(r"\(([^()]+)\)", text):
             name = inner.strip()
             if name.upper() in _LATTICE_ABBREVIATIONS:
                 continue
-            is_element = name in ELEMENTS
-            is_formula = formulas_in(name) == {name.lower()}
-            named = re.search(
+            if not (name in ELEMENTS or formulas_in(name) == {name.lower()}):
+                continue
+            if not re.search(
                 rf"(?<![A-Za-z]){re.escape(name)}(?![a-z])", fig_text
-            )
-            if (is_element or is_formula) and named:
-                # an existing phase named by it ('Mo, bcc, ICDD ...')
-                for pname, sec in self.phases.items():
-                    if re.match(rf"{re.escape(name)}(?![A-Za-z0-9])", pname):
-                        return sec
-                return self.phase_for(name) or self.phase(name)
+            ):
+                continue
+            # prefer a phase already listed under that name ('Mo, bcc, ...')
+            for pname, phase in self.phases.items():
+                if re.match(rf"{re.escape(name)}(?![A-Za-z0-9])", pname):
+                    return phase
+            return self.phase_for(name) or self.phase(name)
         return None
 
     def _figure_text(self):
+        """Caption, material, plot notes, legend and phase lists, as text."""
         plot = self.fig.get("plot_info") or {}
-        own = [self.meta.get(f) for f in ("reported_phases", "phase_labels")]
-        return " ".join(
-            _text(x)
-            for x in (
-                self.fig.get("caption"),
-                self.fig.get("material"),
-                plot.get("notes"),
-                plot.get("legend_entries"),
-                plot.get("reported_phases"),
-                *own,
-            )
-            if x
+        parts = (
+            self.fig.get("caption"),
+            self.fig.get("material"),
+            plot.get("notes"),
+            plot.get("legend_entries"),
+            plot.get("reported_phases"),
+            self.meta.get("reported_phases"),
+            self.meta.get("phase_labels"),
         )
+        return " ".join(_text(x) for x in parts if x)
 
     def _only_one(self, sec, field, what):
-        if field not in sec or not isinstance(sec[field], list):
+        # repeats are written once; different values go to _several()
+        if not isinstance(sec.get(field), list):
             return
         vals = _distinct(sec[field])
-        if len(vals) == 1:
-            sec[field] = (
-                vals[:1] if isinstance(sec[field], list) else sec[field]
-            )
-        elif len(vals) > 1:
+        if len(vals) > 1:
             self._several(sec, field, what)
+        else:
+            sec[field] = vals
 
     def _several(self, sec, field, what):
+        """Several different values for one block: not written. Paper-level
+        setups (a D8 ADVANCE and a D8 Discover) are kept for blocks of their
+        own (convert_document); the rest are logged."""
         vals = _distinct(sec.pop(field))
         if field in UNLINKED_FIELDS:
-            # paper-level setups (two diffractometers) that the paper does
-            # not tie to figures: each is written in a measurement block of
-            # its own in the per-paper file (convert_document), not logged
             paper = [
                 v
                 for v in vals
@@ -1870,65 +1881,22 @@ class FigureConverter:
             ]
             self.paper_setups += [(field, v) for v in paper]
             vals = [v for v in vals if v not in paper]
-            if not vals:
-                return
         listed = "; ".join(
             str(v.get("reported") or v.get("value")) for v in vals
         )
+        where = "phases" if what == "phase" else "patterns"
         for v in vals:
             self.unassigned.setdefault(
                 _legacy_of().get(field, field), []
             ).append(
                 {
                     "reported": v.get("reported"),
-                    "reason": (
-                        f"several values for one {what} ({listed}): a CIF "
-                        f"data block holds one, and they are not linked to "
-                        f"separate {'phases' if what == 'phase' else 'patterns'}"
-                    ),
+                    "reason": f"several values for one {what} ({listed}): a "
+                    f"CIF data block holds one, and they are not linked to "
+                    f"separate {where}",
                     "evidence": v.get("evidence") or {},
                 }
             )
-
-    def _prep_temperatures(self, sec):
-        from diffai.xrdreader.temperature_filter import (
-            figure_temperatures,
-            matches,
-        )
-
-        if "pd_prep_temperature" not in sec:
-            return
-        vals = _distinct(sec["pd_prep_temperature"])
-        if len(vals) < 2:
-            sec["pd_prep_temperature"] = vals
-            return
-        plot = self.fig.get("plot_info") or {}
-        nums, rt = figure_temperatures(
-            self.fig.get("caption"), plot.get("legend_entries")
-        )
-        if all(
-            v.get("value") is not None and matches(str(v["value"]), nums, rt)
-            for v in vals
-        ):
-            # 'annealed at 500, 600 and 700 °C' with one curve each: one
-            # sample per temperature, one block each (to_cif)
-            for v in vals:
-                v["one_block_per_value"] = True
-            sec["pd_prep_temperature"] = vals
-            return
-        # several steps of one sample: the whole history as text
-        del sec["pd_prep_temperature"]
-        steps = [str(v.get("reported") or v.get("value")) for v in vals]
-        quotes = [(v.get("evidence") or {}).get("text") for v in vals]
-        sec["pd_prep_conditions"] = V(
-            "; ".join(steps),
-            "; ".join(steps),
-            evidence={
-                "text": " ... ".join(q for q in quotes if q) or None,
-            },
-            note="preparation steps; several temperatures, so no single "
-            "_pd_prep.temperature",
-        )
 
     def drop(self, legacy, level, reported, reason):
         self.unassigned.setdefault(legacy, []).append(
@@ -3509,13 +3477,12 @@ def convert_document(final, enriched=None):
 
 
 def _unlinked_setups(figures):
-    """Paper-level measurement values with several different values (two
-    diffractometers) that no figure is tied to: each once, for its own
-    measurement block (to_cif). They are removed from the figures."""
+    """Paper-level setups no figure is tied to (two diffractometers), once
+    each, for measurement blocks of their own (to_cif)."""
     out, seen = [], set()
     for fig in figures:
         for field, v in fig.pop("paper_setups", []):
-            key = (field, re.sub(r"[\W_]+", "", str(v["value"]).lower()))
+            key = (field, _same_key(v["value"]))
             if key not in seen:
                 seen.add(key)
                 out.append({"field": field, "value": v})
