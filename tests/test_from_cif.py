@@ -1,0 +1,290 @@
+"""CIF -> XRDreader document (the reverse of to_cif)."""
+
+import pytest
+
+from diffai.xrdreader.schema.convert_legacy import _kelvin, lookup_space_group
+from diffai.xrdreader.schema.from_cif import (
+    as_enriched,
+    block_to_document,
+    parse_cif,
+)
+from diffai.xrdreader.schema.to_cif import check_names, legacy_to_cif
+
+COD_LIKE = """data_4109157
+_publ_section_title
+;
+ Synthesis, Structure, and Magnetism of Np2O5
+;
+loop_
+_publ_author_name
+'Tori Z. Forbes'
+'Peter C. Burns'
+_journal_paper_doi               10.1021/ja069250r
+_chemical_formula_sum            'Np2 O5'
+_chemical_formula_weight         554.10
+_symmetry_cell_setting           monoclinic
+_symmetry_space_group_name_H-M   'P 1 2/c 1'
+_space_group_IT_number           13
+_cell_length_a                   8.1680(17)
+_cell_length_b                   6.5842(14)
+_cell_length_c                   9.3127(14)
+_cell_angle_alpha                90.00
+_cell_angle_beta                 116.089(13)
+_cell_angle_gamma                90.00
+_cell_volume                     449.81(16)
+_cell_formula_units_Z            4
+_diffrn_ambient_temperature      571(2)
+_diffrn_measurement_device_type  'Bruker APEX CCD area-detector'
+_diffrn_radiation_type           MoK\\a
+_diffrn_radiation_wavelength     0.71073
+_exptl_crystal_description       acicular
+_refine_ls_R_factor_gt           0.0291
+_cod_database_code               4109157
+loop_
+_atom_site_label
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+Np1 0.5000 0.2046(5) 0.2500
+"""
+
+FINAL_KEYS = [
+    "pdf",
+    "title",
+    "doi",
+    "author",
+    "source_type",
+    "arxiv_id",
+    "doi_source",
+    "published_doi",
+    "methods",
+    "figures",
+    "main_material",
+]
+
+
+def doc_and_log():
+    (block,) = parse_cif(COD_LIKE)
+    return block_to_document(block, "COD_4109157.cif")
+
+
+def test_same_format_as_a_pipeline_final_file():
+    d, log = doc_and_log()
+    assert list(d) == FINAL_KEYS  # same keys, same order
+    assert set(log) == {"source_cif", "blocks", "evidence", "cif_unmapped"}
+
+
+def test_cod_values_go_to_the_document_level_as_written():
+    d, log = doc_and_log()
+    m = d["methods"]
+    assert d["figures"] == []  # a CIF has no published figure
+    assert d["title"] == "Synthesis, Structure, and Magnetism of Np2O5"
+    assert d["author"] == "Tori Z. Forbes; Peter C. Burns"
+
+    def vals(f):  # format v2: lists of {value, unit, note, evidence_span}
+        return [(e["value"], e["unit"]) for e in m[f]]
+
+    assert vals("space_group") == [("P 1 2/c 1", "")]
+    assert vals("crystal_structure") == [("monoclinic", "")]
+    assert m["lattice_parameters"][0]["value"]["β"] == {
+        "value": "116.089(13)",
+        "unit": "°",
+    }
+    assert vals("measurement_temperature") == [("571(2)", "K")]
+    assert vals("diffractometer") == [("Bruker APEX CCD area-detector", "")]
+    assert vals("radiation") == [("MoKα", "")]
+    assert vals("database_refs") == [("COD 4109157", "")]
+    # evidence = the CIF item exactly as written
+    assert (
+        m["formula_weight"][0]["evidence_span"]
+        == "COD_4109157.cif: _chemical_formula_weight 554.10"
+    )
+
+
+def test_nothing_is_guessed_and_nothing_is_lost():
+    d, log = doc_and_log()
+    # crystal habit is not sample form
+    assert "sample_form" not in d["methods"]
+    assert log["cif_unmapped"]["_exptl_crystal_description"] == "acicular"
+    assert log["cif_unmapped"]["_refine_ls_R_factor_gt"] == "0.0291"
+    # an atom site without a Wyckoff letter: label + coordinates, no letter
+    assert [e["value"] for e in d["methods"]["wyckoff_positions"]] == [
+        "Np1 (0.5000, 0.2046(5), 0.2500)"
+    ]
+
+
+def test_round_trip_back_to_cif():
+    d, log = doc_and_log()
+    cif = legacy_to_cif(d, as_enriched(log))
+    assert check_names(cif) == []
+    for text in (
+        "_cell.length_a",
+        "8.1680(17)",
+        "_space_group.IT_number",
+        "_diffrn.ambient_temperature",
+        "571",
+    ):
+        assert text in cif
+
+
+def test_values_with_standard_uncertainty_and_hexagonal_setting():
+    assert _kelvin("571(2) K") == 571.0
+    assert lookup_space_group("R -3 c :H")[0] == 167
+    assert lookup_space_group("R -3 c :R")[0] is None  # a different setting
+
+
+def test_atom_site_without_wyckoff_letter_is_written_back():
+    d, log = doc_and_log()
+    cif = legacy_to_cif(d, as_enriched(log))
+    row = [ln for ln in cif.splitlines() if ln.strip().startswith("Np1")][0]
+    assert row.split()[:6] == [
+        "Np1",
+        "?",
+        "?",
+        "0.5000",
+        "0.2046(5)",
+        "0.2500",
+    ]
+
+
+def test_every_item_of_tables_1_and_2_has_a_reader():
+    """Each CIF item the export writes (field_map.json, Table 1) and each
+    XRDreader item of Table 2 is read back into an XRDreader field."""
+    from diffai.xrdreader.schema import load_field_map
+    from diffai.xrdreader.schema.from_cif import (
+        BOUND,
+        CELL,
+        FIGURE,
+        SINGLE,
+        STRUCTURE,
+        _canonical,
+    )
+
+    loops = {
+        "refln_index_h",
+        "refln_index_k",
+        "refln_index_l",
+        "pd_peak_2theta_maximum",
+        "pd_peak_width_2theta",
+        "atom_site_label",
+        "atom_site_wyckoff_symbol",
+        "atom_site_site_symmetry_multiplicity",
+        "atom_site_fract_x",
+        "atom_site_fract_y",
+        "atom_site_fract_z",
+        "database_related_database_id",
+        "database_related_entry_code",
+        "pd_meas_2theta_range_min",
+        "pd_meas_2theta_range_max",
+        "xrdreader_legend_label",
+        "xrdreader_legend_panel",
+        "xrdreader_legend_color",
+        "xrdreader_legend_linestyle",
+        "xrdreader_source_evidence_data_name",
+        "xrdreader_source_evidence_as_reported",
+        "xrdreader_source_evidence_quote",
+        "xrdreader_record_source_file",
+    }
+    read = (
+        set(SINGLE) | set(BOUND) | set(CELL) | set(FIGURE) | STRUCTURE | loops
+    )
+    canon = _canonical()
+    for e in load_field_map()["fields"]:
+        assert canon[e["cif"].lower()] in read, e["cif"]
+    for e in load_field_map()["xrdreader_extensions"]:
+        if e.get("cif"):
+            assert canon[e["cif"].lower()] in read, e["cif"]
+
+
+# ---------------------------------------------------------------- review fixes (group 1)
+@pytest.mark.parametrize(
+    "line, values",
+    [("'the film's RHEED' x", ["the film's RHEED", "x"]),
+     ("'O'Brien' 'a' b", ["O'Brien", "a", "b"]),
+     ('"a"b" 1', ['a"b', "1"]),  # '"' before white space ends it
+     ("'a' 'b'", ["a", "b"])],
+)  # fmt: skip
+def test_quote_ends_only_before_white_space(line, values):
+    from diffai.xrdreader.schema.from_cif import _tokens
+
+    assert [v for kind, v in _tokens(line) if kind == "value"] == values
+
+
+def test_other_measurements_with_apostrophe_round_trip(tmp_path):
+    from diffai.xrdreader.schema.convert_legacy import convert_document
+    from diffai.xrdreader.schema.from_cif import cif_to_documents
+    from diffai.xrdreader.schema.to_cif import document_to_cif
+
+    rows = [
+        {"quantity": "lattice parameter a", "value": "3.16", "unit": "Å",
+         "method": "RHEED", "note": "",
+         "evidence_span": "the film's RHEED gives a = 3.16 Å"},
+        {"quantity": "d-spacing (002)", "value": "0.62", "unit": "nm",
+         "method": "HRTEM", "note": "", "evidence_span": "HRTEM: 0.62 nm"},
+    ]  # fmt: skip
+    final = {"pdf": "x.pdf", "title": "t",
+             "methods": {"other_measurements": rows}, "figures": []}  # fmt: skip
+    f = tmp_path / "x.cif"
+    f.write_text(document_to_cif(convert_document(final)), encoding="utf-8")
+    ((doc, _),) = cif_to_documents(f)
+    got = [(e["quantity"], e["value"], e["unit"], e["method"])
+           for e in doc["methods"]["other_measurements"]]  # fmt: skip
+    assert got == [("lattice parameter a", "3.16", "Å", "RHEED"),
+                   ("d-spacing (002)", "0.62", "nm", "HRTEM")]  # fmt: skip
+
+
+def _round_trip(final, tmp_path):
+    from diffai.xrdreader.schema.convert_legacy import convert_document
+    from diffai.xrdreader.schema.from_cif import cif_to_documents
+    from diffai.xrdreader.schema.to_cif import document_to_cif
+
+    f = tmp_path / "x.cif"
+    f.write_text(document_to_cif(convert_document(final)), encoding="utf-8")
+    ((doc, log),) = cif_to_documents(f)
+    return doc, log
+
+
+def _v(v, q, u="", **k):
+    return {"value": v, "unit": u, "note": "", "evidence_span": q, **k}
+
+
+TWO_FIGS = {
+    "pdf": "x.pdf", "title": "t",
+    "methods": {
+        "radiation_wavelength": [_v("1.5406", "λ1 = 1.5406 Å", "Å"),
+                                 _v("1.5444", "λ2 = 1.5444 Å", "Å")]},
+    "figures": [
+        {"figure_number": 1, "page": 2, "caption": "XRD of A",
+         "xrd_metadata": {
+             "space_group": [_v("P-62m", "space group P-62m")],
+             "space_group_number": [_v(
+                 "189", "space group P-62m", derived=True,
+                 note="derived from space group P-62m")],
+             "measurement_temperature": [_v("300", "Fig. 1 at 300 K", "K")]}},
+        {"figure_number": 2, "page": 3, "caption": "XRD of B",
+         "xrd_metadata": {
+             "measurement_temperature": [_v("100", "Fig. 2 at 100 K", "K")]}},
+    ],
+}  # fmt: skip
+
+
+def test_two_wavelengths_read_back_as_two_values(tmp_path):
+    doc, _ = _round_trip(TWO_FIGS, tmp_path)
+    wl = doc["figures"][0]["xrd_metadata"]["radiation_wavelength"]
+    assert [(e["value"], e["unit"]) for e in wl] == [
+        ("1.5406", "Å"), ("1.5444", "Å")]  # fmt: skip
+
+
+def test_each_figure_keeps_its_own_paper_quote(tmp_path):
+    doc, _ = _round_trip(TWO_FIGS, tmp_path)
+    quotes = [
+        fig["xrd_metadata"]["measurement_temperature"][0]["evidence_span"]
+        for fig in doc["figures"]
+    ]
+    assert quotes == ["Fig. 1 at 300 K", "Fig. 2 at 100 K"]
+
+
+def test_derived_number_reads_back_as_derived(tmp_path):
+    doc, _ = _round_trip(TWO_FIGS, tmp_path)
+    (e,) = doc["figures"][0]["xrd_metadata"]["space_group_number"]
+    assert e["value"] == "189" and e["derived"]

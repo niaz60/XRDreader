@@ -1,0 +1,395 @@
+#\#CIF_2.0
+
+data_CIF_XRDREADER
+
+_dictionary.title             CIF_XRDREADER
+_dictionary.class             Instance
+_dictionary.version           0.3.0
+_dictionary.date              2026-11-28
+_dictionary.ddl_conformance   4.2.0
+_dictionary.namespace         XRDreader
+_description.text
+;
+    Items written by XRDreader (automated extraction of X-ray diffraction
+    metadata from publications) for information that has no item in the
+    IUCr CIF dictionaries: the published figure and its legend, the form
+    of the sample (powder, thin film, single crystal, ...), the
+    evidence (publication wording and quote) for each value, whether a
+    value was derived (not stated in the publication), and structural
+    values the publication reports from techniques other than X-ray or
+    neutron diffraction (RHEED, TEM, Raman, ...), which are kept apart
+    from the diffraction data.
+    All other data in an XRDreader CIF use cif_core.dic, cif_pd.dic and
+    cif_core_multiblock.dic items unchanged.
+;
+
+save_XRDREADER
+_definition.id                XRDREADER
+_definition.scope             Category
+_definition.class             Head
+_name.category_id             CIF_XRDREADER
+_name.object_id               XRDREADER
+_description.text             'Head category of the XRDreader items.'
+save_
+
+save_XRDREADER_RECORD
+_definition.id                XRDREADER_RECORD
+_definition.scope             Category
+_definition.class             Set
+_name.category_id             XRDREADER
+_name.object_id               XRDREADER_RECORD
+_description.text             'Source of the data block (how it was made is _audit.creation_method).'
+save_
+
+save_xrdreader_record.source_file
+_definition.id                '_xrdreader_record.source_file'
+_alias.definition_id          '_xrdreader_record_source_file'
+_name.category_id             xrdreader_record
+_name.object_id               'source_file'
+_type.purpose                 Describe
+_type.source                  Recorded
+_type.container               Single
+_type.contents                Text
+_description.text             'Publication (PDF) the values were extracted from.'
+save_
+
+save_XRDREADER_FIGURE
+_definition.id                XRDREADER_FIGURE
+_definition.scope             Category
+_definition.class             Set
+_name.category_id             XRDREADER
+_name.object_id               XRDREADER_FIGURE
+_description.text             'The published figure (diffraction pattern) the block describes.'
+save_
+
+save_xrdreader_figure.number
+_definition.id                '_xrdreader_figure.number'
+_alias.definition_id          '_xrdreader_figure_number'
+_name.category_id             xrdreader_figure
+_name.object_id               'number'
+_type.purpose                 Describe
+_type.source                  Recorded
+_type.container               Single
+_type.contents                Text
+_description.text             'Figure number in the publication.'
+save_
+
+save_xrdreader_figure.page
+_definition.id                '_xrdreader_figure.page'
+_alias.definition_id          '_xrdreader_figure_page'
+_name.category_id             xrdreader_figure
+_name.object_id               'page'
+_type.purpose                 Describe
+_type.source                  Recorded
+_type.container               Single
+_type.contents                Integer
+_description.text             'PDF page of the figure.'
+save_
+
+save_xrdreader_figure.caption
+_definition.id                '_xrdreader_figure.caption'
+_alias.definition_id          '_xrdreader_figure_caption'
+_name.category_id             xrdreader_figure
+_name.object_id               'caption'
+_type.purpose                 Describe
+_type.source                  Recorded
+_type.container               Single
+_type.contents                Text
+_description.text             'Figure caption.'
+save_
+
+save_xrdreader_figure.material
+_definition.id                '_xrdreader_figure.material'
+_alias.definition_id          '_xrdreader_figure_material'
+_name.category_id             xrdreader_figure
+_name.object_id               'material'
+_type.purpose                 Describe
+_type.source                  Recorded
+_type.container               Single
+_type.contents                Text
+_description.text             'Material shown in the figure, as reported.'
+save_
+
+save_XRDREADER_SAMPLE
+_definition.id                XRDREADER_SAMPLE
+_definition.scope             Category
+_definition.class             Set
+_name.category_id             XRDREADER
+_name.object_id               XRDREADER_SAMPLE
+_description.text             'The sample the diffraction data were measured on.'
+save_
+
+save_xrdreader_sample.form
+_definition.id                '_xrdreader_sample.form'
+_alias.definition_id          '_xrdreader_sample_form'
+_name.category_id             xrdreader_sample
+_name.object_id               'form'
+_type.purpose                 Describe
+_type.source                  Recorded
+_type.container               Single
+_type.contents                Text
+_description.text
+;
+    Physical form of the sample, as reported: powder, thin film, single
+    crystal, nanoparticles, bulk, ... The IUCr dictionaries have no item
+    for this: _exptl_crystal.description describes the habit of a crystal
+    and _pd_spec.description a powder specimen.
+;
+save_
+
+save_XRDREADER_LEGEND
+_definition.id                XRDREADER_LEGEND
+_definition.scope             Category
+_definition.class             Loop
+_name.category_id             XRDREADER
+_name.object_id               XRDREADER_LEGEND
+_description.text             'Legend entries of the figure: one row per curve label, with its colour and line style where reported.'
+_category_key.name            '_xrdreader_legend.id'
+save_
+
+save_xrdreader_legend.id
+_definition.id                '_xrdreader_legend.id'
+_alias.definition_id          '_xrdreader_legend_id'
+_name.category_id             xrdreader_legend
+_name.object_id               'id'
+_type.purpose                 Key
+_type.source                  Recorded
+_type.container               Single
+_type.contents                Code
+_description.text             'Row identifier.'
+save_
+
+save_xrdreader_legend.panel
+_definition.id                '_xrdreader_legend.panel'
+_alias.definition_id          '_xrdreader_legend_panel'
+_name.category_id             xrdreader_legend
+_name.object_id               'panel'
+_type.purpose                 Describe
+_type.source                  Recorded
+_type.container               Single
+_type.contents                Text
+_description.text             'Sub-panel label (multi-panel figures).'
+save_
+
+save_xrdreader_legend.label
+_definition.id                '_xrdreader_legend.label'
+_alias.definition_id          '_xrdreader_legend_label'
+_name.category_id             xrdreader_legend
+_name.object_id               'label'
+_type.purpose                 Describe
+_type.source                  Recorded
+_type.container               Single
+_type.contents                Text
+_description.text             'Curve label in the legend.'
+save_
+
+save_xrdreader_legend.color
+_definition.id                '_xrdreader_legend.color'
+_alias.definition_id          '_xrdreader_legend_color'
+_name.category_id             xrdreader_legend
+_name.object_id               'color'
+_type.purpose                 Describe
+_type.source                  Recorded
+_type.container               Single
+_type.contents                Text
+_description.text             'Curve colour, as named by XRDreader.'
+save_
+
+save_xrdreader_legend.linestyle
+_definition.id                '_xrdreader_legend.linestyle'
+_alias.definition_id          '_xrdreader_legend_linestyle'
+_name.category_id             xrdreader_legend
+_name.object_id               'linestyle'
+_type.purpose                 Describe
+_type.source                  Recorded
+_type.container               Single
+_type.contents                Text
+_description.text             'Curve line style.'
+save_
+
+save_XRDREADER_SOURCE_EVIDENCE
+_definition.id                XRDREADER_SOURCE_EVIDENCE
+_definition.scope             Category
+_definition.class             Loop
+_name.category_id             XRDREADER
+_name.object_id               XRDREADER_SOURCE_EVIDENCE
+_description.text             'Evidence for each value written in the block: the value as worded in the publication and the text it was taken from.'
+_category_key.name            '_xrdreader_source_evidence.id'
+save_
+
+save_xrdreader_source_evidence.id
+_definition.id                '_xrdreader_source_evidence.id'
+_alias.definition_id          '_xrdreader_source_evidence_id'
+_name.category_id             xrdreader_source_evidence
+_name.object_id               'id'
+_type.purpose                 Key
+_type.source                  Recorded
+_type.container               Single
+_type.contents                Code
+_description.text             'Row identifier.'
+save_
+
+save_xrdreader_source_evidence.data_name
+_definition.id                '_xrdreader_source_evidence.data_name'
+_alias.definition_id          '_xrdreader_source_evidence_data_name'
+_name.category_id             xrdreader_source_evidence
+_name.object_id               'data_name'
+_type.purpose                 Describe
+_type.source                  Recorded
+_type.container               Single
+_type.contents                Tag
+_description.text             'CIF data name the value was written to.'
+save_
+
+save_xrdreader_source_evidence.as_reported
+_definition.id                '_xrdreader_source_evidence.as_reported'
+_alias.definition_id          '_xrdreader_source_evidence_as_reported'
+_name.category_id             xrdreader_source_evidence
+_name.object_id               'as_reported'
+_type.purpose                 Describe
+_type.source                  Recorded
+_type.container               Single
+_type.contents                Text
+_description.text             'The value as worded in the publication (e.g. with its original unit).'
+save_
+
+save_xrdreader_source_evidence.quote
+_definition.id                '_xrdreader_source_evidence.quote'
+_alias.definition_id          '_xrdreader_source_evidence_quote'
+_name.category_id             xrdreader_source_evidence
+_name.object_id               'quote'
+_type.purpose                 Describe
+_type.source                  Recorded
+_type.container               Single
+_type.contents                Text
+_description.text             'Text of the publication the value was taken from.'
+save_
+
+save_xrdreader_source_evidence.derived
+_definition.id                '_xrdreader_source_evidence.derived'
+_alias.definition_id          '_xrdreader_source_evidence_derived'
+_name.category_id             xrdreader_source_evidence
+_name.object_id               'derived'
+_type.purpose                 State
+_type.source                  Recorded
+_type.container               Single
+_type.contents                Code
+loop_
+_enumeration_set.state
+  yes
+  no
+_description.text             'yes if XRDreader derived the value from another reported value (e.g. the IT number from the reported H-M symbol), so the publication does not state it; no otherwise.'
+save_
+
+save_XRDREADER_OTHER_MEASUREMENT
+_definition.id                XRDREADER_OTHER_MEASUREMENT
+_definition.scope             Category
+_definition.class             Loop
+_name.category_id             XRDREADER
+_name.object_id               XRDREADER_OTHER_MEASUREMENT
+_description.text             'Structural values (lattice parameter, d-spacing, phase, space group, ...) that the publication reports from a technique other than X-ray or neutron diffraction (RHEED, LEED, SAED, TEM, STM, Raman, ...). They are not values of the diffraction pattern and are never written to the standard CIF items.'
+_category_key.name            '_xrdreader_other_measurement.id'
+save_
+
+save_xrdreader_other_measurement.id
+_definition.id                '_xrdreader_other_measurement.id'
+_alias.definition_id          '_xrdreader_other_measurement_id'
+_name.category_id             xrdreader_other_measurement
+_name.object_id               'id'
+_type.purpose                 Key
+_type.source                  Recorded
+_type.container               Single
+_type.contents                Code
+_description.text             'Row identifier.'
+save_
+
+save_xrdreader_other_measurement.quantity
+_definition.id                '_xrdreader_other_measurement.quantity'
+_alias.definition_id          '_xrdreader_other_measurement_quantity'
+_name.category_id             xrdreader_other_measurement
+_name.object_id               'quantity'
+_type.purpose                 Describe
+_type.source                  Recorded
+_type.container               Single
+_type.contents                Text
+_description.text             'What was measured, e.g. lattice parameter a, d-spacing (002).'
+save_
+
+save_xrdreader_other_measurement.value
+_definition.id                '_xrdreader_other_measurement.value'
+_alias.definition_id          '_xrdreader_other_measurement_value'
+_name.category_id             xrdreader_other_measurement
+_name.object_id               'value'
+_type.purpose                 Describe
+_type.source                  Recorded
+_type.container               Single
+_type.contents                Text
+_description.text             'The value as reported, with its standard uncertainty if given.'
+save_
+
+save_xrdreader_other_measurement.unit
+_definition.id                '_xrdreader_other_measurement.unit'
+_alias.definition_id          '_xrdreader_other_measurement_unit'
+_name.category_id             xrdreader_other_measurement
+_name.object_id               'unit'
+_type.purpose                 Describe
+_type.source                  Recorded
+_type.container               Single
+_type.contents                Text
+_description.text             'The unit as reported.'
+save_
+
+save_xrdreader_other_measurement.method
+_definition.id                '_xrdreader_other_measurement.method'
+_alias.definition_id          '_xrdreader_other_measurement_method'
+_name.category_id             xrdreader_other_measurement
+_name.object_id               'method'
+_type.purpose                 Describe
+_type.source                  Recorded
+_type.container               Single
+_type.contents                Text
+_description.text             'The technique, as named in the publication (e.g. RHEED, HRTEM).'
+save_
+
+save_xrdreader_other_measurement.method_class
+_definition.id                '_xrdreader_other_measurement.method_class'
+_alias.definition_id          '_xrdreader_other_measurement_method_class'
+_name.category_id             xrdreader_other_measurement
+_name.object_id               'method_class'
+_type.purpose                 State
+_type.source                  Recorded
+_type.container               Single
+_type.contents                Code
+loop_
+_enumeration_set.state
+  surface_diffraction
+  electron_diffraction
+  imaging
+  spectroscopy
+  other
+_description.text             'Class of the technique, assigned by XRDreader from method.'
+save_
+
+save_xrdreader_other_measurement.note
+_definition.id                '_xrdreader_other_measurement.note'
+_alias.definition_id          '_xrdreader_other_measurement_note'
+_name.category_id             xrdreader_other_measurement
+_name.object_id               'note'
+_type.purpose                 Describe
+_type.source                  Recorded
+_type.container               Single
+_type.contents                Text
+_description.text             'Context: phase, sample, figure, conditions.'
+save_
+
+save_xrdreader_other_measurement.evidence
+_definition.id                '_xrdreader_other_measurement.evidence'
+_alias.definition_id          '_xrdreader_other_measurement_evidence'
+_name.category_id             xrdreader_other_measurement
+_name.object_id               'evidence'
+_type.purpose                 Describe
+_type.source                  Recorded
+_type.container               Single
+_type.contents                Text
+_description.text             'Text of the publication the value was taken from.'
+save_

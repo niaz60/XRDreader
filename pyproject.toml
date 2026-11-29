@@ -72,6 +72,15 @@ namespaces = false  # to disable scanning PEP 420 namespaces (true by default)
 [tool.setuptools.package-data]
 # report.py reads this template at runtime, so it has to be installed beside it.
 "diffai.xrdreader" = ["report_template.html"]
+# Generated CIF/pdCIF field definitions read by the schema module at runtime.
+"diffai.xrdreader.schema" = [
+    "cif_fields.json",
+    "nexus_fields.json",
+    "field_map.json",
+    "space_groups.json",
+    # XRDreader's own CIF dictionary, shipped so users can validate the CIFs.
+    "cif_xrdreader.dic",
+]
 
 [project.scripts]
 diffai-xrdreader = "diffai.xrdreader.app:main"

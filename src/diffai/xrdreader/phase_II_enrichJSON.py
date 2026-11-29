@@ -51,6 +51,7 @@ from diffai.xrdreader.config import (
     USE_LLM_VERIFY_FIGS,
     USE_LLM_VERIFY_GLOBAL,
 )
+from diffai.xrdreader.pdf_scripts import fitz_blocks, fix_page_chars
 from diffai.xrdreader.utils import make_safe_stem
 
 # =================== /EDIT HERE ======================
@@ -77,7 +78,9 @@ PHASE2_MODEL = (
 )
 
 # Agent loop knobs (env-overridable)
-PHASE2_AGENT_MAX_STEPS = int(os.getenv("PHASE2_AGENT_MAX_STEPS", "6"))
+# 8 rounds (was 6): the sample/measurement-condition fields (2026-11) have
+# no regex candidate and need a quote per value, so the agent searches more
+PHASE2_AGENT_MAX_STEPS = int(os.getenv("PHASE2_AGENT_MAX_STEPS", "8"))
 PHASE2_AGENT_MAX_RETRIES = int(os.getenv("PHASE2_AGENT_MAX_RETRIES", "3"))
 
 
@@ -282,6 +285,26 @@ def detect_si_pages(pages_text: list) -> dict:
 # Sentence splitter (simple, works well enough for science PDFs)
 SENT_SPLIT = re.compile(r"(?<=[.!?])\s+")
 
+# ---------------- Metadata value format (format v2) ----------------
+# Every field (the 22 original ones and the sample/measurement-condition
+# fields) is a list of {value, unit, note, evidence_span} objects; see
+# condition_fields.py.
+# isort: off
+from diffai.xrdreader.condition_fields import (  # noqa: E402
+    ALL_FIELDS,
+    CONDITION_FIELDS as SAMPLE_CONDITION_FIELDS,
+    coerce as coerce_condition,
+    empty as empty_condition,
+    entry_schema as condition_entry_schema,
+    mark_evidence as mark_condition_evidence,
+    OTHER_DESCRIPTION,
+    OTHER_FIELD,
+    coerce_other,
+    other_entry_schema,
+)
+
+# isort: on
+
 # ---------------- LLM prompt (evidence-gated) ----------------
 VERIFY_PROMPT = (
     "Return ONLY valid JSON. No markdown.\n\n"
@@ -313,8 +336,16 @@ VERIFY_PROMPT = (
     '  "formula_weight": {"value":"", "evidence_span":""},\n'
     '  "radiation_wavelength": {"value":"", "evidence_span":""},\n'
     '  "wyckoff_positions": {"value":[], "evidence_span":""},\n'
-    '  "miller_indices": {"value":[], "evidence_span":""}\n'
-    "}\n"
+    '  "miller_indices": {"value":[], "evidence_span":""},\n'
+    # sample/measurement conditions: each value is {value, note, evidence}
+    + "".join(
+        f'  "{f}": {{"value":'
+        + '[{"value":"", "unit":"", "note":"", "evidence_span":""}]'
+        + ', "evidence_span":""}'
+        + (",\n" if i < len(SAMPLE_CONDITION_FIELDS) - 1 else "\n")
+        for i, (f, (t, _)) in enumerate(SAMPLE_CONDITION_FIELDS.items())
+    )
+    + "}\n"
 )
 
 VERIFY_CACHE_DIR = PHASE1_DIR / "_agent_cache_phase2"
@@ -524,6 +555,10 @@ def doc_level_regex_extract(full_text: str) -> Dict:
         "wyckoff_positions": [],
         "miller_indices": [],
     }
+    # No regex for sample/measurement conditions: empty slots tell the agent
+    # to look for them.
+    for f in SAMPLE_CONDITION_FIELDS:
+        out[f] = empty_condition(f)
 
     m = RE_2THETA_RANGE.search(t)
     if m:
@@ -836,6 +871,7 @@ def extract_tables_from_pages(
                 ]
 
             for page in pages:
+                fix_page_chars(page)  # '80⁰C', '10⁻⁶', 'P6₃' read from the PDF
                 tables = page.extract_tables() or []
                 for t_idx, table in enumerate(tables):
                     if not table:
@@ -884,7 +920,7 @@ def _blocks_from_page(
     rect = page.rect
     pw, ph = float(rect.width), float(rect.height)
 
-    raw = page.get_text("blocks")  # (x0,y0,x1,y1,"text", block_no, block_type)
+    raw = fitz_blocks(page)  # (x0,y0,x1,y1,"text", block_no, block_type)
     blocks = []
     for b in raw:
         if len(b) < 5:
@@ -1340,7 +1376,7 @@ def llm_verify_candidate(candidate: Dict, context_text: str) -> Optional[Dict]:
         "context_temperature",
         "crystal_structure",
         "space_group",
-    }
+    } | set(SAMPLE_CONDITION_FIELDS)
     out = {k: out.get(k, None) for k in expected}
 
     # Normalize empty/invalid structures defensively
@@ -1372,6 +1408,21 @@ def llm_verify_candidate(candidate: Dict, context_text: str) -> Optional[Dict]:
         out.get("crystal_structure"), is_list=True
     )
     out["space_group"] = norm_item(out.get("space_group"), is_list=True)
+    for f in SAMPLE_CONDITION_FIELDS:
+        item = out.get(f) if isinstance(out.get(f), dict) else {}
+        ev = item.get("evidence_span", "")
+        out[f] = {
+            "value": coerce_condition(
+                f, item.get("value"), ev if isinstance(ev, str) else ""
+            )
+        }
+    for f in out:  # format v2: every field a list of objects
+        if f not in SAMPLE_CONDITION_FIELDS and isinstance(out[f], dict):
+            out[f] = {
+                "value": coerce_condition(
+                    f, out[f].get("value"), out[f].get("evidence_span", "")
+                )
+            }
 
     if cache_path is not None:
         # Created lazily; see the note in phase_I_classify_genJSON.
@@ -1581,8 +1632,9 @@ PHASE2_AGENT_TOOLS: List[Dict[str, Any]] = [
         "name": "finalize",
         "description": (
             "Submit the verified XRD metadata and END the loop. "
-            "For each field, provide the value and an evidence_span (exact substring from the PDF). "
-            "If a field cannot be verified, set value to empty string (or empty list) and leave evidence_span empty."
+            "For each field, value is a LIST of {value, unit, note, evidence_span} "
+            "objects, one per value; evidence_span is an exact substring from the PDF. "
+            "If a field cannot be verified, set value to an empty list."
         ),
         "parameters": {
             "type": "object",
@@ -1816,14 +1868,87 @@ PHASE2_AGENT_TOOLS: List[Dict[str, Any]] = [
     },
 ]
 
+# Add the sample/measurement-condition fields to the finalize schema.
+for _tool in PHASE2_AGENT_TOOLS:
+    if _tool.get("name") == "finalize":
+        _params = _tool["parameters"]
+        for _f, (_t, _desc) in SAMPLE_CONDITION_FIELDS.items():
+            _params["properties"][_f] = {
+                "type": "object",
+                "description": _desc,
+            }
+            _params["required"].append(_f)
+        # format v2: each field's value is a list of {value, unit, note,
+        # evidence_span} objects (one per value); no field-level evidence_span
+        for _f in ALL_FIELDS:
+            _prop = _params["properties"].setdefault(_f, {"type": "object"})
+            _prop["properties"] = {
+                "value": {"type": "array", "items": condition_entry_schema(_f)}
+            }
+        # non-XRD structural values (RHEED, TEM, ...), with their method
+        _params["properties"][OTHER_FIELD] = {
+            "type": "array",
+            "description": OTHER_DESCRIPTION,
+            "items": other_entry_schema(),
+        }
+        _params["required"].append(OTHER_FIELD)
+
 
 PHASE2_AGENT_SYSTEM_PROMPT = """
 You are an XRD metadata verification agent. You are given a CANDIDATE JSON block
 containing XRD parameters extracted by regex from a scientific PDF.
 
 Your goal: verify each field against the actual PDF text, keeping only fields that
-are explicitly supported by evidence. For each field you keep, provide an evidence_span
-that is an exact substring copied from the PDF.
+are explicitly supported by evidence.
+
+VALUE FORMAT (every field below, in finalize): a LIST of objects, one per value,
+  {{"value": ..., "unit": ..., "note": ..., "evidence_span": ...}}
+  value         = the value as the paper writes it, WITHOUT its unit ("500", "8.168(2)",
+                  "P2/c", "Cu Kα", "room temperature", "powder"); no context words
+  unit          = its unit as written ("°C", "Å", "K", "g/cm³"); "" if none. If the unit
+                  is stated elsewhere (e.g. a table header "T (K)"), give that unit.
+  note          = context: phase, sample, preparation step, figure/curve ("ZnO phase",
+                  "annealing, 2 h in air", "Fig. 2a, blue curve"); "" if none
+  evidence_span = the exact sentence/phrase copied from the PDF that supports THIS value
+  NUMERIC fields (temperatures, pressure, wavelength, cell volume, density, formula
+  weight, Z, step size, peak positions, FWHM, each lattice parameter): value is ONE
+  plain number: digits, "." for decimals, "-" for minus, and the standard
+  uncertainty in brackets if the paper gives one ("1,000 °C" -> "1000", "−100 °C" ->
+  "-100", "8.168(2) Å" -> "8.168(2)", "~300 K" -> "300" with note "approximately",
+  "2 × 10⁻⁸ mbar" -> "2e-8"). Digits glued to "0C" / "0c" ("5000c", "800C") are
+  copied as printed (value "5000", unit "c"), never re-read: "800C" can be 80 °C
+  with the degree sign lost or a real 800 °C.
+  A room-temperature measurement is value "room temperature" (no number). The
+  paper's own wording stays in evidence_span. Several values are SEPARATE objects ("annealed at 600, 700 and
+  800 °C" -> three objects). A range or a limit is not one number: write it as the
+  paper does ("10–30", "below 7") and it is kept only as a record
+  (scan_range_2theta is the exception: its value is the range, e.g. "10-80").
+  Only values of THIS work's X-ray/neutron diffraction: a database-card, literature,
+  substrate or reference value, a calculated (DFT) value, and a value from another
+  technique are left out of these fields (put the card number in database_refs).
+  If you keep such a value anyway, its note MUST start with exactly one of
+  "reference:", "calculated:" or "other technique:" (e.g. "reference: ICDD
+  36-1451"); never write that only in the middle of the note.
+  An empty field is []. Every value must be about the X-ray diffraction data: a
+  value from another experiment (XPS, Raman, transport, calculations) is left out.
+  EXCEPTION, other_measurements: a STRUCTURAL value (lattice parameter, d-spacing,
+  crystal structure, phase, space group, cell volume, density) that the paper gives
+  from a technique that is NOT X-ray/neutron diffraction (RHEED, LEED, SAED/electron
+  diffraction, TEM/HRTEM, STM, AFM, Raman, EXAFS) goes ONLY in other_measurements,
+  one object {{"quantity", "value", "unit", "method", "note", "evidence_span"}} per
+  value, e.g. "RHEED streaks give a = 3.16 Å" ->
+  other_measurements: [{{"quantity": "lattice parameter a", "value": "3.16", "unit": "Å",
+    "method": "RHEED", "note": "", "evidence_span": "RHEED streaks give a = 3.16 Å"}}]
+  Never put such a value in lattice_parameters or another XRD field. Only values
+  MEASURED IN THIS WORK: a substrate, bulk/literature or database-card value the
+  paper quotes for comparison is left out, and so are calculated (DFT) values.
+  other_measurements is [] if none.
+  lattice_parameters: one object per phase whose value is
+  {{"a": {{"value": "5.43", "unit": "Å"}}, "c": {{"value": "4.95", "unit": "Å"}}}} and
+  whose note names the phase.
+Example: "films were annealed at 500 °C for 2 h in air" ->
+  synthesis_temperature: [{{"value": "500", "unit": "°C", "note": "annealing, 2 h in air",
+                            "evidence_span": "films were annealed at 500 °C for 2 h in air"}}]
 
 CANDIDATE FIELDS:
 - scan_range_2theta: the 2θ range (e.g. "10-80°")
@@ -1833,14 +1958,14 @@ CANDIDATE FIELDS:
 - context_temperature: temperatures mentioned (e.g. ["300°C", "RT"])
 - crystal_structure: crystal systems (e.g. ["fcc", "bcc"])
 - space_group: space groups (e.g. ["Fm-3m", "P63/mmc"])
-- lattice_parameters: unit cell parameters (e.g. {{"a": "5.43 Å", "b": "5.43 Å", "c": "5.43 Å", "α": "90°"}})
+- lattice_parameters: unit cell parameters a, b, c, α, β, γ (format: see VALUE FORMAT)
 - reported_phases: identified phase names, minerals, or ICDD/JCPDS refs (e.g. ["anatase", "rutile", "ICDD 21-1272"])
 - profile_function: peak profile function used in fitting (e.g. "pseudo-Voigt")
 - peak_positions_2theta: reported 2θ peak positions (e.g. ["25.3°", "48.0°"])
 - fwhm: reported full-width-at-half-maximum values (e.g. ["0.15°"])
 - formula_units_Z: number of formula units per unit cell (e.g. "4")
 - chemical_formula: stoichiometric formula of the main material (e.g. "Np2O5", "NiFe2O4")
-- database_refs: ICSD, COD, or Materials Project reference numbers (e.g. ["ICSD 12345"])
+- database_refs: ICSD, COD, ICDD/JCPDS PDF card or Materials Project reference numbers (e.g. ["ICSD 12345", "JCPDS 36-1451"]); a card number listed with a phase also goes here; a database named without a number is not a reference
 - xray_density: X-ray/theoretical density in g/cm3 (e.g. "5.36 g/cm³")
 - cell_volume: unit cell volume in ų (e.g. "588.97 ų")
 - space_group_number: International Tables space group number 1-230 (e.g. "62", "227")
@@ -1848,6 +1973,58 @@ CANDIDATE FIELDS:
 - radiation_wavelength: radiation wavelength as a numeric value in Å (e.g. "1.5406 Å")
 - wyckoff_positions: Wyckoff sites mentioned (e.g. ["4a", "8c"])
 - miller_indices: Miller indices (hkl) of XRD peaks (e.g. ["(111)", "(220)", "(311)"])
+
+SAMPLE / MEASUREMENT-CONDITION FIELDS (no regex candidate; find them yourself,
+usually in the experimental/methods section, the figure caption or the legend).
+Same VALUE FORMAT as above.
+- measurement_temperature: temperature(s) at which the XRD patterns were RECORDED
+  ("room temperature", "100 K", "25-800 °C" with note "in situ heating"). For a figure,
+  one object per temperature at which its patterns were measured (one per legend
+  entry if the legend gives temperatures; say which curve in note).
+- synthesis_temperature: processing temperatures of the measured sample; the step
+  (annealing, sintering, calcination, growth, ...) goes in note.
+- sample_form: "powder", "thin film", "single crystal", "bulk polycrystalline",
+  "nanoparticles" or "other: <text>".
+- measurement_pressure: pressure during the XRD measurement ("5.2 GPa").
+- measurement_atmosphere: gas/environment during the measurement ("vacuum", "Ar").
+- diffraction_geometry: "Bragg-Brentano theta-2theta", "grazing incidence",
+  "transmission", "Debye-Scherrer capillary", "single-crystal four-circle".
+- diffractometer: make/model of the LABORATORY diffractometer ("Bruker D8 Advance").
+- facility: synchrotron/large facility, as named ("SPring-8", "Advanced Photon Source").
+- beamline: beamline at that facility ("BL02B1", "11-BM").
+  "BL02B1 beamline of SPring-8" -> facility "SPring-8", beamline "BL02B1".
+  A lab paper fills only diffractometer; "synchrotron XRD" with no name -> leave
+  facility and beamline empty.
+Rules for these fields:
+- measurement_temperature vs synthesis_temperature: a temperature the sample was
+  heated/annealed/sintered/grown/calcined/dried at is synthesis_temperature, even if
+  the pattern label names it (e.g. "annealed at 600 °C" -> synthesis). Only a
+  temperature at which the diffraction data were COLLECTED is measurement_temperature
+  (in-situ heating XRD is measurement_temperature).
+- "prepared at", "synthesized at", "as-prepared at room temperature" describe the
+  SAMPLE, never the measurement: they are never measurement_temperature.
+- A paper often has several experiments (XRD, transport, Raman, magnetometry,
+  synthesis). measurement_pressure, measurement_atmosphere, measurement_temperature,
+  diffraction_geometry, diffractometer, facility and beamline must come from a
+  sentence about the X-RAY
+  DIFFRACTION measurement itself. A pressure or atmosphere of another experiment or
+  of the synthesis is NOT an XRD condition: leave the field empty.
+- Never report a value whose note would say it is NOT for the XRD measurement or
+  NOT for this sample (e.g. "transport measurement", "not stated for XRD"): leave
+  the field empty instead.
+- Source furnace or effusion-cell temperatures are not sample temperatures.
+- Do not convert "room temperature" to a number; copy what the paper says.
+- Leave a field empty if the paper does not state it. Do not infer from general knowledge.
+- context_temperature remains: all temperatures mentioned (legacy field).
+Figure scope ("This is for Figure N"):
+- For measurement_temperature and synthesis_temperature, use what the caption or
+  legend of THAT figure states. If they state temperatures, report only those.
+  If they state none, you may use a temperature the text says applies to ALL samples
+  (e.g. "all films were annealed at 500 °C"), but not a list of temperatures that
+  belong to different figures or samples.
+- sample_form, diffractometer, facility and beamline: only those used for THAT
+  figure's data when the paper
+  uses more than one (e.g. powder pattern in Fig. 1 vs single-crystal data elsewhere).
 
 Strategy:
 1. Start with get_methods_text — methods/experimental sections usually contain
@@ -1899,49 +2076,23 @@ def _execute_phase2_tool(
 
 def _normalize_finalize_output(args: Dict) -> Dict:
     """Normalize a finalize call's arguments into the standard Phase 2 verified schema."""
-    # field_name -> type: "str", "list", "dict"
-    expected = {
-        "scan_range_2theta": "str",
-        "step_size": "str",
-        "radiation": "str",
-        "software": "list",
-        "context_temperature": "list",
-        "crystal_structure": "list",
-        "space_group": "list",
-        "lattice_parameters": "dict",
-        "reported_phases": "list",
-        "profile_function": "str",
-        "peak_positions_2theta": "list",
-        "fwhm": "list",
-        # CIF-comparison fields
-        "formula_units_Z": "str",
-        "chemical_formula": "str",
-        "database_refs": "list",
-        "xray_density": "str",
-        "cell_volume": "str",
-        "space_group_number": "str",
-        "formula_weight": "str",
-        "radiation_wavelength": "str",
-        "wyckoff_positions": "list",
-        "miller_indices": "list",
-    }
     out = {}
-    for field, ftype in expected.items():
-        item = args.get(field)
-        if not isinstance(item, dict):
-            item = {}
-        default = [] if ftype == "list" else ({} if ftype == "dict" else "")
-        val = item.get("value", default)
+    for field in ALL_FIELDS:
+        # format v2: a list of {value, unit, note, evidence_span} objects; a
+        # field-level evidence_span (older form) is given to values without one
+        item = args.get(field) if isinstance(args.get(field), dict) else {}
         ev = item.get("evidence_span", "")
-        if ftype == "list" and not isinstance(val, list):
-            val = []
-        elif ftype == "dict" and not isinstance(val, dict):
-            val = {}
-        elif ftype == "str" and not isinstance(val, str):
-            val = str(val) if val else ""
-        if not isinstance(ev, str):
-            ev = ""
-        out[field] = {"value": val, "evidence_span": ev}
+        out[field] = {
+            "value": coerce_condition(
+                field, item.get("value"), ev if isinstance(ev, str) else ""
+            )
+        }
+    # non-XRD values: kept apart, never in an XRD field. One the agent
+    # filed here with an XRD method is not kept, but logged
+    as_xrd = []
+    out[OTHER_FIELD] = {"value": coerce_other(args.get(OTHER_FIELD), as_xrd)}
+    if as_xrd:
+        out[OTHER_FIELD]["dropped_xrd_method"] = as_xrd
     return out
 
 
@@ -1982,11 +2133,12 @@ def run_phase2_verify_agent(
 
     trace = []
     final = None
+    stop_reason = "out_of_steps"  # changed below if the loop ends another way
 
     for step in range(PHASE2_AGENT_MAX_STEPS):
         try:
             _t0 = time.time()
-            tool_calls, _ = caller.call(PHASE2_AGENT_TOOLS)
+            tool_calls, reply_text = caller.call(PHASE2_AGENT_TOOLS)
             elapsed = time.time() - _t0
 
             from diffai.xrdreader.usage_tracker import get_tracker
@@ -2001,12 +2153,24 @@ def run_phase2_verify_agent(
             )
         except Exception as e:
             print(f"{log_prefix}[phase2_agent] API failed: {repr(e)}")
+            stop_reason = "api_error"
             break
 
         if not tool_calls:
             print(
-                f"{log_prefix}[phase2_agent] step {step+1}: no tool calls; stopping."
+                f"{log_prefix}[phase2_agent] step {step+1}: text reply instead "
+                "of a tool call; stopping."
             )
+            # keep what the agent wrote, so the trace shows it
+            trace.append(
+                {
+                    "step": step + 1,
+                    "tool": "_text_reply",
+                    "args": {},
+                    "observation": (reply_text or "")[:2000],
+                }
+            )
+            stop_reason = "text_reply"
             break
 
         stop_loop = False
@@ -2037,17 +2201,92 @@ def run_phase2_verify_agent(
                     "observation": observation[:2000],
                 }
             )
+            if step == PHASE2_AGENT_MAX_STEPS - 2:
+                # next call is the last one: without finalize, every field
+                # of this scope would be lost (budget exhausted)
+                observation += (
+                    "\n\n[BUDGET] Your next call is the LAST one. Call finalize "
+                    "now with the fields verified so far; leave the rest empty."
+                )
             caller.add_tool_result(call_id, name, observation)
 
         if stop_loop:
             break
 
+    if final is None and stop_reason in ("text_reply", "out_of_steps"):
+        # The agent ended without finalize (text reply or out of steps).
+        # Ask once more in the same conversation, with finalize as the ONLY
+        # tool and forced, so it writes down what it already found.
+        print(
+            f"{log_prefix}[phase2_agent] no finalize ({stop_reason}); "
+            "asking once more with finalize forced."
+        )
+        finalize_only = [
+            t for t in PHASE2_AGENT_TOOLS if t.get("name") == "finalize"
+        ]
+        caller.add_user_message(
+            "Stop searching. Call the finalize tool now with the values you "
+            "have already verified (with their quotes); an empty list for "
+            "every other field. Do not answer in text."
+        )
+        try:
+            _t0 = time.time()
+            tool_calls, reply_text = caller.call(
+                finalize_only, force_tool="finalize"
+            )
+            elapsed = time.time() - _t0
+            from diffai.xrdreader.usage_tracker import get_tracker
+
+            usage = caller.get_last_call_usage()
+            get_tracker().log_call(
+                phase="phase2_agent",
+                model=model,
+                input_tokens=usage["input_tokens"],
+                output_tokens=usage["output_tokens"],
+                wall_seconds=elapsed,
+            )
+        except Exception as e:
+            print(
+                f"{log_prefix}[phase2_agent] finalize retry failed: {repr(e)}"
+            )
+            tool_calls, reply_text = [], ""
+        for tc in tool_calls:
+            if tc["name"] == "finalize":
+                final = _normalize_finalize_output(tc["arguments"])
+                trace.append(
+                    {
+                        "step": len(trace) + 1,
+                        "tool": "finalize",
+                        "args": final,
+                        "observation": f"(finalize retry after {stop_reason})",
+                    }
+                )
+                break
+        if final is None and reply_text:
+            trace.append(
+                {
+                    "step": len(trace) + 1,
+                    "tool": "_text_reply",
+                    "args": {},
+                    "observation": reply_text[:2000],
+                }
+            )
+
     steps_used = len(trace)
     if final is None:
         print(
-            f"{log_prefix}[phase2_agent] budget exhausted after {steps_used} steps."
+            f"{log_prefix}[phase2_agent] no values saved for this scope "
+            f"(reason: {stop_reason}, {steps_used} trace entries)."
         )
         final = _normalize_finalize_output({})
+
+    # each value carries its own quote: flag quotes not in the PDF
+    # (the agent's tools read PyMuPDF text, the regex pass pdfplumber text:
+    # a quote found in either counts)
+    corpus = list(pages_text) + [p.get_text() for p in doc]
+    for f in (*ALL_FIELDS, OTHER_FIELD):
+        if isinstance(final.get(f), dict):
+            mark_condition_evidence(final[f].get("value"), corpus)
 
     final["agent_trace"] = trace
     final["steps_used"] = steps_used
@@ -2088,6 +2327,7 @@ def enrich_one_phase1_json(phase1_json_path: Path):
 
     with pdfplumber.open(str(pdf_path)) as pdf:
         for i, page in enumerate(pdf.pages, start=1):
+            fix_page_chars(page)  # '80⁰C', '10⁻⁶', 'P6₃' read from the PDF
             lines, paras, txt = extract_lines_and_paras(page)
             page_cache[i] = (lines, paras, txt)
             pages_text.append(txt)
@@ -2235,6 +2475,28 @@ def enrich_one_phase1_json(phase1_json_path: Path):
                     pdf_path=str(pdf_path),
                 )
 
+            # Figure-level temperatures must be the ones this figure's
+            # caption/legend states (if it states any).
+            temp_filter_log = {}
+            if isinstance(fig_verified_struct, dict):
+                from diffai.xrdreader.temperature_filter import (
+                    filter_figure_temperatures,
+                )
+
+                for tf in ("measurement_temperature", "synthesis_temperature"):
+                    item = fig_verified_struct.get(tf)
+                    if not isinstance(item, dict):
+                        continue
+                    kept, dropped = filter_figure_temperatures(
+                        tf,
+                        item.get("value"),
+                        cap,
+                        plot_info.get("legend_entries"),
+                    )
+                    if dropped:
+                        item["value"] = kept
+                        temp_filter_log[tf] = dropped
+
             # Strip agent_trace from verified struct; store separately.
             fig_agent_trace = {}
             if isinstance(fig_verified_struct, dict):
@@ -2262,6 +2524,8 @@ def enrich_one_phase1_json(phase1_json_path: Path):
                     fig_verified_struct or {}
                 ),
                 "agent_decision": {**fig_agent_decision, **fig_agent_trace},
+                # values removed because the caption/legend names other ones
+                "temperature_filter_dropped": temp_filter_log,
             }
 
             # --- Data-metadata linking: provenance + figure_id ---

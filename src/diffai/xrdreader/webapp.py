@@ -2488,6 +2488,25 @@ def extract_mp_hints_from_json(data):
             text = str(value).strip()
             if not text:
                 continue
+            keys = [
+                re.sub(r"\[\d+\]$", "", k) for k in path.lower().split(".")
+            ]
+            # format v2: unit, note and quote are not the value; non-XRD
+            # values (RHEED, TEM, ...) and their method names are no
+            # formula hints
+            if (
+                keys[-1]
+                in (
+                    "unit",
+                    "note",
+                    "evidence_span",
+                    "quantity",
+                    "method",
+                    "method_class",
+                )
+                or "other_measurements" in keys
+            ):
+                continue
             raw_strings.append((path.lower(), text))
 
     seen_formula = set()
@@ -2495,7 +2514,10 @@ def extract_mp_hints_from_json(data):
     seen_sg = set()
 
     for path, text in raw_strings:
-        last_key = path.split(".")[-1].lower()
+        keys = [re.sub(r"\[\d+\]$", "", k) for k in path.split(".")]
+        if keys[-1] == "value" and len(keys) > 1:
+            keys = keys[:-1]  # format v2: the field the value belongs to
+        last_key = keys[-1].lower()
 
         if any(hint in last_key for hint in FORMULA_KEY_HINTS):
             formula_candidate = normalize_formula_like(text)
@@ -3216,7 +3238,7 @@ if st.session_state.current_page == "home":
                 <div class="tool-name">XRDreader</div>
                 <div class="tool-desc">
                     Extract XRD data from scientific papers. Downloads PDFs, screens for XRD content,
-                    detects figures, extracts metadata, and digitizes diffraction curves.
+                    detects figures, extracts metadata, and verifies it against the paper.
                 </div>
                 <span class="tool-status ready">Ready</span>
             </div>
