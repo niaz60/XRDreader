@@ -73,3 +73,51 @@ def test_input_dir_implies_no_download():
 def test_set_overrides_any_key():
     _apply_cli_flags(["--set", "PHASE1_MODEL=gpt-4o"])
     assert os.environ["PHASE1_MODEL"] == "gpt-4o"
+
+
+def test_no_cif_turns_the_cif_write_off():
+    _apply_cli_flags(["--full-run", "--no-cif"])
+    assert os.environ["WRITE_RUN_CIF"] == "false"
+
+
+def test_cif_flags_parse():
+    args = _apply_cli_flags(["--to-xjson", "a.cif", "b.cif", "-o", "out"])
+    assert args.to_xjson == ["a.cif", "b.cif"] and args.output_dir == "out"
+    assert _apply_cli_flags(["--to-cif"]).to_cif == "."
+
+
+def test_to_xjson_and_to_cif(tmp_path):
+    """CIF -> XRDreader JSON (--to-xjson), then that JSON -> CIF (--to-cif)
+    from a run-like folder: no API calls."""
+    from diffai.xrdreader.app import to_cif, to_xjson
+
+    cif = tmp_path / "x.cif"
+    cif.write_text(
+        "data_x\n_cell_length_a 5.1535\n_symmetry_space_group_name_H-M "
+        "'C 1'\n_chemical_formula_sum 'Al2 H4 O9 Si2'\n",
+        encoding="utf-8",
+    )
+    to_xjson([str(cif)])  # next to the CIF
+    assert (tmp_path / "x.json").is_file()
+    assert (tmp_path / "x__cif_import_log.json").is_file()
+
+    results = tmp_path / "run" / "results"
+    results.mkdir(parents=True)
+    (tmp_path / "x.json").replace(results / "x__phase3_validated_FINAL.json")
+    to_cif(str(tmp_path / "run"))
+    assert (tmp_path / "run" / "cif" / "x" / "XRDreader_per_paper.cif").is_file()
+
+
+def test_to_xjson_checks_every_file_first(tmp_path):
+    from diffai.xrdreader.app import to_xjson
+
+    with pytest.raises(SystemExit, match="missing.cif"):
+        to_xjson([str(tmp_path / "missing.cif")])
+    assert not list(tmp_path.iterdir())
+
+
+def test_to_cif_with_no_results_errors(tmp_path):
+    from diffai.xrdreader.app import to_cif
+
+    with pytest.raises(SystemExit, match="No final JSON"):
+        to_cif(str(tmp_path))

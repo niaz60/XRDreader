@@ -55,6 +55,9 @@ RUN_JSON_VERIFY_AGENT = get_bool(
 # Write report.html into the run folder when the run finishes. It reads the run's
 # own output files, costs nothing extra, and lets anyone see what happened.
 WRITE_RUN_REPORT = get_bool("WRITE_RUN_REPORT", True)
+# Write each paper's results as CIF (cif/ in the run folder) when the run
+# finishes. No API calls: a conversion of the final JSON files.
+WRITE_RUN_CIF = get_bool("WRITE_RUN_CIF", True)
 
 # ======================================================================================
 # DOWNLOAD SOURCE SWITCHES
