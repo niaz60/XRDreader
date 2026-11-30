@@ -33,10 +33,14 @@ _xrdreader_figure.page                   7
 _xrdreader_figure.caption                'Fig. 3. X-ray diffraction data recorded using Co-K\a1 radiation from specimens with (a) pure Cu, (b) Cu-1at.%Ni and (c) Cu-3at.%Ni substrate material are indicated as black data points. The specimens were heat treated at 523 K for 18 h. The calculated intensity considering Cu, \e-Cu3Sn, \h-Cu6Sn5 and SnO (Pawley fit) is shown in red. The difference curves between measurement and refinement are shown in blue at the bottom. The dotted arrows in (a) indicate the reflections, which pertain to SnO and the reflections marked by drawn through arrows in (b) can be assigned to the \z phase. The visible reflections of the Cu and the \h phase are indexed with the corresponding hkls. All other reflections correspond to the \e phase.'
 _xrdreader_figure.material               'pure Cu'
 # ---- measurement (standard CIF, powder dictionary) ---------------------
-_xrdreader_sample.form                   powder   # reported as: powder (PXRD) (specimens dedicated to powder X-ray diffraction (PXRD) measurements)
-_pd_prep.temperature                     523   # reported as: 523 K (heat treatment/annealing for Fig. 3 specimens, 18 h)
-_diffrn_measurement.device_make          'Bruker D8 ADVANCE'   # reported as: Bruker D8 ADVANCE (Co tube; Johannson monochromator; LYNXEYE detector)
-_pd_instr.geometry                       'symmetric reflection'   # reported as: symmetric reflection (PXRD type (1) used for all specimens; Fig. 3 is PXRD patterns)
+# reported as: powder (PXRD) (specimens dedicated to powder X-ray diffraction (PXRD) measurements)
+_xrdreader_sample.form                   powder
+# reported as: 523 K (heat treatment/annealing for Fig. 3 specimens, 18 h)
+_pd_prep.temperature                     523
+# reported as: Bruker D8 ADVANCE (Co tube; Johannson monochromator; LYNXEYE detector)
+_diffrn_measurement.device_make          'Bruker D8 ADVANCE'
+# reported as: symmetric reflection (PXRD type (1) used for all specimens; Fig. 3 is PXRD patterns)
+_pd_instr.geometry                       'symmetric reflection'
 _computing.structure_refinement          TOPAS
 _pd_proc_ls.profile_function             'modified Thompson-Cox-Hastings pseudo-Voigt'
 # ---- XRDreader items: legend, values not written, values as reported (cif_xrdreader.dic) ----
@@ -180,19 +184,26 @@ _xrdreader_figure.page                   8
 _xrdreader_figure.caption                'Fig. 4.  X-ray diffraction data recorded using Co-K\a1 radiation from specimens with (a) pure Cu, (b) Cu-1at.%Ni and (c) Cu-3at.%Ni substrate material are indicated as black data points. The specimens were heat treated at 573 K for 18 h. The calculated intensity, considering Cu, \e-Cu3Sn, \h-Cu6Sn5 and \z-Cu10Sn3 (Pawley fit) is shown in red. The difference curves between measurement and refinement are shown in blue at the bottom. The arrows in (b) indicate the reflections, which can be assigned to the \z phase, whereas the arrow in (c) indicates a reflection which could not be fitted using any reference from Table I. The visible reflections of the Cu and the \h phase are indexed with the corresponding hkls. All unmarked reflections correspond to the \e phase.'
 _xrdreader_figure.material               'pure Cu'
 # ---- measurement (standard CIF, powder dictionary) ---------------------
-_xrdreader_sample.form                   powder   # reported as: powder (powder X-ray diffraction (PXRD) measurements)
-_pd_prep.temperature                     573   # reported as: 573 K (heat treated for 18 h (Fig. 4 specimens))
-_diffrn_measurement.device_make          'Bruker D8 ADVANCE'   # reported as: Bruker D8 ADVANCE (symmetric reflection PXRD; Co tube; Johansson monochromator; LYNXEYE detector)
-_pd_instr.geometry                       'symmetric reflection'   # reported as: symmetric reflection (PXRD measurement type)
-_pd_meas.2theta_range_min                20   # reported as: 20-120 \%
-_pd_meas.2theta_range_max                120   # reported as: 20-120 \%
+# reported as: powder (powder X-ray diffraction (PXRD) measurements)
+_xrdreader_sample.form                   powder
+# reported as: 573 K (heat treated for 18 h (Fig. 4 specimens))
+_pd_prep.temperature                     573
+# reported as: Bruker D8 ADVANCE (symmetric reflection PXRD; Co tube; Johansson monochromator; LYNXEYE detector)
+_diffrn_measurement.device_make          'Bruker D8 ADVANCE'
+# reported as: symmetric reflection (PXRD measurement type)
+_pd_instr.geometry                       'symmetric reflection'
+# reported as: 20-120 \%
+_pd_meas.2theta_range_min                20
+# reported as: 20-120 \%
+_pd_meas.2theta_range_max                120
 _computing.structure_refinement          TOPAS
 _pd_proc_ls.profile_function             'modified Thompson-Cox-Hastings pseudo-Voigt'
 loop_
  _diffrn_radiation_wavelength.id
  _diffrn_radiation_wavelength.value
  _diffrn_radiation_wavelength.type
- 1  ?  'Co K\a'   # Co-K\a
+ # Co-K\a
+ 1  ?  'Co K\a'
 # ---- XRDreader items: legend, values not written, values as reported (cif_xrdreader.dic) ----
 loop_
  _xrdreader_legend.id
@@ -319,19 +330,26 @@ _xrdreader_figure.page                   9
 _xrdreader_figure.caption                'Fig. 5. Powder X-ray diffraction data recorded using Co-K\a1 radiation from specimens with (a) pure Cu, (b) Cu-1at.%Ni and (c) Cu-3at.%Ni substrate material are indicated as black data points. The specimens were heat treated at 623 K for 18 h. The calculated intensity considering Cu, \e-Cu3Sn, \h-Cu6Sn5 and \z-Cu10Sn3 (Pawley fit) is shown in red. The difference curves between measurement and refinement are shown in blue at the bottom. The arrows indicate the reflections which could not be fitted using any reference from Table I and hence are fitted with single peak phases. The reflections belonging to the \z phase are marked with the corresponding hkls.'
 _xrdreader_figure.material               Cu
 # ---- measurement (standard CIF, powder dictionary) ---------------------
-_xrdreader_sample.form                   powder   # reported as: powder (Figure 5 caption: powder XRD)
-_pd_prep.temperature                     623   # reported as: 623 K (Figure 5 specimens heat treated at 623 K for 18 h)
-_diffrn_measurement.device_make          'Bruker D8 ADVANCE'   # reported as: Bruker D8 ADVANCE (symmetric reflection PXRD diffractometer (Co tube; Johannson monochromator; LYNXEYE detector))
-_pd_instr.geometry                       'symmetric reflection'   # reported as: symmetric reflection (PXRD type (two types performed; symmetric reflection used on all specimens))
-_pd_meas.2theta_range_min                20   # reported as: 20-120 \%
-_pd_meas.2theta_range_max                120   # reported as: 20-120 \%
+# reported as: powder (Figure 5 caption: powder XRD)
+_xrdreader_sample.form                   powder
+# reported as: 623 K (Figure 5 specimens heat treated at 623 K for 18 h)
+_pd_prep.temperature                     623
+# reported as: Bruker D8 ADVANCE (symmetric reflection PXRD diffractometer (Co tube; Johannson monochromator; LYNXEYE detector))
+_diffrn_measurement.device_make          'Bruker D8 ADVANCE'
+# reported as: symmetric reflection (PXRD type (two types performed; symmetric reflection used on all specimens))
+_pd_instr.geometry                       'symmetric reflection'
+# reported as: 20-120 \%
+_pd_meas.2theta_range_min                20
+# reported as: 20-120 \%
+_pd_meas.2theta_range_max                120
 _computing.structure_refinement          TOPAS
 _pd_proc_ls.profile_function             'modified Thompson-Cox-Hastings pseudo-Voigt'
 loop_
  _diffrn_radiation_wavelength.id
  _diffrn_radiation_wavelength.value
  _diffrn_radiation_wavelength.type
- 1  ?  'Co K\a'   # Co-K\a
+ # Co-K\a
+ 1  ?  'Co K\a'
 # ---- XRDreader items: legend, values not written, values as reported (cif_xrdreader.dic) ----
 loop_
  _xrdreader_legend.id
@@ -458,8 +476,10 @@ _xrdreader_figure.page                   10
 _xrdreader_figure.caption                'Fig. 6.  X-ray diffraction data recorded using Cu radiation from a specimen with a Cu-3at.%Ni substrate are indicated as black data points and calculated intensity curve (Pawley refinement) in red. The specimen was heat treated at 623 K for 18 h. The calculated refinement curves, using \z-Cu10Sn3 are shown in red. Using an Eulerian cradle, an additional tilting with \c = 0\% (a), 15\% (b), 30\% (c) and 50\% (d) was performed. The reflections were indexed with the corresponding hkl and the calculated \f angle under which it should occur for an ideal texture [Eq (1)]. The non-indexed reflections belong to Cu, \e-Cu3Sn and \h-Cu6Sn5.'
 _xrdreader_figure.material               'specimen with a Cu-3at.%Ni substrate'
 # ---- measurement (standard CIF, powder dictionary) ---------------------
-_xrdreader_sample.form                   powder   # reported as: powder (powder X-ray diffraction (PXRD) measurements)
-_pd_prep.temperature                     623   # reported as: 623 K (Fig. 6 specimen heat treated at 623 K for 18 h)
+# reported as: powder (powder X-ray diffraction (PXRD) measurements)
+_xrdreader_sample.form                   powder
+# reported as: 623 K (Fig. 6 specimen heat treated at 623 K for 18 h)
+_pd_prep.temperature                     623
 _computing.structure_refinement          TOPAS
 _pd_proc_ls.profile_function             'modified Thompson-Cox-Hastings pseudo-Voigt'
 # ---- XRDreader items: legend, values not written, values as reported (cif_xrdreader.dic) ----

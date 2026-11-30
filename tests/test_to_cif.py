@@ -79,7 +79,10 @@ def test_blocks_are_linked_by_ids(cif):
 
 
 def test_loops_written(cif):
-    assert re.search(r"_database_related.entry_code\n 1  PDF  36-1451", cif)
+    # a row's comment, if any, is on its own line above the row
+    assert re.search(
+        r"_database_related.entry_code\n(?: #.*\n)? 1  PDF  36-1451", cif
+    )
     assert re.search(r"_pd_refln.phase_id\n 1  0  0  ", cif)
     assert "_pd_peak.2theta_maximum" in cif
 

@@ -23,7 +23,8 @@ _pd_diffractogram.id                     Rietveld_refinement_ee7ca9_doc
 _pd_diffractogram.diffrn_id              Rietveld_refinement_ee7ca9_doc_D
 _diffrn.id                               Rietveld_refinement_ee7ca9_doc_D
 # ---- measurement (standard CIF, powder dictionary) ---------------------
-_diffrn.ambient_temperature              1.5   # reported as: 1.5 K
+# reported as: 1.5 K
+_diffrn.ambient_temperature              1.5
 # ---- XRDreader items: legend, values not written, values as reported (cif_xrdreader.dic) ----
 loop_
  _xrdreader_source_evidence.id
@@ -42,22 +43,31 @@ _structure.diffrn_id                     Rietveld_refinement_ee7ca9_doc_D
 # ---- phase (standard CIF) ----------------------------------------------
 # single, unnamed phase
 _chemical_formula.sum                    'Al2 H4 O9 Si2'
-_cell.length_a                           5.1535   # reported as: 5.1535 \%A
-_cell.length_b                           8.9419   # reported as: 8.9419 \%A
-_cell.length_c                           7.3906   # reported as: 7.3906 \%A
-_cell.angle_alpha                        91.926   # reported as: 91.926 \%
-_cell.angle_beta                         105.046   # reported as: 105.046 \%
-_cell.angle_gamma                        89.797   # reported as: 89.797 \%
-_cell.volume                             328.708   # reported as: 328.708 \%A^3^
+# reported as: 5.1535 \%A
+_cell.length_a                           5.1535
+# reported as: 8.9419 \%A
+_cell.length_b                           8.9419
+# reported as: 7.3906 \%A
+_cell.length_c                           7.3906
+# reported as: 91.926 \%
+_cell.angle_alpha                        91.926
+# reported as: 105.046 \%
+_cell.angle_beta                         105.046
+# reported as: 89.797 \%
+_cell.angle_gamma                        89.797
+# reported as: 328.708 \%A^3^
+_cell.volume                             328.708
 _cell.formula_units_Z                    2
 _space_group.crystal_system              triclinic
 _space_group.IT_number                   1
-_exptl_crystal.density_diffrn            2.608   # reported as: 2.608 g/cm^3^
+# reported as: 2.608 g/cm^3^
+_exptl_crystal.density_diffrn            2.608
 loop_
  _database_related.id
  _database_related.database_id
  _database_related.entry_code
- 1  COD  9009234   # COD 9009234
+ # COD 9009234
+ 1  COD  9009234
 loop_
  _atom_site.label
  _atom_site.Wyckoff_symbol

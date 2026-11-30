@@ -33,32 +33,54 @@ _xrdreader_figure.page                   6
 _xrdreader_figure.caption                'Figure 3: XRD models of binary nanoparticles (ZnO)0.5 (ZrO2)0.5 prepared at (a) room temperature 30 \% C and calcination temperatures (b) 500\%c (c) 600\%c (d) 700\%c and (e) 800\%c'
 _xrdreader_figure.material               '(ZnO)0.5 (ZrO2)0.5'
 # ---- measurement (standard CIF, powder dictionary) ---------------------
-_xrdreader_sample.form                   nanoparticles   # reported as: nanoparticles (binary nanoparticles in Fig. 3 caption)
-_diffrn.ambient_temperature              303.15   # reported as: 30 \%C (XRD pattern set includes sample prepared at room temperature 30\%C (Figure 3 caption))
-_diffrn_measurement.device_make          'Broker D8 Advance'   # reported as: Broker D8 Advance (X-ray diffract meter)
+# reported as: nanoparticles (binary nanoparticles in Fig. 3 caption)
+_xrdreader_sample.form                   nanoparticles
+# reported as: 30 \%C (XRD pattern set includes sample prepared at room temperature 30\%C (Figure 3 caption))
+_diffrn.ambient_temperature              303.15
+# reported as: Broker D8 Advance (X-ray diffract meter)
+_diffrn_measurement.device_make          'Broker D8 Advance'
 loop_
  _pd_peak.id
  _pd_peak.2theta_maximum
  _pd_peak.width_2theta
- 1  31.75  ?   # reported: 31.75 \%
- 2  32.00  ?   # reported: 32.00 \%
- 3  34.44  ?   # reported: 34.44 \%
- 4  50.00  ?   # reported: 50.00 \%
- 5  54.00  ?   # reported: 54.00 \%
- 6  56.55  ?   # reported: 56.55 \%
- 7  57.00  ?   # reported: 57.00 \%
- 8  63.00  ?   # reported: 63.00 \%
- 9  67.39  ?   # reported: 67.39 \%
- 10  68.00  ?   # reported: 68.00 \%
- 11  24.33  ?   # reported: 24.33 \%
- 12  29.72  ?   # reported: 29.72 \%
- 13  34.63  ?   # reported: 34.63 \%
- 14  35.00  ?   # reported: 35.00 \%
- 15  36.00  ?   # reported: 36.00 \%
- 16  42.00  ?   # reported: 42.00 \%
- 17  47.00  ?   # reported: 47.00 \%
- 18  49.61  ?   # reported: 49.61 \%
- 19  69.00  ?   # reported: 69.00 \%
+ # reported: 31.75 \%
+ 1  31.75  ?
+ # reported: 32.00 \%
+ 2  32.00  ?
+ # reported: 34.44 \%
+ 3  34.44  ?
+ # reported: 50.00 \%
+ 4  50.00  ?
+ # reported: 54.00 \%
+ 5  54.00  ?
+ # reported: 56.55 \%
+ 6  56.55  ?
+ # reported: 57.00 \%
+ 7  57.00  ?
+ # reported: 63.00 \%
+ 8  63.00  ?
+ # reported: 67.39 \%
+ 9  67.39  ?
+ # reported: 68.00 \%
+ 10  68.00  ?
+ # reported: 24.33 \%
+ 11  24.33  ?
+ # reported: 29.72 \%
+ 12  29.72  ?
+ # reported: 34.63 \%
+ 13  34.63  ?
+ # reported: 35.00 \%
+ 14  35.00  ?
+ # reported: 36.00 \%
+ 15  36.00  ?
+ # reported: 42.00 \%
+ 16  42.00  ?
+ # reported: 47.00 \%
+ 17  47.00  ?
+ # reported: 49.61 \%
+ 18  49.61  ?
+ # reported: 69.00 \%
+ 19  69.00  ?
 # ---- XRDreader items: legend, values not written, values as reported (cif_xrdreader.dic) ----
 loop_
  _xrdreader_legend.id
@@ -89,7 +111,8 @@ _structure.phase_id                      International_30b571_fig3_P0
 _structure.diffrn_id                     International_30b571_fig3_D
 # ---- phase (standard CIF) ----------------------------------------------
 # values not tied to a named phase
-_chemical_formula.sum                    'O1.5 Zn0.5 Zr0.5'   # reported as: (ZnO)0.5 (ZrO2)0.5
+# reported as: (ZnO)0.5 (ZrO2)0.5
+_chemical_formula.sum                    'O1.5 Zn0.5 Zr0.5'
 loop_
  _refln.index_h
  _refln.index_k
@@ -171,10 +194,14 @@ _xrdreader_figure.page                   6
 _xrdreader_figure.material               '(ZnO)0.5 (ZrO2)0.5'
 _xrdreader_figure.curve_of               International_30b571_fig3
 # ---- measurement (standard CIF, powder dictionary) ---------------------
-_xrdreader_sample.form                   nanoparticles   # reported as: nanoparticles (binary nanoparticles in Fig. 3 caption)
-_pd_prep.temperature                     773.15   # reported as: 500 \%c (calcination temperature (Fig. 3b))
-_diffrn.ambient_temperature              303.15   # reported as: 30 \%C (XRD pattern set includes sample prepared at room temperature 30\%C (Figure 3 caption))
-_diffrn_measurement.device_make          'Broker D8 Advance'   # reported as: Broker D8 Advance (X-ray diffract meter)
+# reported as: nanoparticles (binary nanoparticles in Fig. 3 caption)
+_xrdreader_sample.form                   nanoparticles
+# reported as: 500 \%c (calcination temperature (Fig. 3b))
+_pd_prep.temperature                     773.15
+# reported as: 30 \%C (XRD pattern set includes sample prepared at room temperature 30\%C (Figure 3 caption))
+_diffrn.ambient_temperature              303.15
+# reported as: Broker D8 Advance (X-ray diffract meter)
+_diffrn_measurement.device_make          'Broker D8 Advance'
 # ---- XRDreader items: legend, values not written, values as reported (cif_xrdreader.dic) ----
 loop_
  _xrdreader_source_evidence.id
@@ -203,10 +230,14 @@ _xrdreader_figure.page                   6
 _xrdreader_figure.material               '(ZnO)0.5 (ZrO2)0.5'
 _xrdreader_figure.curve_of               International_30b571_fig3
 # ---- measurement (standard CIF, powder dictionary) ---------------------
-_xrdreader_sample.form                   nanoparticles   # reported as: nanoparticles (binary nanoparticles in Fig. 3 caption)
-_pd_prep.temperature                     873.15   # reported as: 600 \%c (calcination temperature (Fig. 3c))
-_diffrn.ambient_temperature              303.15   # reported as: 30 \%C (XRD pattern set includes sample prepared at room temperature 30\%C (Figure 3 caption))
-_diffrn_measurement.device_make          'Broker D8 Advance'   # reported as: Broker D8 Advance (X-ray diffract meter)
+# reported as: nanoparticles (binary nanoparticles in Fig. 3 caption)
+_xrdreader_sample.form                   nanoparticles
+# reported as: 600 \%c (calcination temperature (Fig. 3c))
+_pd_prep.temperature                     873.15
+# reported as: 30 \%C (XRD pattern set includes sample prepared at room temperature 30\%C (Figure 3 caption))
+_diffrn.ambient_temperature              303.15
+# reported as: Broker D8 Advance (X-ray diffract meter)
+_diffrn_measurement.device_make          'Broker D8 Advance'
 # ---- XRDreader items: legend, values not written, values as reported (cif_xrdreader.dic) ----
 loop_
  _xrdreader_source_evidence.id
@@ -235,10 +266,14 @@ _xrdreader_figure.page                   6
 _xrdreader_figure.material               '(ZnO)0.5 (ZrO2)0.5'
 _xrdreader_figure.curve_of               International_30b571_fig3
 # ---- measurement (standard CIF, powder dictionary) ---------------------
-_xrdreader_sample.form                   nanoparticles   # reported as: nanoparticles (binary nanoparticles in Fig. 3 caption)
-_pd_prep.temperature                     973.15   # reported as: 700 \%c (calcination temperature (Fig. 3d))
-_diffrn.ambient_temperature              303.15   # reported as: 30 \%C (XRD pattern set includes sample prepared at room temperature 30\%C (Figure 3 caption))
-_diffrn_measurement.device_make          'Broker D8 Advance'   # reported as: Broker D8 Advance (X-ray diffract meter)
+# reported as: nanoparticles (binary nanoparticles in Fig. 3 caption)
+_xrdreader_sample.form                   nanoparticles
+# reported as: 700 \%c (calcination temperature (Fig. 3d))
+_pd_prep.temperature                     973.15
+# reported as: 30 \%C (XRD pattern set includes sample prepared at room temperature 30\%C (Figure 3 caption))
+_diffrn.ambient_temperature              303.15
+# reported as: Broker D8 Advance (X-ray diffract meter)
+_diffrn_measurement.device_make          'Broker D8 Advance'
 # ---- XRDreader items: legend, values not written, values as reported (cif_xrdreader.dic) ----
 loop_
  _xrdreader_source_evidence.id
@@ -267,10 +302,14 @@ _xrdreader_figure.page                   6
 _xrdreader_figure.material               '(ZnO)0.5 (ZrO2)0.5'
 _xrdreader_figure.curve_of               International_30b571_fig3
 # ---- measurement (standard CIF, powder dictionary) ---------------------
-_xrdreader_sample.form                   nanoparticles   # reported as: nanoparticles (binary nanoparticles in Fig. 3 caption)
-_pd_prep.temperature                     1073.15   # reported as: 800 \%c (calcination temperature (Fig. 3e))
-_diffrn.ambient_temperature              303.15   # reported as: 30 \%C (XRD pattern set includes sample prepared at room temperature 30\%C (Figure 3 caption))
-_diffrn_measurement.device_make          'Broker D8 Advance'   # reported as: Broker D8 Advance (X-ray diffract meter)
+# reported as: nanoparticles (binary nanoparticles in Fig. 3 caption)
+_xrdreader_sample.form                   nanoparticles
+# reported as: 800 \%c (calcination temperature (Fig. 3e))
+_pd_prep.temperature                     1073.15
+# reported as: 30 \%C (XRD pattern set includes sample prepared at room temperature 30\%C (Figure 3 caption))
+_diffrn.ambient_temperature              303.15
+# reported as: Broker D8 Advance (X-ray diffract meter)
+_diffrn_measurement.device_make          'Broker D8 Advance'
 # ---- XRDreader items: legend, values not written, values as reported (cif_xrdreader.dic) ----
 loop_
  _xrdreader_source_evidence.id

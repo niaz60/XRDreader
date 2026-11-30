@@ -283,21 +283,18 @@ class Block:
                 f"'{first['reported']}' without a number"
             )
             return
+        # the paper's wording goes on a comment line above the item, not
+        # after the value: some readers (ASE) take the rest of the line as
+        # part of the value
+        reported = ascii_text(first.get("reported")).strip()
+        if reported != ascii_text(first["value"]).strip():
+            self.lines.append(f"# reported as: {reported}")
+        note = str(first.get("note") or "")
+        if note.startswith(("derived", "not confirmed")):
+            # e.g. an IT number derived from the reported H-M symbol
+            self.lines.append(f"# {ascii_text(note)}")
         # with the paper's uncertainty where it gives one: '300(5)'
         self.item(field, first.get("cif_value") or first["value"])
-        reported = ascii_text(first.get("reported")).strip()
-        if reported != ascii_text(first["value"]).strip() and not self.lines[
-            -1
-        ].endswith(
-            ";"
-        ):  # not after a text field
-            self.lines[-1] += f"   # reported as: {reported}"
-        note = str(first.get("note") or "")
-        if note.startswith(("derived", "not confirmed")) and not self.lines[
-            -1
-        ].endswith(";"):
-            # e.g. an IT number derived from the reported H-M symbol
-            self.lines[-1] += f"   # {ascii_text(note)}"
         self.reported.append(
             (
                 name(field, self.ddl1),
@@ -414,8 +411,8 @@ class Block:
             if line.strip():
                 out.append(" " + line.strip())
             out = [o for o in out if o.strip()]
-            if comment:
-                out[-1] += "   # " + ascii_text(comment)
+            if comment:  # on its own line above the row (see single())
+                out.insert(0, " # " + ascii_text(comment))
             self.lines.extend(out)
 
     def text(self):

@@ -32,19 +32,27 @@ _xrdreader_figure.page                   10
 _xrdreader_figure.caption                'Fig. 1 | Structural and vibrational characterization of (S)-MBMIm/NbSe2. a, b, Crystal structure of NbSe2 (a) and molecular structure of the chiral organic cation (S)-MBMIm (b) used for intercalation. The crystal structure is drawn by VESTA50. c, X- ray diffraction (XRD) patterns of pristine and intercalated NbSe2 along the 0 0 l direction at 300 K. d, Raman spectra of pristine and intercalated NbSe2 at 300 K, highlighting the disappearance of the shear mode and shifts of the A1g and E2g peaks. e, Schematic illustration of the cooperative superstructure (CSS), associated with molecular ordering (MO) and superstructures (SS) in host materials. f, g, Schematic reciprocal-space diffraction patterns of (S)-MBMIm/NbSe2 in the high-temperature phase (f) and CSS phase (g). The MO peaks (magenta) arise from the ordering of intercalated molecules, and the SS peaks (green) originate from the host-lattice superstructure. h, Synchrotron XRD pattern in the h 0 l plane at 100 K, showing both MO and SS peaks. i, j, The h k 13 plane highlighting SS peaks (i) and the h k 0 plane highlighting MO peaks (j).'
 _xrdreader_figure.material               NbSe2
 # ---- measurement (standard CIF, powder dictionary) ---------------------
-_xrdreader_sample.form                   'single crystal'   # reported as: single crystal (NbSe2)
-_pd_prep.temperature                     373.15   # reported as: 100 \%C (electrochemical intercalation condition)
-_diffrn.ambient_temperature              100   # reported as: 100 K (synchrotron XRD (nitrogen gas blowing device))
-_diffrn.ambient_environment              'nitrogen gas'   # reported as: nitrogen gas (synchrotron XRD cooling device (gas blowing))
-_diffrn_measurement.device_make          'RIGAKU SmartLab'   # reported as: RIGAKU SmartLab (in-house XRD)
-_diffrn_source.facility                  SPring-8   # reported as: SPring-8 (synchrotron XRD)
-_diffrn_source.beamline                  BL02B1   # reported as: BL02B1 (synchrotron XRD)
+# reported as: single crystal (NbSe2)
+_xrdreader_sample.form                   'single crystal'
+# reported as: 100 \%C (electrochemical intercalation condition)
+_pd_prep.temperature                     373.15
+# reported as: 100 K (synchrotron XRD (nitrogen gas blowing device))
+_diffrn.ambient_temperature              100
+# reported as: nitrogen gas (synchrotron XRD cooling device (gas blowing))
+_diffrn.ambient_environment              'nitrogen gas'
+# reported as: RIGAKU SmartLab (in-house XRD)
+_diffrn_measurement.device_make          'RIGAKU SmartLab'
+# reported as: SPring-8 (synchrotron XRD)
+_diffrn_source.facility                  SPring-8
+# reported as: BL02B1 (synchrotron XRD)
+_diffrn_source.beamline                  BL02B1
 _computing.structure_refinement          JANA2006
 loop_
  _diffrn_radiation_wavelength.id
  _diffrn_radiation_wavelength.value
  _diffrn_radiation_wavelength.type
- 1  ?  synchrotron   # synchrotron (from the figure caption)
+ # synchrotron (from the figure caption)
+ 1  ?  synchrotron
 # ---- XRDreader items: legend, values not written, values as reported (cif_xrdreader.dic) ----
 loop_
  _xrdreader_legend.id
@@ -77,10 +85,13 @@ _structure.phase_id                      Emergent_Cooperative_49f08b_fig1_P0
 _structure.diffrn_id                     Emergent_Cooperative_49f08b_fig1_D
 # ---- phase (standard CIF) ----------------------------------------------
 # single, unnamed phase
-_chemical_formula.sum                    'Nb Se2'   # reported as: NbSe2
-_cell.length_a                           32.7   # reported as: 32.7 \%A
+# reported as: NbSe2
+_chemical_formula.sum                    'Nb Se2'
+# reported as: 32.7 \%A
+_cell.length_a                           32.7
 _space_group.IT_number                   194
-_space_group.name_H-M_alt                'P 63/m m c'   # reported as: P6_3/mmc
+# reported as: P6_3/mmc
+_space_group.name_H-M_alt                'P 63/m m c'
 # ---- XRDreader items: values as reported (cif_xrdreader.dic) -----------
 loop_
  _xrdreader_source_evidence.id
@@ -108,19 +119,27 @@ _xrdreader_figure.page                   12
 _xrdreader_figure.caption                'Fig. 2Temperature-dependent phase transition and symmetry breaking of CSS. a, Synchrotron XRD patterns of (S)-MBMIm/NbSe2 measured in the h 0 l plane at 100 K and 320 K. b, c, Line profiles along the h 0 13 and h 0 2 directions, highlighting SS peaks (green triangles, b) and MO peaks (magenta triangles, c), respectively. A black triangle marks a fundamental Bragg reflection of NbSe2, while a gray triangle marks a symmetry- forbidden reflection that appears that arises from the intensity tails of the strong (0 0 12) and (0 0 14) reflections. d, Temperature dependence of the diffraction intensities of the MO and SS peaks during heating after slow cooling. Both sets of peaks disappear simultaneously at the melting temperature Tm ~ 310 K. e, The schematics of c-glide symmetry in NbSe2. f, g, Schematic illustration of the extinction rule of XRD associated with c-glide symmetry. h, Synchrotron XRD reciprocal-space maps in the h h l plane around the (1,1,l) positions at 100 K and 320 K.'
 _xrdreader_figure.material               (S)-MBMIm/NbSe2
 # ---- measurement (standard CIF, powder dictionary) ---------------------
-_xrdreader_sample.form                   'single crystal'   # reported as: single crystal (NbSe2)
-_pd_prep.temperature                     373.15   # reported as: 100 \%C (electrochemical intercalation condition)
-_diffrn.ambient_temperature              100   # reported as: 100 K (synchrotron XRD (nitrogen gas blowing device))
-_diffrn.ambient_environment              'nitrogen gas'   # reported as: nitrogen gas (synchrotron XRD cooling device (gas blowing))
-_diffrn_measurement.device_make          'RIGAKU SmartLab'   # reported as: RIGAKU SmartLab (in-house XRD)
-_diffrn_source.facility                  SPring-8   # reported as: SPring-8 (synchrotron XRD)
-_diffrn_source.beamline                  BL02B1   # reported as: BL02B1 (synchrotron XRD)
+# reported as: single crystal (NbSe2)
+_xrdreader_sample.form                   'single crystal'
+# reported as: 100 \%C (electrochemical intercalation condition)
+_pd_prep.temperature                     373.15
+# reported as: 100 K (synchrotron XRD (nitrogen gas blowing device))
+_diffrn.ambient_temperature              100
+# reported as: nitrogen gas (synchrotron XRD cooling device (gas blowing))
+_diffrn.ambient_environment              'nitrogen gas'
+# reported as: RIGAKU SmartLab (in-house XRD)
+_diffrn_measurement.device_make          'RIGAKU SmartLab'
+# reported as: SPring-8 (synchrotron XRD)
+_diffrn_source.facility                  SPring-8
+# reported as: BL02B1 (synchrotron XRD)
+_diffrn_source.beamline                  BL02B1
 _computing.structure_refinement          JANA2006
 loop_
  _diffrn_radiation_wavelength.id
  _diffrn_radiation_wavelength.value
  _diffrn_radiation_wavelength.type
- 1  ?  synchrotron   # synchrotron (from the figure caption)
+ # synchrotron (from the figure caption)
+ 1  ?  synchrotron
 # ---- XRDreader items: legend, values not written, values as reported (cif_xrdreader.dic) ----
 loop_
  _xrdreader_legend.id
@@ -153,10 +172,13 @@ _structure.phase_id                      Emergent_Cooperative_49f08b_fig2_P0
 _structure.diffrn_id                     Emergent_Cooperative_49f08b_fig2_D
 # ---- phase (standard CIF) ----------------------------------------------
 # single, unnamed phase
-_chemical_formula.sum                    'Nb Se2'   # reported as: NbSe2
-_cell.length_a                           32.7   # reported as: 32.7 \%A
+# reported as: NbSe2
+_chemical_formula.sum                    'Nb Se2'
+# reported as: 32.7 \%A
+_cell.length_a                           32.7
 _space_group.IT_number                   194
-_space_group.name_H-M_alt                'P 63/m m c'   # reported as: P6_3/mmc
+# reported as: P6_3/mmc
+_space_group.name_H-M_alt                'P 63/m m c'
 # ---- XRDreader items: values as reported (cif_xrdreader.dic) -----------
 loop_
  _xrdreader_source_evidence.id
@@ -184,18 +206,25 @@ _xrdreader_figure.page                   26
 _xrdreader_figure.caption                'Extended Data Fig. 1 | X-ray diffractions and c-axis lengths of NbSe2 with several molecular-cation intercalants'
 _xrdreader_figure.material               NbSe2
 # ---- measurement (standard CIF, powder dictionary) ---------------------
-_xrdreader_sample.form                   other   # reported as: crystal (Synchrotron XRD sample described in Methods/experimental description)
-_pd_prep.temperature                     373.15   # reported as: 100 \%C (electrochemical intercalation conditions)
-_diffrn.ambient_environment              'nitrogen gas'   # reported as: nitrogen gas (synchrotron XRD cooling device (gas blowing))
-_diffrn_measurement.device_make          'RIGAKU SmartLab'   # reported as: RIGAKU SmartLab (In-house XRD patterns)
-_diffrn_source.facility                  SPring-8   # reported as: SPring-8 (Synchrotron XRD for Figs. 1 and 2)
-_diffrn_source.beamline                  BL02B1   # reported as: BL02B1 (Synchrotron XRD for Figs. 1 and 2)
+# reported as: crystal (Synchrotron XRD sample described in Methods/experimental description)
+_xrdreader_sample.form                   other
+# reported as: 100 \%C (electrochemical intercalation conditions)
+_pd_prep.temperature                     373.15
+# reported as: nitrogen gas (synchrotron XRD cooling device (gas blowing))
+_diffrn.ambient_environment              'nitrogen gas'
+# reported as: RIGAKU SmartLab (In-house XRD patterns)
+_diffrn_measurement.device_make          'RIGAKU SmartLab'
+# reported as: SPring-8 (Synchrotron XRD for Figs. 1 and 2)
+_diffrn_source.facility                  SPring-8
+# reported as: BL02B1 (Synchrotron XRD for Figs. 1 and 2)
+_diffrn_source.beamline                  BL02B1
 _computing.structure_refinement          JANA2006
 loop_
  _diffrn_radiation_wavelength.id
  _diffrn_radiation_wavelength.value
  _diffrn_radiation_wavelength.type
- 1  1.5418  'Cu K\a'   # 1.5418 \%A
+ # 1.5418 \%A
+ 1  1.5418  'Cu K\a'
 # ---- XRDreader items: legend, values not written, values as reported (cif_xrdreader.dic) ----
 loop_
  _xrdreader_legend.id
@@ -230,9 +259,11 @@ _structure.phase_id                      Emergent_Cooperative_49f08b_fig1_2_P0
 _structure.diffrn_id                     Emergent_Cooperative_49f08b_fig1_2_D
 # ---- phase (standard CIF) ----------------------------------------------
 # single, unnamed phase
-_chemical_formula.sum                    'Nb Se2'   # reported as: NbSe2
+# reported as: NbSe2
+_chemical_formula.sum                    'Nb Se2'
 _space_group.IT_number                   194
-_space_group.name_H-M_alt                'P 63/m m c'   # reported as: P6_3/mmc
+# reported as: P6_3/mmc
+_space_group.name_H-M_alt                'P 63/m m c'
 loop_
  _refln.index_h
  _refln.index_k
@@ -270,19 +301,27 @@ _xrdreader_figure.page                   26
 _xrdreader_figure.material               NbSe2
 _xrdreader_figure.curve_of               Emergent_Cooperative_49f08b_fig1_2
 # ---- measurement (standard CIF, powder dictionary) ---------------------
-_xrdreader_sample.form                   other   # reported as: crystal (Synchrotron XRD sample described in Methods/experimental description)
-_pd_prep.temperature                     373.15   # reported as: 100 \%C (electrochemical intercalation conditions)
-_diffrn.ambient_temperature              100   # reported as: 100 K (Fig. 1 pattern label)
-_diffrn.ambient_environment              'nitrogen gas'   # reported as: nitrogen gas (synchrotron XRD cooling device (gas blowing))
-_diffrn_measurement.device_make          'RIGAKU SmartLab'   # reported as: RIGAKU SmartLab (In-house XRD patterns)
-_diffrn_source.facility                  SPring-8   # reported as: SPring-8 (Synchrotron XRD for Figs. 1 and 2)
-_diffrn_source.beamline                  BL02B1   # reported as: BL02B1 (Synchrotron XRD for Figs. 1 and 2)
+# reported as: crystal (Synchrotron XRD sample described in Methods/experimental description)
+_xrdreader_sample.form                   other
+# reported as: 100 \%C (electrochemical intercalation conditions)
+_pd_prep.temperature                     373.15
+# reported as: 100 K (Fig. 1 pattern label)
+_diffrn.ambient_temperature              100
+# reported as: nitrogen gas (synchrotron XRD cooling device (gas blowing))
+_diffrn.ambient_environment              'nitrogen gas'
+# reported as: RIGAKU SmartLab (In-house XRD patterns)
+_diffrn_measurement.device_make          'RIGAKU SmartLab'
+# reported as: SPring-8 (Synchrotron XRD for Figs. 1 and 2)
+_diffrn_source.facility                  SPring-8
+# reported as: BL02B1 (Synchrotron XRD for Figs. 1 and 2)
+_diffrn_source.beamline                  BL02B1
 _computing.structure_refinement          JANA2006
 loop_
  _diffrn_radiation_wavelength.id
  _diffrn_radiation_wavelength.value
  _diffrn_radiation_wavelength.type
- 1  1.5418  'Cu K\a'   # 1.5418 \%A
+ # 1.5418 \%A
+ 1  1.5418  'Cu K\a'
 # ---- XRDreader items: legend, values not written, values as reported (cif_xrdreader.dic) ----
 loop_
  _xrdreader_source_evidence.id
@@ -316,19 +355,27 @@ _xrdreader_figure.page                   26
 _xrdreader_figure.material               NbSe2
 _xrdreader_figure.curve_of               Emergent_Cooperative_49f08b_fig1_2
 # ---- measurement (standard CIF, powder dictionary) ---------------------
-_xrdreader_sample.form                   other   # reported as: crystal (Synchrotron XRD sample described in Methods/experimental description)
-_pd_prep.temperature                     373.15   # reported as: 100 \%C (electrochemical intercalation conditions)
-_diffrn.ambient_temperature              300   # reported as: 300 K (Fig. 1 pattern label)
-_diffrn.ambient_environment              'nitrogen gas'   # reported as: nitrogen gas (synchrotron XRD cooling device (gas blowing))
-_diffrn_measurement.device_make          'RIGAKU SmartLab'   # reported as: RIGAKU SmartLab (In-house XRD patterns)
-_diffrn_source.facility                  SPring-8   # reported as: SPring-8 (Synchrotron XRD for Figs. 1 and 2)
-_diffrn_source.beamline                  BL02B1   # reported as: BL02B1 (Synchrotron XRD for Figs. 1 and 2)
+# reported as: crystal (Synchrotron XRD sample described in Methods/experimental description)
+_xrdreader_sample.form                   other
+# reported as: 100 \%C (electrochemical intercalation conditions)
+_pd_prep.temperature                     373.15
+# reported as: 300 K (Fig. 1 pattern label)
+_diffrn.ambient_temperature              300
+# reported as: nitrogen gas (synchrotron XRD cooling device (gas blowing))
+_diffrn.ambient_environment              'nitrogen gas'
+# reported as: RIGAKU SmartLab (In-house XRD patterns)
+_diffrn_measurement.device_make          'RIGAKU SmartLab'
+# reported as: SPring-8 (Synchrotron XRD for Figs. 1 and 2)
+_diffrn_source.facility                  SPring-8
+# reported as: BL02B1 (Synchrotron XRD for Figs. 1 and 2)
+_diffrn_source.beamline                  BL02B1
 _computing.structure_refinement          JANA2006
 loop_
  _diffrn_radiation_wavelength.id
  _diffrn_radiation_wavelength.value
  _diffrn_radiation_wavelength.type
- 1  1.5418  'Cu K\a'   # 1.5418 \%A
+ # 1.5418 \%A
+ 1  1.5418  'Cu K\a'
 # ---- XRDreader items: legend, values not written, values as reported (cif_xrdreader.dic) ----
 loop_
  _xrdreader_source_evidence.id
