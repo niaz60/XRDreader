@@ -1,26 +1,31 @@
-"""Build the CIF <-> XRDreader JSON examples from inputs/*.cif.
+"""Reproduce every file in examples/cif/ with the current code.
 
-For each inputs/<name>.cif, writes <name>/:
+Three folders, one per direction; each example folder keeps its input and
+this script writes the rest from it (no AI model, no API key):
 
-    1_input.cif          the CIF (copied)
-    2_converted.json     CIF -> XRDreader JSON (diffai-xrdreader --to-xjson)
-    2_import_log.json    where each value came from; CIF items that have no
+    1_cif_to_xrdreader/<name>/      an outside CIF -> XRDreader JSON
+        input.cif        the CIF (kept)
+        xrdreader.json   the XRDreader JSON (--to-xjson)
+        import_log.json  where each value came from; CIF items with no
                          XRDreader field (cif_unmapped)
-    3_back_to_cif.cif    JSON -> CIF again (diffai-xrdreader --to-cif)
+    2_xrdreader_to_cif/<name>/      an XRDreader record -> CIF
+        input.json       the record (kept; from the Zenodo deposit)
+        output.cif       the CIF (--to-cif)
+    3_cif_xrdreader_cif/<name>/     a CIF written by XRDreader, there and back
+        1_input.cif      the CIF (kept)
+        2_xrdreader.json CIF -> XRDreader JSON
+        3_back_to_cif.cif JSON -> CIF again
 
-and prints a table with two checks for the CIFs written by XRDreader:
+and prints, for each round trip, the CIF values lost on the way back and
+whether a second round trip gives the same file.
 
-    lost     CIF values of 1_input.cif missing from 3_back_to_cif.cif
-    stable   converting 3_back_to_cif.cif once more gives the same file
-
-Run from the repository root (no API calls):
+Run from the repository root:
 
     python examples/cif/make_examples.py
 """
 
 import json
 import re
-import shutil
 import sys
 import tempfile
 from pathlib import Path
@@ -92,49 +97,70 @@ def check(cif_text):
     return lost, same_text(round_trip(back), back)
 
 
-def build(src, out):
-    """Write the example folder of one input CIF."""
-    shutil.rmtree(out, ignore_errors=True)
-    out.mkdir(parents=True)
-    shutil.copy(src, out / "1_input.cif")
-    doc, log = to_json(out / "1_input.cif")
-    (out / "2_converted.json").write_text(
-        json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
-    )
-    (out / "2_import_log.json").write_text(
-        json.dumps(log, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
-    )
-    (out / "3_back_to_cif.cif").write_text(to_cif(doc), encoding="ascii")
+CIF_TO_X = HERE / "1_cif_to_xrdreader"
+X_TO_CIF = HERE / "2_xrdreader_to_cif"
+ROUND = HERE / "3_cif_xrdreader_cif"
+
+
+def _json(obj):
+    return json.dumps(obj, ensure_ascii=False, indent=1) + "\n"
+
+
+def build_cif_to_xrdreader(folder):
+    """input.cif -> xrdreader.json + import_log.json."""
+    doc, log = to_json(folder / "input.cif")
+    (folder / "xrdreader.json").write_text(_json(doc), encoding="utf-8")
+    (folder / "import_log.json").write_text(_json(log), encoding="utf-8")
     return doc, log
 
 
+def build_xrdreader_to_cif(folder):
+    """input.json -> output.cif."""
+    doc = json.loads((folder / "input.json").read_text(encoding="utf-8"))
+    text = to_cif(doc)
+    (folder / "output.cif").write_text(text, encoding="ascii")
+    return text
+
+
+def build_round_trip(folder):
+    """1_input.cif -> 2_xrdreader.json -> 3_back_to_cif.cif."""
+    doc, _log = to_json(folder / "1_input.cif")
+    (folder / "2_xrdreader.json").write_text(_json(doc), encoding="utf-8")
+    (folder / "3_back_to_cif.cif").write_text(to_cif(doc), encoding="ascii")
+    return doc
+
+
+def examples(base):
+    return sorted(p for p in base.iterdir() if p.is_dir())
+
+
 def main():
+    for folder in examples(CIF_TO_X):
+        build_cif_to_xrdreader(folder)
+        print(f"1_cif_to_xrdreader/{folder.name}: done")
+    for folder in examples(X_TO_CIF):
+        build_xrdreader_to_cif(folder)
+        print(f"2_xrdreader_to_cif/{folder.name}: done")
     rows = []
-    for src in sorted((HERE / "inputs").glob("*.cif")):
-        doc, log = build(src, HERE / src.stem)
-        text = src.read_text(encoding="utf-8")
-        if written_by_xrdreader(text):
-            lost, stable = check(text)
-            lost = ", ".join(lost) or "none"
-            stable = "yes" if stable else "NO"
-            kind = "written by XRDreader"
-        else:
-            lost = stable = "n/a"
-            kind = "outside CIF (COD)"
+    for folder in examples(ROUND):
+        doc = build_round_trip(folder)
+        lost, stable = check((folder / "1_input.cif").read_text("utf-8"))
         rows.append(
-            f"| `{src.stem}` | {kind} | {len(doc['figures'])} | {lost} | "
-            f"{stable} | {len(log.get('cif_unmapped') or {})} |"
+            f"| `{folder.name}` | {len(doc['figures'])} | "
+            f"{', '.join(lost) or 'none'} | {'yes' if stable else 'NO'} |"
         )
-        print(f"{src.stem}: done")
-    table = "\n".join(
-        [
-            "| example | CIF | figures | lost on the way back | "
-            "2nd trip same | not read (cif_unmapped) |",
-            "|---|---|---|---|---|---|",
-            *rows,
-        ]
+        print(f"3_cif_xrdreader_cif/{folder.name}: done")
+    print(
+        "\n".join(
+            [
+                "",
+                "| round trip | figures | lost on the way back | "
+                "2nd trip same |",
+                "|---|---|---|---|",
+                *rows,
+            ]
+        )
     )
-    print(table)
     return 0
 
 

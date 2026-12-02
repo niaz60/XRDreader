@@ -1,0 +1,171 @@
+{
+  "pdf": "Benchmark_dataset\\ArXiv_Generic\\Emergent Cooperative Superstructures via Order-Disorder Kinetics in Molecule-Int.pdf",
+  "title": "Emergent Cooperative Superstructures via Order–Disorder Kinetics in Molecule-Intercalated NbSe2",
+  "doi": "",
+  "author": "青柳　俊吾",
+  "source_type": "",
+  "arxiv_id": "",
+  "doi_source": "",
+  "published_doi": "",
+  "methods": {
+    "software": [
+      "CrysAlisPro",
+      "JANA2006"
+    ],
+    "context_temperature": [
+      "100 K"
+    ],
+    "crystal_structure": [
+      "hexagonal"
+    ],
+    "space_group": [
+      "P6_3/mmc"
+    ],
+    "lattice_parameters": {
+      "a": "3.4446 Å",
+      "b": "3.4446 Å",
+      "c": "12.5444 Å"
+    },
+    "reported_phases": [
+      "2H-NbSe2 (pristine/unintercalated)",
+      "(S)-MBMIm/NbSe2 (intercalated)"
+    ],
+    "chemical_formula": "NbSe2",
+    "database_refs": [
+      "ICSD-16304"
+    ],
+    "miller_indices": [
+      "(0,0,l)"
+    ]
+  },
+  "figures": [
+    {
+      "figure_number": 1,
+      "page": 10,
+      "caption": "Fig. 1 | Structural and vibrational characterization of (S)-MBMIm/NbSe2. a, b, Crystal structure of NbSe2 (a) and molecular structure of the chiral organic cation (S)-MBMIm (b) used for intercalation. The crystal structure is drawn by VESTA50. c, X- ray diffraction (XRD) patterns of pristine and intercalated NbSe2 along the 0 0 l direction at 300 K. d, Raman spectra of pristine and intercalated NbSe2 at 300 K, highlighting the disappearance of the shear mode and shifts of the A1g and E2g peaks. e, Schematic illustration of the cooperative superstructure (CSS), associated with molecular ordering (MO) and superstructures (SS) in host materials. f, g, Schematic reciprocal-space diffraction patterns of (S)-MBMIm/NbSe2 in the high-temperature phase (f) and CSS phase (g). The MO peaks (magenta) arise from the ordering of intercalated molecules, and the SS peaks (green) originate from the host-lattice superstructure. h, Synchrotron XRD pattern in the h 0 l plane at 100 K, showing both MO and SS peaks. i, j, The h k 13 plane highlighting SS peaks (i) and the h k 0 plane highlighting MO peaks (j).",
+      "material": "NbSe2",
+      "xrd_metadata": {},
+      "plot_info": {
+        "x_axis_label": "2θ (deg.)",
+        "y_axis_label": "Intensity (arb. unit)",
+        "legend_entries": [
+          "Intercalated (red)",
+          "Unintercalated (black)"
+        ],
+        "reported_temperatures": [
+          "300 K",
+          "100 K"
+        ],
+        "reported_materials": [
+          "NbSe2",
+          "(S)-MBMIm/NbSe2",
+          "(S)-MBMIm"
+        ],
+        "reported_phases": [
+          "High-temperature",
+          "Cooperative superstructure (CSS)",
+          "molecular ordering (MO)",
+          "superstructures (SS)"
+        ],
+        "lattice_parameters": {},
+        "profile_function": "",
+        "peak_positions_2theta": [],
+        "fwhm": [],
+        "notes": "Panel c shows X-ray diffraction (XRD) patterns along 0 0 l direction at 300 K with indexed (0,0,l) peaks; panel h shows synchrotron XRD map in h 0 l plane at 100 K with MO and SS peaks; panels i and j show reciprocal space planes highlighting SS and MO peaks."
+      }
+    },
+    {
+      "figure_number": 2,
+      "page": 12,
+      "caption": "Fig. 2│Temperature-dependent phase transition and symmetry breaking of CSS. a, Synchrotron XRD patterns of (S)-MBMIm/NbSe2 measured in the h 0 l plane at 100 K and 320 K. b, c, Line profiles along the h 0 13 and h 0 2 directions, highlighting SS peaks (green triangles, b) and MO peaks (magenta triangles, c), respectively. A black triangle marks a fundamental Bragg reflection of NbSe2, while a gray triangle marks a symmetry- forbidden reflection that appears that arises from the intensity tails of the strong (0 0 12) and (0 0 14) reflections. d, Temperature dependence of the diffraction intensities of the MO and SS peaks during heating after slow cooling. Both sets of peaks disappear simultaneously at the melting temperature Tm ~ 310 K. e, The schematics of c-glide symmetry in NbSe2. f, g, Schematic illustration of the extinction rule of XRD associated with c-glide symmetry. h, Synchrotron XRD reciprocal-space maps in the h h l plane around the (1,1,l) positions at 100 K and 320 K.",
+      "material": "(S)-MBMIm/NbSe2",
+      "xrd_metadata": {},
+      "plot_info": {
+        "x_axis_label": [
+          "h (r.l.u)",
+          "T (K)",
+          "Intensity (a.u.)"
+        ],
+        "y_axis_label": [
+          "l (r.l.u)",
+          "Intensity (arb. unit)",
+          "Intensity (arb. unit)"
+        ],
+        "legend_entries": [
+          "T = 320 K (red)",
+          "T = 100 K (blue)"
+        ],
+        "reported_temperatures": [
+          "100 K",
+          "320 K",
+          "Tm ~ 310 K"
+        ],
+        "reported_materials": [
+          "(S)-MBMIm/NbSe2",
+          "NbSe2"
+        ],
+        "reported_phases": [
+          "SS",
+          "MO"
+        ],
+        "lattice_parameters": {},
+        "profile_function": "",
+        "peak_positions_2theta": [],
+        "fwhm": [],
+        "notes": [
+          "Arrow: 'Heating after slow cooling'",
+          "SS peaks marked by green triangles; MO peaks marked by magenta triangles; black triangle fundamental Bragg reflection of NbSe2; gray triangle symmetry-forbidden reflection (intensity tails).",
+          "Reciprocal-space maps in h0l (panel a) and hhl around (1,1,l) (panel h)."
+        ]
+      }
+    },
+    {
+      "figure_number": 1,
+      "page": 26,
+      "caption": "Extended Data Fig. 1 | X-ray diffractions and c-axis lengths of NbSe2 with several molecular-cation intercalants",
+      "material": "NbSe2",
+      "xrd_metadata": {
+        "context_temperature": [
+          "100 K"
+        ],
+        "reported_phases": [
+          "NbSe2",
+          "(S)-MBMIm/NbSe2"
+        ],
+        "miller_indices": [
+          "(0,0,l)"
+        ]
+      },
+      "plot_info": {
+        "x_axis_label": "2θ (deg)",
+        "y_axis_label": "Intensity (a.u.)",
+        "legend_entries": [
+          "EMIm (blue)",
+          "BMIm (purple)",
+          "S-MBMIm (red)",
+          "Pristine (black)"
+        ],
+        "reported_temperatures": [
+          "Room-temperature"
+        ],
+        "reported_materials": [
+          "NbSe2",
+          "EMIm/NbSe2",
+          "BMIm/NbSe2",
+          "(S)-MBMIm/NbSe2",
+          "Pristine NbSe2"
+        ],
+        "reported_phases": [],
+        "lattice_parameters": {},
+        "profile_function": "",
+        "peak_positions_2theta": [],
+        "fwhm": [],
+        "notes": [
+          "XRD panel (d) shows labeled (00l) reflections: (002), (004), (006), (008).",
+          "Panel (e) is a bar chart of c-axis length (Å) with a red star indicating previously reported EMIm/NbSe2 c-axis length."
+        ]
+      }
+    }
+  ],
+  "main_material": "molecule-intercalated NbSe2"
+}

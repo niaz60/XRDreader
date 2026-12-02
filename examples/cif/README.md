@@ -4,13 +4,49 @@ XRDreader writes its results as CIF (`--to-cif`), and reads CIF files back into
 its JSON format (`--to-xjson`): files it wrote itself, and outside CIFs such as
 COD entries. Neither direction calls an AI model or needs an API key.
 
+## What is here
+
+One folder per direction:
+
+```
+1_cif_to_xrdreader/      an outside CIF -> XRDreader JSON   (--to-xjson)
+  cod_kaolinite/
+    input.cif              the CIF (COD 9009234)
+    xrdreader.json         the result
+    import_log.json        where each value came from; CIF items with no
+                           XRDreader field (cif_unmapped)
+
+2_xrdreader_to_cif/      an XRDreader record -> CIF          (--to-cif)
+  zno_zro2/  nbse2/  cu10sn3/
+    input.json             the record, from the Zenodo deposit (v2.0.0)
+    output.cif             the result
+
+3_cif_xrdreader_cif/     a CIF written by XRDreader -> JSON -> CIF again
+  zno_zro2/  nbse2/  cu10sn3/
+    1_input.cif            the CIF
+    2_xrdreader.json       CIF -> XRDreader JSON
+    3_back_to_cif.cif      JSON -> CIF again
+```
+
+| example | shows |
+|---|---|
+| `cod_kaolinite` | an outside CIF: no figures, every value at the paper level; items with no XRDreader field are listed in the import log |
+| `zno_zro2` | one figure with four curves (samples calcined at different temperatures): a figure block plus one block per curve |
+| `cu10sn3` | four figures with up to six phases each, every phase block linked to its figure |
+| `nbse2` | three figures; synchrotron and in-house measurements |
+
+In `3_cif_xrdreader_cif/`, no value is lost on the way back, and a second
+round trip gives the same file. The input of `2_xrdreader_to_cif/` is the
+record of the same paper in the Zenodo deposit, from another run than the
+CIFs of `3_cif_xrdreader_cif/`, so their CIFs differ.
+
 ## Try it
 
 From the repository root:
 
 ```bash
 # CIF -> XRDreader JSON (writes <name>.json and <name>__cif_import_log.json to out/)
-diffai-xrdreader --to-xjson examples/cif/inputs/zno_zro2.cif examples/cif/inputs/cod_kaolinite.cif -o out
+diffai-xrdreader --to-xjson examples/cif/1_cif_to_xrdreader/cod_kaolinite/input.cif -o out
 
 # XRDreader results -> CIF: every final JSON under a run folder, into <run>/cif/
 diffai-xrdreader --to-cif xrdreader_output/<run>
@@ -19,33 +55,19 @@ diffai-xrdreader --to-cif xrdreader_output/<run>
 A normal run writes the CIFs itself, into `<run>/cif/`, when it finishes
 (`--no-cif` turns this off).
 
-## What is here
+## Reproducing these files
 
-| example | input | shows |
-|---|---|---|
-| `cod_kaolinite` | COD 9009234 | an outside CIF: no figures, every value at the paper level; items with no XRDreader field are listed in the import log (`cif_unmapped`) |
-| `zno_zro2` | written by XRDreader | one figure with four curves (samples calcined at different temperatures): a figure block plus one block per curve |
-| `cu10sn3` | written by XRDreader | four figures with up to six phases each, every phase block linked to its figure |
-| `nbse2` | written by XRDreader | three figures; synchrotron and in-house measurements |
-
-Each example folder holds:
-
-```
-1_input.cif         the CIF
-2_converted.json    CIF -> XRDreader JSON
-2_import_log.json   where each value came from; CIF items with no XRDreader field
-3_back_to_cif.cif   JSON -> CIF again
-```
-
-For each CIF written by XRDreader, no value is lost on the way back, and a
-second round trip gives the same file. The test
-`tests/test_cif_examples.py` checks this, and also checks that the
-files here are what the current code writes. After changing the converter,
-rebuild them with:
+`make_examples.py` reproduces every file shown here from the inputs
+(`input.cif`, `input.json`, `1_input.cif`) with the current code. It needs no
+AI model or API key. From the repository root:
 
 ```bash
 python examples/cif/make_examples.py
 ```
+
+It also prints the round-trip checks. The test `tests/test_cif_examples.py`
+checks that the files here are what the current code writes, so after
+changing the converter, run it again.
 
 ## How a CIF is read
 
