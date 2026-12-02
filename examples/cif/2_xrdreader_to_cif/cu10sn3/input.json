@@ -1,0 +1,385 @@
+{
+  "pdf": "Benchmark_dataset\\Springer_Fe_or_Cu\\Stabilization of the ζ-Cu_10Sn_3 Phase by Ni at Soldering-Relevant Temperatures.pdf",
+  "title": "Stabilization of the ζ-Cu10Sn3 Phase by Ni at Soldering-Relevant Temperatures",
+  "doi": "10.1007/s11664-020-08036-7",
+  "author": "C. Wieser",
+  "source_type": "",
+  "arxiv_id": "",
+  "doi_source": "",
+  "published_doi": "",
+  "methods": {
+    "scan_range_2theta": "20° to 120°",
+    "step_size": "",
+    "radiation": "monochromatic Co-K radiation",
+    "software": [
+      "TOPAS"
+    ],
+    "context_temperature": [
+      "333 K",
+      "473 K",
+      "523 K",
+      "573 K",
+      "623 K"
+    ],
+    "crystal_structure": [
+      "pseudo-hexagonal (metric constraint for e-Cu3Sn)"
+    ],
+    "space_group": [
+      "Fm3̅m",
+      "P6",
+      "P6/m",
+      "P3̅1m",
+      "Pnmm",
+      "Cmcm",
+      "P6/mmc",
+      "I4/amd"
+    ],
+    "lattice_parameters": {
+      "g-Cu6Sn5": {
+        "a": "4.190 Å",
+        "c": "5.086 Å"
+      },
+      "e-Cu3Sn (superstructure model)": {
+        "b": "38.240 Å",
+        "a": "5.520 Å",
+        "c": "4.332 Å"
+      }
+    },
+    "reported_phases": [
+      "Cu",
+      "f-(Cu,Ni)3Sn (f phase)",
+      "g-Cu6Sn5",
+      "e-Cu3Sn",
+      "(b-)Sn",
+      "quartz-crystal (Johannson monochromator)"
+    ],
+    "profile_function": "modified Thompson-Cox-Hastings pseudo-Voigt (TOPAS)",
+    "space_group_number": {
+      "Fm-3m": 225
+    },
+    "radiation_wavelength": "",
+    "miller_indices": []
+  },
+  "figures": [
+    {
+      "figure_number": 3,
+      "page": 7,
+      "caption": "Fig. 3. X-ray diffraction data recorded using Co-Kα1 radiation from specimens with (a) pure Cu, (b) Cu-1at.%Ni and (c) Cu-3at.%Ni substrate material are indicated as black data points. The specimens were heat treated at 523 K for 18 h. The calculated intensity considering Cu, ε-Cu3Sn, η-Cu6Sn5 and SnO (Pawley fit) is shown in red. The difference curves between measurement and refinement are shown in blue at the bottom. The dotted arrows in (a) indicate the reflections, which pertain to SnO and the reflections marked by drawn through arrows in (b) can be assigned to the ζ phase. The visible reflections of the Cu and the η phase are indexed with the corresponding hkls. All other reflections correspond to the ε phase.",
+      "material": "Cu",
+      "xrd_metadata": {
+        "scan_range_2theta": "20° to 120°",
+        "step_size": "",
+        "radiation": "monochromatic Co-Kα1 radiation",
+        "software": [
+          "TOPAS"
+        ],
+        "context_temperature": "523 K for 18 h",
+        "crystal_structure": [],
+        "space_group": [],
+        "lattice_parameters": {},
+        "reported_phases": [
+          "Cu",
+          "ε-Cu3Sn",
+          "η-Cu6Sn5",
+          "SnO",
+          "f phase"
+        ],
+        "profile_function": "modified Thompson-Cox-Hastings pseudo-Voigt",
+        "peak_positions_2theta": [],
+        "fwhm": [],
+        "formula_units_Z": "",
+        "chemical_formula": "",
+        "database_refs": [],
+        "xray_density": "",
+        "cell_volume": "",
+        "space_group_number": "",
+        "formula_weight": "",
+        "radiation_wavelength": "",
+        "wyckoff_positions": [],
+        "miller_indices": "Miller indices (hkls) are shown for Cu and η (g) phase; other reflections correspond to ε phase."
+      },
+      "plot_info": {
+        "x_axis_label": "diffraction angle 2θ(°)",
+        "y_axis_label": "ln (intensity/counts)",
+        "legend_entries": [
+          "black data points = measured X-ray diffraction data",
+          "red curve = calculated intensity (Pawley fit)",
+          "blue curve = difference (measurement - refinement)"
+        ],
+        "reported_temperatures": [
+          "523 K"
+        ],
+        "reported_materials": [
+          "Cu",
+          "Cu-1at.%Ni",
+          "Cu-3at.%Ni"
+        ],
+        "reported_phases": [
+          "Cu",
+          "ε-Cu3Sn",
+          "η-Cu6Sn5",
+          "SnO",
+          "ζ phase"
+        ],
+        "lattice_parameters": {},
+        "profile_function": "",
+        "peak_positions_2theta": [],
+        "fwhm": [],
+        "notes": [
+          "Radiation: Co-Kα1",
+          "Heat treated at 523 K for 18 h",
+          "Reflections indexed with hkls; arrows indicate specific reflections (SnO in (a), ζ in (b))"
+        ]
+      }
+    },
+    {
+      "figure_number": 4,
+      "page": 8,
+      "caption": "Fig. 4. X-ray diffraction data recorded using Co-Kα1 radiation from specimens with (a) pure Cu, (b) Cu-1at.%Ni and (c) Cu-3at.%Ni substrate material are indicated as black data points. The specimens were heat treated at 573 K for 18 h. The calculated intensity, considering Cu, ε-Cu3Sn, η-Cu6Sn5 and ζ-Cu10Sn3 (Pawley fit) is shown in red. The difference curves between measurement and refinement are shown in blue at the bottom. The arrows in (b) indicate the reflections, which can be assigned to the ζ phase, whereas the arrow in (c) indicates a reflection which could not be fitted using any reference from Table I. The visible reflections of the Cu and the η phase are indexed with the corresponding hkls. All unmarked reflections correspond to the ε phase.",
+      "material": "Cu",
+      "xrd_metadata": {
+        "scan_range_2theta": "20° to 120°",
+        "step_size": "",
+        "radiation": "monochromatic Co-Kα radiation (Co-Kα1 in primary beam)",
+        "software": [
+          "TOPAS"
+        ],
+        "crystal_structure": [
+          "pseudo-hexagonal (metric constraint for e-Cu3Sn superstructure model)"
+        ],
+        "space_group": [],
+        "lattice_parameters": {
+          "b": "38.240 Å"
+        },
+        "reported_phases": [
+          "Cu",
+          "ε-Cu3Sn",
+          "η-Cu6Sn5",
+          "ζ-Cu10Sn3 (f-Cu10Sn3)"
+        ],
+        "profile_function": "modified Thompson-Cox-Hastings pseudo-Voigt (TOPAS implementation)",
+        "peak_positions_2theta": [],
+        "fwhm": [],
+        "formula_units_Z": "",
+        "chemical_formula": "",
+        "database_refs": [],
+        "xray_density": "",
+        "cell_volume": "",
+        "space_group_number": "",
+        "formula_weight": "",
+        "radiation_wavelength": "",
+        "wyckoff_positions": [],
+        "miller_indices": []
+      },
+      "plot_info": {
+        "x_axis_label": "diffraction angle 2θ(°)",
+        "y_axis_label": "ln (intensity/counts)",
+        "legend_entries": [],
+        "reported_temperatures": [
+          "573 K"
+        ],
+        "reported_materials": [
+          "Cu",
+          "Cu-1at.%Ni",
+          "Cu-3at.%Ni"
+        ],
+        "reported_phases": [
+          "Cu",
+          "ε-Cu3Sn",
+          "η-Cu6Sn5",
+          "ζ-Cu10Sn3",
+          "ζ phase",
+          "ε phase",
+          "η phase"
+        ],
+        "lattice_parameters": {},
+        "profile_function": "",
+        "peak_positions_2theta": [],
+        "fwhm": [],
+        "notes": "Black data points = measured XRD; red = calculated intensity (Pawley fit); blue = difference curve between measurement and refinement. Specimens heat treated at 573 K for 18 h. Arrows in (b) indicate reflections assigned to ζ phase; arrow in (c) indicates reflection not fitted using references from Table I. Visible reflections of Cu and η phase indexed with hkls; all unmarked reflections correspond to ε phase. Co-Kα1 radiation."
+      }
+    },
+    {
+      "figure_number": 5,
+      "page": 9,
+      "caption": "Fig. 5. Powder X-ray diffraction data recorded using Co-Kα1 radiation from specimens with (a) pure Cu, (b) Cu-1at.%Ni and (c) Cu-3at.%Ni substrate material are indicated as black data points. The specimens were heat treated at 623 K for 18 h. The calculated intensity considering Cu, ε-Cu3Sn, η-Cu6Sn5 and ζ′-Cu10Sn3 (Pawley fit) is shown in red. The difference curves between measurement and refinement are shown in blue at the bottom. The arrows indicate the reflections which could not be fitted using any reference from Table I and hence are fitted with single peak phases. The reflections belonging to the ζ′ phase are marked with the corresponding hkls.",
+      "material": "(a) pure Cu",
+      "xrd_metadata": {
+        "scan_range_2theta": "20° to 120°",
+        "step_size": "",
+        "radiation": "Co-Kα radiation",
+        "software": [
+          "TOPAS"
+        ],
+        "context_temperature": [
+          "473 K",
+          "523 K",
+          "573 K",
+          "623 K"
+        ],
+        "crystal_structure": [
+          "hexagonal"
+        ],
+        "space_group": [
+          "Fm-3m",
+          "P6",
+          "P6/m",
+          "P-31m",
+          "Pnmm",
+          "Cmcm",
+          "P6_3/mmc",
+          "I4_1/amd"
+        ],
+        "reported_phases": [
+          "Cu",
+          "f-Cu10Sn3",
+          "e-Cu3Sn",
+          "g-Cu6Sn5"
+        ],
+        "profile_function": "modified Thompson-Cox-Hastings pseudo-Voigt",
+        "peak_positions_2theta": [],
+        "fwhm": [],
+        "formula_units_Z": "",
+        "chemical_formula": "",
+        "database_refs": [],
+        "xray_density": "",
+        "cell_volume": "",
+        "space_group_number": "",
+        "formula_weight": "",
+        "radiation_wavelength": "",
+        "wyckoff_positions": [],
+        "miller_indices": []
+      },
+      "plot_info": {
+        "x_axis_label": "diffraction angle 2θ(°)",
+        "y_axis_label": "ln (intensity/counts)",
+        "legend_entries": [
+          "black data points = measured PXRD",
+          "red = calculated intensity / Pawley fit",
+          "blue = difference curve"
+        ],
+        "reported_temperatures": [
+          "623 K"
+        ],
+        "reported_materials": [
+          "(a) pure Cu",
+          "(b) Cu-1at.%Ni",
+          "(c) Cu-3at.%Ni",
+          "ζ′-(Cu,Ni)10Sn3"
+        ],
+        "reported_phases": [
+          "Cu",
+          "ε-Cu3Sn",
+          "η-Cu6Sn5",
+          "ζ′-Cu10Sn3"
+        ],
+        "lattice_parameters": {},
+        "profile_function": "",
+        "peak_positions_2theta": [],
+        "fwhm": [],
+        "notes": "Co-Kα1 radiation; reflections belonging to ζ′ phase marked with hkls; arrows indicate reflections not fitted using references from Table I."
+      }
+    },
+    {
+      "figure_number": 6,
+      "page": 10,
+      "caption": "Fig. 6. X-ray diffraction data recorded using Cu radiation from a specimen with a Cu-3at.%Ni substrate are indicated as black data points and calculated intensity curve (Pawley refinement) in red. The specimen was heat treated at 623 K for 18 h. The calculated refinement curves, using ζ-Cu10Sn3 are shown in red. Using an Eulerian cradle, an additional tilting with χ = 0° (a), 15° (b), 30° (c) and 50° (d) was performed. The reflections were indexed with the corresponding hkl and the calculated φ angle under which it should occur for an ideal texture [Eq (1)]. The non-indexed reflections belong to Cu, ε-Cu3Sn and η-Cu6Sn5.",
+      "material": "specimen with a Cu-3at.%Ni substrate",
+      "xrd_metadata": {
+        "scan_range_2theta": "20° to 120°",
+        "step_size": "",
+        "radiation": "monochromatic Co-K radiation",
+        "software": [
+          "TOPAS"
+        ],
+        "context_temperature": [
+          "333 K",
+          "473 K",
+          "523 K",
+          "573 K",
+          "623 K"
+        ],
+        "crystal_structure": [
+          "hexagonal"
+        ],
+        "space_group": [
+          "P6",
+          "Pnmm",
+          "Fm3(cid:2)m",
+          "I4 =amd",
+          "P6 =mmc",
+          "Cmcm",
+          "P3(cid:2)1m"
+        ],
+        "lattice_parameters": {
+          "Cu (Fm3(cid:2)m) a": "3.61 A ̊",
+          "f-Cu10Sn3 (P6) a": "7.330 A ̊",
+          "f-Cu10Sn3 (P6) c": "7.864 A ̊",
+          "f-Cu10Sn3 (P6 =m) a": "7.313 A ̊",
+          "f-Cu10Sn3 (P6 =m) c": "7.87 A ̊",
+          "f-Cu10Sn3 (P3(cid:2)1m) a": "7.331 A ̊",
+          "f-Cu10Sn3 (P3(cid:2)1m) c": "7.87 A ̊",
+          "c-Cu3Sn (Fm3(cid:2)m) a": "6.1176 A ̊",
+          "e-Cu3Sn (Pnmm) a": "4.772 A ̊",
+          "e-Cu3Sn (Pnmm) b": "5.514 A ̊",
+          "e-Cu3Sn (Pnmm) c": "4.335 A ̊",
+          "e-Cu3Sn superstructure (Pnmm) b": "38.240 A ̊",
+          "g-Cu6Sn5 (P6 =mmc) a": "4.190 A ̊",
+          "g-Cu6Sn5 (P6 =mmc) c": "5.086 A ̊",
+          "(b-)Sn (I4 =amd) a": "5.831 A ̊",
+          "(b-)Sn (I4 =amd) c": "3.182 A ̊"
+        },
+        "reported_phases": [
+          "f-(Cu,Ni)10Sn3",
+          "g-Cu6Sn5",
+          "e-Cu3Sn",
+          "Cu",
+          "(b-)Sn"
+        ],
+        "profile_function": "modifiedThompson-Cox-Hastingspseudo-Voigt",
+        "peak_positions_2theta": [],
+        "fwhm": [],
+        "formula_units_Z": "",
+        "chemical_formula": "",
+        "database_refs": [],
+        "xray_density": "",
+        "cell_volume": "",
+        "space_group_number": "",
+        "formula_weight": "",
+        "radiation_wavelength": "",
+        "wyckoff_positions": [],
+        "miller_indices": []
+      },
+      "plot_info": {
+        "x_axis_label": "diffraction angle 2θ(°)",
+        "y_axis_label": "ln(intensity/counts)",
+        "legend_entries": [
+          "black data points (recorded data)",
+          "red (calculated intensity curve; Pawley refinement)"
+        ],
+        "reported_temperatures": [
+          "623 K"
+        ],
+        "reported_materials": [
+          "specimen with a Cu-3at.%Ni substrate",
+          "ζ-Cu10Sn3",
+          "Cu",
+          "ε-Cu3Sn",
+          "η-Cu6Sn5"
+        ],
+        "reported_phases": [
+          "ζ-Cu10Sn3",
+          "Cu",
+          "ε-Cu3Sn",
+          "η-Cu6Sn5"
+        ],
+        "lattice_parameters": {},
+        "profile_function": "",
+        "peak_positions_2theta": [],
+        "fwhm": [],
+        "notes": "Four stacked XRD patterns with additional tilting angles χ = 0° (a), 15° (b), 30° (c), 50° (d); peaks indexed with hkl and a parenthetical angle (φ) next to each reflection."
+      }
+    }
+  ],
+  "main_material": "ζ-Cu10Sn3 phase (copper–tin intermetallic compound)"
+}

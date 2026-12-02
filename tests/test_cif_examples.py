@@ -1,5 +1,5 @@
-"""The CIF examples in examples/cif/: the round trip loses nothing, and the
-committed files are what the current code writes (rebuild them with
+"""The CIF examples in examples/cif/: each round trip loses nothing, and every
+committed file is what the current code writes (rebuild them with
 ``python examples/cif/make_examples.py`` after a change)."""
 
 import importlib.util
@@ -9,8 +9,8 @@ from pathlib import Path
 import pytest
 
 EXAMPLES = Path(__file__).resolve().parents[1] / "examples" / "cif"
-INPUTS = sorted((EXAMPLES / "inputs").glob("*.cif"))
-if not INPUTS:  # e.g. an sdist, which ships tests/ but not examples/
+if not (EXAMPLES / "make_examples.py").exists():
+    # e.g. an sdist, which ships tests/ but not examples/
     pytest.skip("examples/cif is not here", allow_module_level=True)
 
 
@@ -24,30 +24,60 @@ def _load_make_examples():
 
 
 mk = _load_make_examples()
+CIF_TO_X = mk.examples(mk.CIF_TO_X)
+X_TO_CIF = mk.examples(mk.X_TO_CIF)
+ROUND = mk.examples(mk.ROUND)
 
 
-def test_there_are_examples():
-    assert len(INPUTS) >= 2
+def _name(p):
+    return p.name
 
 
-@pytest.mark.parametrize("src", INPUTS, ids=lambda p: p.stem)
-def test_round_trip_loses_nothing(src):
-    text = src.read_text(encoding="utf-8")
-    if not mk.written_by_xrdreader(text):
-        pytest.skip("an outside CIF is not written back in its own layout")
-    lost, stable = mk.check(text)
+def _copy(folder, tmp_path, keep):
+    """A copy of an example folder with only its input, to rebuild."""
+    out = tmp_path / folder.name
+    out.mkdir()
+    (out / keep).write_bytes((folder / keep).read_bytes())
+    return out
+
+
+def _same_json(a, b):
+    return json.loads(a.read_text("utf-8")) == json.loads(b.read_text("utf-8"))
+
+
+def _same_cif(a, b):
+    return mk.same_text(a.read_text("ascii"), b.read_text("ascii"))
+
+
+def test_there_are_examples_in_each_folder():
+    assert CIF_TO_X and X_TO_CIF and ROUND
+
+
+@pytest.mark.parametrize("folder", ROUND, ids=_name)
+def test_round_trip_loses_nothing(folder):
+    lost, stable = mk.check((folder / "1_input.cif").read_text("utf-8"))
     assert lost == []
     assert stable
 
 
-@pytest.mark.parametrize("src", INPUTS, ids=lambda p: p.stem)
-def test_committed_example_is_up_to_date(src, tmp_path):
-    folder = EXAMPLES / src.stem
-    mk.build(src, tmp_path / src.stem)
-    for name in ("2_converted.json", "2_import_log.json"):
-        got = json.loads((tmp_path / src.stem / name).read_text("utf-8"))
-        assert got == json.loads((folder / name).read_text("utf-8")), name
-    assert mk.same_text(
-        (tmp_path / src.stem / "3_back_to_cif.cif").read_text("ascii"),
-        (folder / "3_back_to_cif.cif").read_text("ascii"),
-    )
+@pytest.mark.parametrize("folder", CIF_TO_X, ids=_name)
+def test_cif_to_xrdreader_is_up_to_date(folder, tmp_path):
+    new = _copy(folder, tmp_path, "input.cif")
+    mk.build_cif_to_xrdreader(new)
+    for name in ("xrdreader.json", "import_log.json"):
+        assert _same_json(new / name, folder / name), name
+
+
+@pytest.mark.parametrize("folder", X_TO_CIF, ids=_name)
+def test_xrdreader_to_cif_is_up_to_date(folder, tmp_path):
+    new = _copy(folder, tmp_path, "input.json")
+    mk.build_xrdreader_to_cif(new)
+    assert _same_cif(new / "output.cif", folder / "output.cif")
+
+
+@pytest.mark.parametrize("folder", ROUND, ids=_name)
+def test_round_trip_files_are_up_to_date(folder, tmp_path):
+    new = _copy(folder, tmp_path, "1_input.cif")
+    mk.build_round_trip(new)
+    assert _same_json(new / "2_xrdreader.json", folder / "2_xrdreader.json")
+    assert _same_cif(new / "3_back_to_cif.cif", folder / "3_back_to_cif.cif")

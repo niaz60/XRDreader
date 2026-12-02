@@ -1,20 +1,20 @@
 {
- "source_cif": "1_input.cif",
+ "source_cif": "input.cif",
  "blocks": [
   "9009234"
  ],
  "evidence": {
-  "chemical_formula": "1_input.cif: _chemical_formula_sum Al2 H4 O9 Si2",
-  "crystal_structure": "1_input.cif: _space_group_crystal_system triclinic",
-  "space_group_number": "1_input.cif: _space_group_IT_number 1",
-  "space_group": "1_input.cif: _space_group_name_H-M_alt C 1 ... 1_input.cif: _symmetry_space_group_name_H-M C 1",
-  "formula_units_Z": "1_input.cif: _cell_formula_units_Z 2",
-  "cell_volume": "1_input.cif: _cell_volume 328.708",
-  "measurement_temperature": "1_input.cif: _diffrn_ambient_temperature 1.5",
-  "xray_density": "1_input.cif: _exptl_crystal_density_diffrn 2.608",
-  "database_refs": "1_input.cif: _cod_database_code 9009234",
-  "lattice_parameters": "1_input.cif: _cell_angle_alpha 91.926, _cell_angle_beta 105.046, _cell_angle_gamma 89.797, _cell_length_a 5.1535, _cell_length_b 8.9419, _cell_length_c 7.3906",
-  "wyckoff_positions": "1_input.cif: _atom_site loop"
+  "chemical_formula": "input.cif: _chemical_formula_sum Al2 H4 O9 Si2",
+  "crystal_structure": "input.cif: _space_group_crystal_system triclinic",
+  "space_group_number": "input.cif: _space_group_IT_number 1",
+  "space_group": "input.cif: _space_group_name_H-M_alt C 1 ... input.cif: _symmetry_space_group_name_H-M C 1",
+  "formula_units_Z": "input.cif: _cell_formula_units_Z 2",
+  "cell_volume": "input.cif: _cell_volume 328.708",
+  "measurement_temperature": "input.cif: _diffrn_ambient_temperature 1.5",
+  "xray_density": "input.cif: _exptl_crystal_density_diffrn 2.608",
+  "database_refs": "input.cif: _cod_database_code 9009234",
+  "lattice_parameters": "input.cif: _cell_angle_alpha 91.926, _cell_angle_beta 105.046, _cell_angle_gamma 89.797, _cell_length_a 5.1535, _cell_length_b 8.9419, _cell_length_c 7.3906",
+  "wyckoff_positions": "input.cif: _atom_site loop"
  },
  "cif_unmapped": {
   "_journal_name_full": "Clays and Clay Minerals",

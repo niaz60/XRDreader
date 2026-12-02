@@ -1,0 +1,206 @@
+{
+  "pdf": "Benchmark_dataset\\CrossRef_Oxides\\X  RAY DIFFRACTION XRD ANALYSIS OF ZINC OXIDE ZnO05 ZIRCONIA OXIDE ZrO205 NANOPA.pdf",
+  "title": "International Journal of Modelling & Applied Science Research Published by Cambridge Research and Publications",
+  "doi": "10.70382/caijmasr.v7i9.003",
+  "author": "USER",
+  "source_type": "",
+  "arxiv_id": "",
+  "doi_source": "",
+  "published_doi": "",
+  "methods": {
+    "scan_range_2theta": "2Θ from 20 to 800C",
+    "radiation": "",
+    "context_temperature": [
+      "30 o C",
+      "5000c",
+      "6000c",
+      "7000c",
+      "8000c"
+    ],
+    "crystal_structure": [
+      "hexagonal (ZnO)",
+      "tetragonal (ZrO2)"
+    ],
+    "lattice_parameters": {
+      "a": "0.325nm",
+      "c": "0.521nm"
+    },
+    "reported_phases": [
+      "ZnO (hexagonal; ICDD file/card No. 36-1451)",
+      "ZrO2 (tetragonal; JCPDS card No. 0030640)"
+    ],
+    "peak_positions_2theta": [
+      "31.75 o",
+      "32.00 o",
+      "34.44 o",
+      "50.00 o",
+      "54.00 o",
+      "56.55 o",
+      "57.00 o",
+      "63.00 o",
+      "67.39 o",
+      "68.00 o",
+      "24.33 o",
+      "29.72 o",
+      "34.63 o",
+      "35.00 o",
+      "36.00 o",
+      "42.00 o",
+      "47.00 o",
+      "49.61 o",
+      "69.00 o"
+    ],
+    "fwhm": [],
+    "chemical_formula": "(ZnO)0.5 (ZrO2)0.5",
+    "database_refs": [
+      "ICDD card No.36-1451",
+      "(JCPDS) card No. 0030640"
+    ],
+    "radiation_wavelength": "1.5406nm (as written)",
+    "miller_indices": [
+      "(100)",
+      "(002)",
+      "(101)",
+      "(102)",
+      "(130)",
+      "(222)",
+      "(110)",
+      "(103)",
+      "(200)",
+      "(112)",
+      "(101)",
+      "(003)",
+      "(012)",
+      "(123)",
+      "(112)",
+      "(113)",
+      "(024)"
+    ]
+  },
+  "figures": [
+    {
+      "figure_number": 3,
+      "page": 6,
+      "caption": "Figure 3: XRD models of binary nanoparticles (ZnO)0.5 (ZrO2)0.5 prepared at (a) \nroom temperature 30 ° C and calcination temperatures (b) 500°c (c) 600°c (d) 700°c \nand (e) 800°c",
+      "material": "(ZnO)0.5 (ZrO2)0.5",
+      "xrd_metadata": {
+        "scan_range_2theta": "20 to 80",
+        "radiation": "",
+        "context_temperature": [
+          "30 o C",
+          "5000c",
+          "6000c",
+          "7000c",
+          "8000c"
+        ],
+        "crystal_structure": [
+          "ZnO hexagonal",
+          "ZrO2 tetragonal"
+        ],
+        "lattice_parameters": {
+          "ZnO": {
+            "a": "0.325 nm",
+            "c": "0.521 nm"
+          },
+          "ZrO2": {
+            "a": "0.504 nm"
+          }
+        },
+        "reported_phases": [
+          "(ZnO)0.5 (ZrO2)0.5",
+          "ZnO",
+          "ZrO2"
+        ],
+        "peak_positions_2theta": [
+          "ZnO: 31.75°",
+          "ZnO: 32.00°",
+          "ZnO: 34.44°",
+          "ZnO: 50.00°",
+          "ZnO: 54.00°",
+          "ZnO: 56.55°",
+          "ZnO: 57.00°",
+          "ZnO: 63.00°",
+          "ZnO: 67.39°",
+          "ZnO: 68.00°",
+          "ZrO2: 24.33°",
+          "ZrO2: 29.72°",
+          "ZrO2: 34.63°",
+          "ZrO2: 35.00°",
+          "ZrO2: 36.00°",
+          "ZrO2: 42.00°",
+          "ZrO2: 47.00°",
+          "ZrO2: 49.61°",
+          "ZrO2: 69.00°"
+        ],
+        "fwhm": [],
+        "database_refs": [
+          "ICDD 36-1451 (ZnO)",
+          "JCPDS 0030640 (ZrO2)"
+        ],
+        "radiation_wavelength": "1.5406 nm",
+        "miller_indices": [
+          "ZnO: (100)",
+          "ZnO: (002)",
+          "ZnO: (101)",
+          "ZnO: (102)",
+          "ZnO: (130)",
+          "ZnO: (222)",
+          "ZnO: (110)",
+          "ZnO: (103)",
+          "ZnO: (200)",
+          "ZnO: (112)",
+          "ZrO2: (101)",
+          "ZrO2: (003)",
+          "ZrO2: (012)",
+          "ZrO2: (123)",
+          "ZrO2: (112)",
+          "ZrO2: (104/220)",
+          "ZrO2: (113)",
+          "ZrO2: (024)"
+        ]
+      },
+      "plot_info": {
+        "x_axis_label": "2Theta (degree)",
+        "y_axis_label": "Intensity (a.u.)",
+        "legend_entries": [
+          "800 °C",
+          "700 °C",
+          "600 °C",
+          "500 °C",
+          "30 °C"
+        ],
+        "reported_temperatures": [
+          "30 °C",
+          "500 °C",
+          "600 °C",
+          "700 °C",
+          "800 °C"
+        ],
+        "reported_materials": [
+          "(ZnO)0.5 (ZrO2)0.5",
+          "ZnO",
+          "ZrO2"
+        ],
+        "reported_phases": [
+          {
+            "symbol": "*",
+            "phase": "ZnO"
+          },
+          {
+            "symbol": "#",
+            "phase": "ZrO2"
+          }
+        ],
+        "lattice_parameters": {},
+        "profile_function": "",
+        "peak_positions_2theta": [],
+        "fwhm": [],
+        "notes": [
+          "Phase markers shown on peaks: \"* = ZnO; # = ZrO2\".",
+          "Stacked/offset diffraction patterns for different calcination temperatures."
+        ]
+      }
+    }
+  ],
+  "main_material": "0.5ZnO-0.5ZrO2 (zinc oxide–zirconium dioxide) nanoparticles"
+}
