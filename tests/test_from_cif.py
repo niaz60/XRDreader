@@ -172,6 +172,9 @@ def test_every_item_of_tables_1_and_2_has_a_reader():
         "atom_site_fract_x",
         "atom_site_fract_y",
         "atom_site_fract_z",
+        "atom_site_type_symbol",
+        "atom_site_occupancy",
+        "space_group_symop_operation_xyz",
         "database_related_database_id",
         "database_related_entry_code",
         "pd_meas_2theta_range_min",
@@ -460,3 +463,78 @@ def test_wavelength_keeps_its_source_and_legend_its_panel(tmp_path):
     )
     for text in (first, second):
         assert _rt_items(text, "_xrdreader_legend.panel") == ["(e)"]
+
+
+# --- a structure read from a CIF keeps its setting, elements, occupancies ---
+
+ANATASE = """data_anatase
+_cell_length_a 3.771
+_cell_length_b 3.771
+_cell_length_c 9.43
+_cell_angle_alpha 90
+_cell_angle_beta 90
+_cell_angle_gamma 90
+_symmetry_space_group_name_H-M 'I 41/a m d :2'
+_space_group_IT_number 141
+loop_
+_symmetry_equiv_pos_as_xyz
+{ops}
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_occupancy
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+Ti1 Ti 1.0 0 0.25 0.375
+O1 O 1.0 0 0.25 0.1656
+"""
+
+
+def _anatase(tmp_path):
+    import gemmi
+
+    ops = gemmi.find_spacegroup_by_name("I 41/a m d :2").operations()
+    path = tmp_path / "anatase.cif"
+    path.write_text(
+        ANATASE.format(ops="\n".join(f"'{o.triplet()}'" for o in ops)),
+        encoding="ascii",
+    )
+    return path
+
+
+def _phase_cif(path, ddl1=True):
+    from diffai.xrdreader.schema.from_cif import cif_to_documents
+    from diffai.xrdreader.schema.to_cif import (
+        convert_document,
+        document_to_split_cifs,
+    )
+
+    doc, _log = cif_to_documents(path)[0]
+    return [
+        t
+        for _code, t in document_to_split_cifs(convert_document(doc), ddl1)
+        if "atom_site" in t
+    ][0]
+
+
+def test_setting_symmetry_operations_and_sites_are_written(tmp_path):
+    text = _phase_cif(_anatase(tmp_path), ddl1=False)
+    assert "'I 41/a m d :2'" in text  # the setting is kept, not dropped
+    assert text.count("_space_group_symop.operation_xyz") == 1
+    assert len(_rt_items(text, "_space_group_symop.operation_xyz")) == 32
+    assert _rt_items(text, "_atom_site.type_symbol") == ["O", "Ti"]
+    assert _rt_items(text, "_atom_site.occupancy") == ["1.0", "1.0"]
+
+
+def test_ase_and_pymatgen_build_the_same_structure(tmp_path):
+    ase_io = pytest.importorskip("ase.io")
+    cif = pytest.importorskip("pymatgen.io.cif")
+    src = _anatase(tmp_path)
+    ours = tmp_path / "ours.cif"
+    ours.write_text(_phase_cif(src), encoding="ascii")
+    for path in (src, ours):
+        atoms = ase_io.read(str(path))
+        assert len(atoms) == 12 and atoms.get_chemical_formula() == "O8Ti4"
+        s = cif.CifParser(str(path)).parse_structures(primitive=False)[0]
+        assert len(s) == 12 and s.composition.reduced_formula == "TiO2"

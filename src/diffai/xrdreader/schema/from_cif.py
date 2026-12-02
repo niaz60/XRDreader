@@ -250,6 +250,7 @@ STRUCTURE = {
     "audit_conform_dict_name",
     "audit_conform_dict_version",
     "diffrn_radiation_wavelength_id",
+    "space_group_symop_id",
     "pd_peak_id",
     "database_related_id",
     "pd_refln_phase_id",
@@ -289,10 +290,26 @@ class _Block:
         self.other = []  # _xrdreader_other_measurement rows
         self.links = {}
         self.notes = {}  # field -> {value: note}
+        # field -> {value: {key: ...}}: structure details of a value, kept
+        # on its JSON entry (symmetry operations of the space group; element
+        # and occupancy of an atom site)
+        self.extra = {}
+        self.symops = []
         self.curve_of = None  # figure block this curve belongs to
         self._read_items()
         self._read_loops()
         self._phase_notes()
+        self._space_group_symops()
+
+    def _space_group_symops(self):
+        """The block's symmetry operations go with its space group (they fix
+        the setting, e.g. origin choice 2 of 'I 41/a m d :2')."""
+        sg = self.values.get("space_group") or []
+        for v in sg if isinstance(sg, list) else str(sg).split("; "):
+            if self.symops:
+                self.extra.setdefault("space_group", {})[v] = {
+                    "symops": list(self.symops)
+                }
 
     def _phase_notes(self):
         """An XRDreader phase block (one _pd_phase.name, no figure): its
@@ -492,6 +509,12 @@ class _Block:
                     if vals:
                         self.values[key] = vals
                         self.evidence[key] = f"{self.source}: _pd_peak loop"
+            elif "space_group_symop_operation_xyz" in col:
+                self.symops = [
+                    cell(r, "space_group_symop_operation_xyz")
+                    for r in rows
+                    if cell(r, "space_group_symop_operation_xyz")
+                ]
             elif "atom_site_label" in col or "atom_site_wyckoff_symbol" in col:
                 self._atom_sites(rows, cell)
             elif "database_related_database_id" in col:
@@ -572,6 +595,16 @@ class _Block:
                 site += f" ({', '.join(xyz)})"
             if site.strip():
                 sites.append(site.strip())
+                # the element and occupancy of the site, when given
+                details = {
+                    k: cell(r, f"atom_site_{k}")
+                    for k in ("type_symbol", "occupancy")
+                    if cell(r, f"atom_site_{k}")
+                }
+                if details:
+                    self.extra.setdefault("wyckoff_positions", {})[
+                        site.strip()
+                    ] = details
         if sites:
             self.values["wyckoff_positions"] = sites
             self.evidence["wyckoff_positions"] = (
@@ -598,7 +631,7 @@ FINAL_KEYS = (
 )
 
 
-def _merge(into, values, notes=None):
+def _merge(into, values, notes=None, extra=None):
     """Add one block's values to a methods / xrd_metadata dict; notes
     ({field: {value: note}}) are kept in into["_notes"] (a value given two
     different notes keeps none)."""
@@ -606,6 +639,10 @@ def _merge(into, values, notes=None):
         mine = into.setdefault("_notes", {}).setdefault(field, {})
         for value, note in by_value.items():
             mine[value] = note if mine.get(value, note) == note else ""
+    for field, by_value in (extra or {}).items():
+        mine = into.setdefault("_extra", {}).setdefault(field, {})
+        for value, details in by_value.items():
+            mine.setdefault(value, details)
     for k, v in values.items():
         if k == "lattice_parameters":
             # kept per phase; written as one dict, or grouped by phase name
@@ -792,6 +829,7 @@ def _to_v2(values, evidence, as_reported=None):
     each, the phase (if named) in note."""
     quotes = _paper_quotes(as_reported)
     notes = values.pop("_notes", {})
+    extra = values.pop("_extra", {})
     out = {}
     for k, v in values.items():
         ev = evidence.get(k) if isinstance(evidence.get(k), str) else ""
@@ -819,6 +857,10 @@ def _to_v2(values, evidence, as_reported=None):
                 n = by_key.get(_note_key(_joined(o)))
                 if n and not o.get("note"):
                     o["note"] = n
+        if extra.get(k):
+            by_key = {_note_key(x): d for x, d in extra[k].items()}
+            for o in out[k]:
+                o.update(by_key.get(_note_key(_joined(o)), {}))
     return out
 
 
@@ -890,7 +932,7 @@ def _document(blocks, source):
             target = figures[blk.fig_key]["xrd_metadata"]
         elif link in by_diffrn:
             target = by_diffrn[link]["xrd_metadata"]
-        _merge(target, blk.values, blk.notes)
+        _merge(target, blk.values, blk.notes, blk.extra)
         ev = own_ev.setdefault(id(target), {})
         for k, v in blk.evidence.items():
             if k == "as_reported":

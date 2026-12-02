@@ -32,6 +32,12 @@
   group, cell volume, Z, density) keep their phase, and each wavelength its
   X-ray source, so they are written to the same phase / wavelength again
   instead of being left out.
+* A crystal structure read from a CIF (e.g. from the COD) is written back
+  complete: the space-group setting is kept (``I 41/a m d :2``, ``C 1`` were
+  dropped), with the CIF's symmetry operations, and the element and
+  occupancy of each atom site. ASE and pymatgen now build the same structure
+  from the written CIF as from the original (before, e.g. anatase gave 32
+  atoms instead of 12).
 * CIF export: evidence that only points to a CIF line (as read back from a
   CIF) is not written as a paper quote, so converting a CIF again does not
   make that text grow.
