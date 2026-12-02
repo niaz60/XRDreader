@@ -390,12 +390,12 @@ Search the validated XRD figure records of your runs, or of the published Zenodo
 
 ```bash
 # point --data at a run, a folder of runs, or the deposit folder
-python -m diffai.xrdreader.query --data xrdreader_output --material ZnO --has lattice_parameters
-python -m diffai.xrdreader.query --data xrdreader_output --space-group Fm-3m --radiation Cu
-python -m diffai.xrdreader.query --data xrdreader_output --sample-form "thin film" --show publication figure synthesis_temperature
-python -m diffai.xrdreader.query --data xrdreader_output --material ZnO --evidence      # with the quote behind each value
-python -m diffai.xrdreader.query --data xrdreader_output --text "high-entropy" --save-csv hea.csv
-python -m diffai.xrdreader.query --data xrdreader_output --export-db database.csv     # everything as one table
+python -m diffai.xrdreader.query_xrdreader --data xrdreader_output --material ZnO --has lattice_parameters
+python -m diffai.xrdreader.query_xrdreader --data xrdreader_output --space-group Fm-3m --radiation Cu
+python -m diffai.xrdreader.query_xrdreader --data xrdreader_output --sample-form "thin film" --show publication figure synthesis_temperature
+python -m diffai.xrdreader.query_xrdreader --data xrdreader_output --material ZnO --evidence      # with the quote behind each value
+python -m diffai.xrdreader.query_xrdreader --data xrdreader_output --text "high-entropy" --save-csv hea.csv
+python -m diffai.xrdreader.query_xrdreader --data xrdreader_output --export-db database.csv     # everything as one table
 ```
 
 | Option | Filters / does |
@@ -415,7 +415,7 @@ python -m diffai.xrdreader.query --data xrdreader_output --export-db database.cs
 
 *Each row is one XRD figure record; figure-level values come first, and document-level values
 (e.g. the radiation in the Methods) fill the gaps. Values are shown with their units. The file
-`src/diffai/xrdreader/query.py` needs only Python and pandas, so it also runs as a copy next to
+`src/diffai/xrdreader/query_xrdreader.py` needs only Python and pandas, so it also runs as a copy next to
 the data (`python query_xrdreader.py ...`).*
 
 ---

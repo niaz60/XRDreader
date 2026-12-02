@@ -1,6 +1,6 @@
 **Added:**
 
-* A query tool for XRDreader records. ``python -m diffai.xrdreader.query``
+* A query tool for XRDreader records. ``python -m diffai.xrdreader.query_xrdreader``
   searches the validated XRD figure records of your runs, or of the published
   Zenodo deposit, by material, space group, crystal structure, radiation,
   sample form or any text. The matches are printed as a fixed-width table
