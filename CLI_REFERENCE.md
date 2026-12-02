@@ -381,8 +381,7 @@ diffai-xrdreader --full-run -n 1 --no-cif
 *An outside CIF (COD, ICSD, ...) has no figures: all its values go to `methods`, and items with no
 XRDreader field are listed under `cif_unmapped` in the import log. A CIF written by XRDreader is put
 back into its figures and phases, with the paper's wording and quotes, so CIF -> JSON -> CIF gives
-the same file. `WRITE_RUN_CIF=false` turns the automatic write off permanently. Examples:
-`examples/cif/`.*
+the same file. `WRITE_RUN_CIF=false` turns the automatic write off permanently.*
 
 ### Query the records
 Search the validated XRD figure records of your runs, or of the published Zenodo deposit
