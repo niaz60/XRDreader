@@ -27,6 +27,7 @@ mk = _load_make_examples()
 CIF_TO_X = mk.examples(mk.CIF_TO_X)
 X_TO_CIF = mk.examples(mk.X_TO_CIF)
 ROUND = mk.examples(mk.ROUND)
+COD_ROUND = mk.examples(mk.COD_ROUND)
 
 
 def _name(p):
@@ -50,7 +51,7 @@ def _same_cif(a, b):
 
 
 def test_there_are_examples_in_each_folder():
-    assert CIF_TO_X and X_TO_CIF and ROUND
+    assert CIF_TO_X and X_TO_CIF and ROUND and COD_ROUND
 
 
 @pytest.mark.parametrize("folder", ROUND, ids=_name)
@@ -88,3 +89,24 @@ def test_round_trip_starts_from_the_cif_of_folder_2(folder):
     # both folders show the same record (one run, the Zenodo deposit)
     src = mk.X_TO_CIF / folder.name / "output.cif"
     assert (folder / "1_input.cif").read_bytes() == src.read_bytes()
+
+
+@pytest.mark.parametrize("folder", COD_ROUND, ids=_name)
+def test_cod_round_trip_files_are_up_to_date(folder, tmp_path):
+    new = _copy(folder, tmp_path, "1_input.cif")
+    mk.build_cod_round_trip(new)
+    assert _same_json(new / "2_xrdreader.json", folder / "2_xrdreader.json")
+    for name in ("3_back_to_cif.cif", "3_back_to_cif_DDL1.cif"):
+        assert _same_cif(new / name, folder / name), name
+
+
+@pytest.mark.parametrize("folder", COD_ROUND, ids=_name)
+def test_cod_structure_is_the_same_after_the_round_trip(folder):
+    # ASE and pymatgen build the same crystal structure from the CIF
+    # written back as from the original COD entry
+    pytest.importorskip("ase")
+    pytest.importorskip("pymatgen")
+    original = mk.structure(folder / "1_input.cif")
+    written_back = mk.structure(folder / "3_back_to_cif_DDL1.cif")
+    assert "fails" not in " ".join(written_back)
+    assert written_back == original

@@ -1,0 +1,131 @@
+#\#CIF_1.1
+
+data_Synthesis_Structure_58d5ab
+
+# Written by XRDreader from the text of a published paper.
+# Values are as reported by the authors (not refined by XRDreader).
+# ---- publication (standard CIF) ---------------------------------
+loop_
+ _audit_conform.dict_name
+ _audit_conform.dict_version
+ cif_core.dic  3.3.0
+ cif_core_multiblock.dic  1.1.0
+ cif_pd.dic  2.5.0
+ cif_xrdreader.dic  0.3.0
+_audit.block_code                        Synthesis_Structure_58d5ab
+_audit.creation_method                   'XRDreader: text extraction from the published paper'
+_publ_section.title                      'Synthesis, Structure, and Magnetism of Np2O5'
+_journal.paper_DOI                       10.1021/ja069250r
+
+data_Synthesis_Structure_58d5ab_doc
+
+_pd_diffractogram.id                     Synthesis_Structure_58d5ab_doc
+_pd_diffractogram.diffrn_id              Synthesis_Structure_58d5ab_doc_D
+_diffrn.id                               Synthesis_Structure_58d5ab_doc_D
+# ---- measurement (standard CIF, powder dictionary) ---------------------
+# reported as: 571(2) K
+_diffrn.ambient_temperature              571(2)
+_diffrn_measurement.device_make          'Bruker APEX CCD area-detector'
+_computing.structure_refinement          'SHELXL-97 (Sheldrick, 1997)'
+loop_
+ _diffrn_radiation_wavelength.id
+ _diffrn_radiation_wavelength.value
+ _diffrn_radiation_wavelength.type
+ # 0.71073 \%A
+ 1  0.71073  'Mo K\a'
+# ---- XRDreader items: legend, values not written, values as reported (cif_xrdreader.dic) ----
+loop_
+ _xrdreader_source_evidence.id
+ _xrdreader_source_evidence.data_name
+ _xrdreader_source_evidence.as_reported
+ _xrdreader_source_evidence.quote
+ _xrdreader_source_evidence.derived
+ 1  '_diffrn.ambient_temperature'  '571(2) K'  ?  no
+ 2  '_diffrn_measurement.device_make'  'Bruker APEX CCD area-detector'  ?  no
+ 3  '_computing.structure_refinement'  'SHELXL-97 (Sheldrick, 1997)'  ?  no
+ 4  '_diffrn_radiation_wavelength.value'  '0.71073 \%A'  ?  no
+
+data_Synthesis_Structure_58d5ab_doc_P0
+
+_pd_phase.id                             Synthesis_Structure_58d5ab_doc_P0
+_structure.id                            Synthesis_Structure_58d5ab_doc_P0
+_structure.phase_id                      Synthesis_Structure_58d5ab_doc_P0
+_structure.diffrn_id                     Synthesis_Structure_58d5ab_doc_D
+# ---- phase (standard CIF) ----------------------------------------------
+# single, unnamed phase
+_chemical_formula.sum                    'Np2 O5'
+# reported as: 554.10 g/mol
+_chemical_formula.weight                 554.10
+# reported as: 8.1680(17) \%A
+_cell.length_a                           8.1680(17)
+# reported as: 6.5842(14) \%A
+_cell.length_b                           6.5842(14)
+# reported as: 9.3127(14) \%A
+_cell.length_c                           9.3127(14)
+# reported as: 90.00 \%
+_cell.angle_alpha                        90.00
+# reported as: 116.089(13) \%
+_cell.angle_beta                         116.089(13)
+# reported as: 90.00 \%
+_cell.angle_gamma                        90.00
+# reported as: 449.81(16) \%A^3^
+_cell.volume                             449.81(16)
+_cell.formula_units_Z                    4
+_space_group.crystal_system              monoclinic
+_space_group.IT_number                   13
+# reported as: P 1 2/c 1
+_space_group.name_H-M_alt                'P 2/c'
+# reported as: 8.182 g/cm^3^
+_exptl_crystal.density_diffrn            8.182
+loop_
+ _database_related.id
+ _database_related.database_id
+ _database_related.entry_code
+ # COD 4109157
+ 1  COD  4109157
+loop_
+ _space_group_symop.id
+ _space_group_symop.operation_xyz
+ 1  'x, y, z'
+ 2  '-x, y, -z+1/2'
+ 3  '-x, -y, -z'
+ 4  'x, -y, z-1/2'
+loop_
+ _atom_site.label
+ _atom_site.Wyckoff_symbol
+ _atom_site.site_symmetry_multiplicity
+ _atom_site.fract_x
+ _atom_site.fract_y
+ _atom_site.fract_z
+ _atom_site.type_symbol
+ _atom_site.occupancy
+ Np1  ?  ?  0.5000  0.2046(5)  0.2500  Np  1
+ Np2  ?  ?  0.0000  0.2892(5)  0.2500  Np  1
+ Np3  ?  ?  0.2495(5)  -0.2501(3)  0.2480(3)  Np  1
+ O1  ?  ?  0.5000  -0.143(3)  0.2500  O  1
+ O2  ?  ?  0.296(4)  0.457(3)  0.268(3)  O  1
+ O3  ?  ?  0.207(4)  0.044(3)  0.246(3)  O  1
+ O4  ?  ?  0.402(2)  0.227(2)  0.028(2)  O  1
+ O5  ?  ?  0.0000  0.660(4)  0.2500  O  1
+ O6  ?  ?  -0.125(2)  0.296(2)  0.025(2)  O  1
+# ---- XRDreader items: values as reported (cif_xrdreader.dic) -----------
+loop_
+ _xrdreader_source_evidence.id
+ _xrdreader_source_evidence.data_name
+ _xrdreader_source_evidence.as_reported
+ _xrdreader_source_evidence.quote
+ _xrdreader_source_evidence.derived
+ 1  '_chemical_formula.sum'  'Np2 O5'  ?  no
+ 2  '_chemical_formula.weight'  '554.10 g/mol'  ?  no
+ 3  '_cell.length_a'  '8.1680(17) \%A'  ?  no
+ 4  '_cell.length_b'  '6.5842(14) \%A'  ?  no
+ 5  '_cell.length_c'  '9.3127(14) \%A'  ?  no
+ 6  '_cell.angle_alpha'  '90.00 \%'  ?  no
+ 7  '_cell.angle_beta'  '116.089(13) \%'  ?  no
+ 8  '_cell.angle_gamma'  '90.00 \%'  ?  no
+ 9  '_cell.volume'  '449.81(16) \%A^3^'  ?  no
+ 10  '_cell.formula_units_Z'  4  ?  no
+ 11  '_space_group.crystal_system'  monoclinic  ?  no
+ 12  '_space_group.IT_number'  13  ?  no
+ 13  '_space_group.name_H-M_alt'  'P 1 2/c 1'  ?  no
+ 14  '_exptl_crystal.density_diffrn'  '8.182 g/cm^3^'  ?  no

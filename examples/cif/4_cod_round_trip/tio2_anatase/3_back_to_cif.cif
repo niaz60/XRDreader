@@ -1,0 +1,120 @@
+#\#CIF_1.1
+
+data_Rietveld_analysis_of_e31699
+
+# Written by XRDreader from the text of a published paper.
+# Values are as reported by the authors (not refined by XRDreader).
+# ---- publication (standard CIF) ---------------------------------
+loop_
+ _audit_conform.dict_name
+ _audit_conform.dict_version
+ cif_core.dic  3.3.0
+ cif_core_multiblock.dic  1.1.0
+ cif_pd.dic  2.5.0
+ cif_xrdreader.dic  0.3.0
+_audit.block_code                        Rietveld_analysis_of_e31699
+_audit.creation_method                   'XRDreader: text extraction from the published paper'
+_publ_section.title                      'Rietveld analysis of electron powder diffraction data from nanocrystalline anatase, Ti O2'
+
+data_Rietveld_analysis_of_e31699_doc
+
+_pd_diffractogram.id                     Rietveld_analysis_of_e31699_doc
+_pd_diffractogram.diffrn_id              Rietveld_analysis_of_e31699_doc_D
+_diffrn.id                               Rietveld_analysis_of_e31699_doc_D
+
+data_Rietveld_analysis_of_e31699_doc_P0
+
+_pd_phase.id                             Rietveld_analysis_of_e31699_doc_P0
+_structure.id                            Rietveld_analysis_of_e31699_doc_P0
+_structure.phase_id                      Rietveld_analysis_of_e31699_doc_P0
+_structure.diffrn_id                     Rietveld_analysis_of_e31699_doc_D
+# ---- phase (standard CIF) ----------------------------------------------
+# single, unnamed phase
+_chemical_formula.sum                    'O2 Ti'
+# reported as: 3.771 \%A
+_cell.length_a                           3.771
+# reported as: 3.771 \%A
+_cell.length_b                           3.771
+# reported as: 9.43 \%A
+_cell.length_c                           9.43
+# reported as: 90 \%
+_cell.angle_alpha                        90
+# reported as: 90 \%
+_cell.angle_beta                         90
+# reported as: 90 \%
+_cell.angle_gamma                        90
+# reported as: 134.099 \%A^3^
+_cell.volume                             134.099
+_cell.formula_units_Z                    4
+_space_group.IT_number                   141
+_space_group.name_H-M_alt                'I 41/a m d :2'
+loop_
+ _database_related.id
+ _database_related.database_id
+ _database_related.entry_code
+ # COD 1526931
+ 1  COD  1526931
+loop_
+ _space_group_symop.id
+ _space_group_symop.operation_xyz
+ 1  x,y,z
+ 2  -y+1/4,x+3/4,z+1/4
+ 3  -x+1/2,-y,z+1/2
+ 4  y+1/4,-x+1/4,z+3/4
+ 5  x,-y,-z
+ 6  y+1/4,x+3/4,-z+1/4
+ 7  -x+1/2,y,-z+1/2
+ 8  -y+1/4,-x+1/4,-z+3/4
+ 9  -x,-y,-z
+ 10  y-1/4,-x-3/4,-z-1/4
+ 11  x-1/2,y,-z-1/2
+ 12  -y-1/4,x-1/4,-z-3/4
+ 13  -x,y,z
+ 14  -y-1/4,-x-3/4,z-1/4
+ 15  x-1/2,-y,z-1/2
+ 16  y-1/4,x-1/4,z-3/4
+ 17  x+1/2,y+1/2,z+1/2
+ 18  -y+3/4,x+5/4,z+3/4
+ 19  -x+1,-y+1/2,z+1
+ 20  y+3/4,-x+3/4,z+5/4
+ 21  x+1/2,-y+1/2,-z+1/2
+ 22  y+3/4,x+5/4,-z+3/4
+ 23  -x+1,y+1/2,-z+1
+ 24  -y+3/4,-x+3/4,-z+5/4
+ 25  -x+1/2,-y+1/2,-z+1/2
+ 26  y+1/4,-x-1/4,-z+1/4
+ 27  x,y+1/2,-z
+ 28  -y+1/4,x+1/4,-z-1/4
+ 29  -x+1/2,y+1/2,z+1/2
+ 30  -y+1/4,-x-1/4,z+1/4
+ 31  x,-y+1/2,z
+ 32  y+1/4,x+1/4,z-1/4
+loop_
+ _atom_site.label
+ _atom_site.Wyckoff_symbol
+ _atom_site.site_symmetry_multiplicity
+ _atom_site.fract_x
+ _atom_site.fract_y
+ _atom_site.fract_z
+ _atom_site.type_symbol
+ _atom_site.occupancy
+ O1  ?  ?  0  0.25  0.1656  O-2  1
+ Ti1  ?  ?  0  0.25  0.375  Ti+4  1
+# ---- XRDreader items: values as reported (cif_xrdreader.dic) -----------
+loop_
+ _xrdreader_source_evidence.id
+ _xrdreader_source_evidence.data_name
+ _xrdreader_source_evidence.as_reported
+ _xrdreader_source_evidence.quote
+ _xrdreader_source_evidence.derived
+ 1  '_chemical_formula.sum'  'O2 Ti'  ?  no
+ 2  '_cell.length_a'  '3.771 \%A'  ?  no
+ 3  '_cell.length_b'  '3.771 \%A'  ?  no
+ 4  '_cell.length_c'  '9.43 \%A'  ?  no
+ 5  '_cell.angle_alpha'  '90 \%'  ?  no
+ 6  '_cell.angle_beta'  '90 \%'  ?  no
+ 7  '_cell.angle_gamma'  '90 \%'  ?  no
+ 8  '_cell.volume'  '134.099 \%A^3^'  ?  no
+ 9  '_cell.formula_units_Z'  4  ?  no
+ 10  '_space_group.IT_number'  141  ?  no
+ 11  '_space_group.name_H-M_alt'  'I 41/a m d :2'  ?  no
