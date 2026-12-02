@@ -172,6 +172,10 @@ def clean_figures(phase2):
                 "fwhm": plot_info.get("fwhm", []),
                 "notes": plot_info.get("notes", ""),
             }
+            # figure structure for pattern-level assignment (2026-11-30)
+            for k in ("panels", "marker_legend"):
+                if plot_info.get(k):
+                    clean_plot_info[k] = plot_info[k]
 
         figures_out.append(
             {

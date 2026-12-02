@@ -620,6 +620,28 @@ FIG_MATCH_AND_XRD_PROMPT = (
     "- reported_materials: materials explicitly shown.\n"
     "- reported_phases: phases explicitly indicated, including symbol mapping like * = ZnO.\n"
     "- notes: short notes.\n\n"
+    "TASK 4) If XRD: describe the figure STRUCTURE (what is drawn, not what it means).\n"
+    '- panels: every panel. A single plot is one panel, id "p1", label "".\n'
+    '  id = printed label without brackets ("a", "b"), else "p1", "p2" in reading order.\n'
+    '  scan_type "xrd" for diffraction patterns, "other" for anything else (Raman, rocking\n'
+    '  curve, image). view_of = id of the panel this one enlarges, else "".\n'
+    "  panel_text = text printed inside the panel (sample names, phases, conditions), verbatim.\n"
+    '- curves: every curve in a panel, TOP to BOTTOM (stack_index 1 = top); id "<panel>.<n>".\n'
+    "  kind: observed (measured), calculated (fit), difference, background,\n"
+    "  reference (database/simulated pattern), ticks (rows of reflection marks), other.\n"
+    "  pair_of: for calculated/difference/background, the id of its observed curve.\n"
+    "  legend_label: the legend text matched by colour/line style, or the label printed\n"
+    '  next to the curve; "" if you cannot match it with certainty.\n'
+    '  key: the variable that tells this curve apart, from its label: name ("x", "T",\n'
+    '  "sample", "chi", "time"), value, unit; {} if none. A sample name: name "sample".\n'
+    '  shows_peaks: "yes" (distinct peaks), "no" (flat/broad hump only), "unclear".\n'
+    '  markers: the symbols drawn on THIS curve\'s peaks ("*", "#", "o"), one item per\n'
+    "  distinct symbol; [] if none. A symbol printed just above a peak belongs to the\n"
+    "  curve whose peak it marks. Check EVERY curve for EVERY symbol in marker_legend:\n"
+    "  if a symbol is drawn on several curves, list it on each of them.\n"
+    '- marker_legend: meaning of each symbol as printed on the plot ({"symbol":"*","label":"ZnO"}).\n'
+    "  Every symbol in marker_legend that is drawn on the plot must appear in the\n"
+    "  markers list of at least one curve.\n\n"
     "CRITICAL RULES:\n"
     "- Do NOT guess.\n"
     "- Do NOT invent numbers or labels not visible.\n"
@@ -644,6 +666,13 @@ FIG_MATCH_AND_XRD_PROMPT = (
     '    "reported_phases": [""],\n'
     '    "is_multi_panel": false,\n'
     '    "sub_panel_labels": [],\n'
+    '    "panels": [\n'
+    '      {"id":"", "label":"", "scan_type":"xrd", "view_of":"", "panel_text":[""],\n'
+    '       "curves":[{"id":"", "kind":"observed", "pair_of":"", "legend_label":"",\n'
+    '                  "key":{"name":"", "value":"", "unit":""}, "color":"", "linestyle":"",\n'
+    '                  "stack_index":1, "shows_peaks":"yes", "markers":["*"]}]}\n'
+    "    ],\n"
+    '    "marker_legend": [{"symbol":"", "label":""}],\n'
     '    "notes": ""\n'
     "  }\n"
     "}\n"
@@ -1727,7 +1756,11 @@ PHASE1_AGENT_TOOLS: List[Dict[str, Any]] = [
                     "description": (
                         "XRD plot metadata. Include x_axis_label, y_axis_label, "
                         "legend_entries, reported_temperatures, reported_materials, "
-                        "reported_phases, is_multi_panel, sub_panel_labels, notes. "
+                        "reported_phases, is_multi_panel, sub_panel_labels, panels "
+                        "(each {id, label, scan_type, view_of, panel_text, curves: "
+                        "[{id, kind, pair_of, legend_label, key {name, value, unit}, "
+                        "color, linestyle, stack_index, shows_peaks, markers}]}), "
+                        "marker_legend ([{symbol, label}]), notes. "
                         "Leave empty if not XRD."
                     ),
                 },
@@ -1774,6 +1807,19 @@ Your goal:
 5) If XRD: detect if the figure has multiple separate sub-panels (e.g. (a), (b), (c) with
    different axis frames). Set is_multi_panel=true and list sub_panel_labels. Multiple
    overlaid curves in a single plot is NOT multi-panel.
+6) If XRD: describe the figure STRUCTURE in plot_info.panels and plot_info.marker_legend:
+   every panel (id = printed label or "p1"; scan_type xrd/other; view_of if it enlarges
+   another panel; panel_text = text printed inside it) and, in each panel, every curve
+   from top to bottom (id "<panel>.<n>", kind observed/calculated/difference/background/
+   reference/ticks/other, pair_of, legend_label matched by colour/line style, key parsed
+   from its label as name/value/unit (a sample name: name "sample"), stack_index,
+   shows_peaks yes/no/unclear, markers = list of the symbols drawn on ITS peaks, [] if none).
+   marker_legend = list of symbol/label. Check every curve for every legend symbol: a
+   symbol above a peak belongs to the curve whose peak it marks; a symbol drawn on
+   several curves is listed on each. Every drawn legend symbol must appear in the
+   markers of at least one curve.
+   Report only what is drawn. If you cannot match a legend entry to a curve with
+   certainty, leave legend_label "".
 
 Strategy:
 - Start by examining the images carefully. Often that is enough to decide.

@@ -100,11 +100,30 @@ NUMERIC_FIELDS = {
 
 ENTRY_KEYS = ("value", "unit", "note", "evidence_span")
 
+# optional keys (pattern-level assignment): the entry's id, where its quote
+# is, the phase it belongs to and where it applies (curve ids from the
+# figure structure, or "phase:<name>"), all written by the Step II agent.
+# Kept through clean and Step III; pattern_metadata only files the entry
+# under those targets. Older entries without them still load.
+OPTIONAL_KEYS = ("id", "source", "phase", "applies_to")
+
 
 def entry_schema(field=None):
     """JSON schema of one {value, unit, note, evidence_span} object
-    (lattice_parameters: value is a dict of {value, unit} parameters)."""
+    (lattice_parameters: value is a dict of {value, unit} parameters), with
+    the optional id, source, phase and applies_to."""
     props = {k: {"type": "string"} for k in ENTRY_KEYS}
+    props["id"] = {"type": "string"}
+    props["source"] = {
+        "type": "string",
+        "enum": ["caption", "plot", "table", "text"],
+    }
+    props["phase"] = {"type": "string"}
+    props["applies_to"] = {
+        "type": "array",
+        "items": {"type": "string"},
+        "description": "curve ids this value belongs to, or 'phase:<name>'",
+    }
     if field == "lattice_parameters":
         props["value"] = {
             "type": "object",
@@ -204,6 +223,14 @@ def coerce_entry(x, field=None, fallback_evidence=""):
             e["evidence_found"] = bool(x["evidence_found"])
         if x.get("as_reported"):  # wording before a value was normalised
             e["as_reported"] = _clean(x["as_reported"])
+        for k in ("id", "source", "phase"):  # optional (pattern level)
+            if _clean(x.get(k)):
+                e[k] = _clean(x[k])
+        at = x.get("applies_to")
+        if isinstance(at, str):
+            at = [at]
+        if isinstance(at, list):
+            e["applies_to"] = [_clean(t) for t in at if _clean(t)]
     elif isinstance(x, dict):  # a plain lattice dict (older outputs)
         return coerce_entry({"value": x}, field, fallback_evidence)
     elif isinstance(x, (str, int, float)):

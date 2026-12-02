@@ -1892,6 +1892,26 @@ for _tool in PHASE2_AGENT_TOOLS:
             "items": other_entry_schema(),
         }
         _params["required"].append(OTHER_FIELD)
+        # one name per distinct phase (pattern-level assignment, 2026-12-01)
+        _params["properties"]["phase_list"] = {
+            "type": "array",
+            "description": "each distinct phase once: the one name used in every "
+            "reported_phases value and `phase` key, the paper's other wordings "
+            "for it, and a quote. [] if no phase is named.",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "name": {"type": "string"},
+                    "other_names": {
+                        "type": "array",
+                        "items": {"type": "string"},
+                    },
+                    "evidence_span": {"type": "string"},
+                },
+                "required": ["name", "other_names", "evidence_span"],
+            },
+        }
+        _params["required"].append("phase_list")
 
 
 PHASE2_AGENT_SYSTEM_PROMPT = """
@@ -1910,6 +1930,12 @@ VALUE FORMAT (every field below, in finalize): a LIST of objects, one per value,
   note          = context: phase, sample, preparation step, figure/curve ("ZnO phase",
                   "annealing, 2 h in air", "Fig. 2a, blue curve"); "" if none
   evidence_span = the exact sentence/phrase copied from the PDF that supports THIS value
+  id            = "s1", "s2", ... unique within this finalize call
+  source        = where evidence_span is: "caption", "plot", "table" or "text"
+  phase         = for space group, lattice, cell, Z, density, formula, Wyckoff and
+                  database values: the phase they belong to, as written; else ""
+  applies_to    = figure blocks: a list of curve ids and/or "phase:<name>" (see
+                  FIGURE STRUCTURE AND APPLIES_TO). Paper-level block: []
   NUMERIC fields (temperatures, pressure, wavelength, cell volume, density, formula
   weight, Z, step size, peak positions, FWHM, each lattice parameter): value is ONE
   plain number: digits, "." for decimals, "-" for minus, and the standard
@@ -1945,7 +1971,7 @@ VALUE FORMAT (every field below, in finalize): a LIST of objects, one per value,
   other_measurements is [] if none.
   lattice_parameters: one object per phase whose value is
   {{"a": {{"value": "5.43", "unit": "Å"}}, "c": {{"value": "4.95", "unit": "Å"}}}} and
-  whose note names the phase.
+  whose phase key names the phase.
 Example: "films were annealed at 500 °C for 2 h in air" ->
   synthesis_temperature: [{{"value": "500", "unit": "°C", "note": "annealing, 2 h in air",
                             "evidence_span": "films were annealed at 500 °C for 2 h in air"}}]
@@ -1980,7 +2006,7 @@ Same VALUE FORMAT as above.
 - measurement_temperature: temperature(s) at which the XRD patterns were RECORDED
   ("room temperature", "100 K", "25-800 °C" with note "in situ heating"). For a figure,
   one object per temperature at which its patterns were measured (one per legend
-  entry if the legend gives temperatures; say which curve in note).
+  entry if the legend gives temperatures; give the curve in applies_to).
 - synthesis_temperature: processing temperatures of the measured sample; the step
   (annealing, sintering, calcination, growth, ...) goes in note.
 - sample_form: "powder", "thin film", "single crystal", "bulk polycrystalline",
@@ -2025,6 +2051,58 @@ Figure scope ("This is for Figure N"):
 - sample_form, diffractometer, facility and beamline: only those used for THAT
   figure's data when the paper
   uses more than one (e.g. powder pattern in Fig. 1 vs single-crystal data elsewhere).
+
+FIGURE STRUCTURE AND APPLIES_TO (figure blocks only):
+The message gives you FIGURE STRUCTURE: this figure's panels and, in each panel, its
+curves. Each curve has an id (e.g. "p1.1", "a.3"), a legend label, a key, a kind
+(observed = measured data), whether it shows peaks, and the symbols drawn on it.
+For EVERY value in a figure block, set applies_to = where the value belongs.
+1. ONLY these items are allowed in applies_to:
+   - a curve id copied exactly from FIGURE STRUCTURE (e.g. "a.1");
+   - "phase:<name>", with <name> copied exactly from phase_list.
+   NOT allowed: "Figure 1", "Fig. 1a", "panel a", "all", "x=0.2", a legend label,
+   or anything else. Such items are discarded and the value is lost.
+2. You decide the curves, using the caption, legend, plot, tables and text together:
+   - A value for one sample: that sample's curve id, plus the same sample's curves in
+     other panels (e.g. a zoom panel).
+   - A value for the whole figure or the whole study (radiation, wavelength,
+     diffractometer, scan range, step size, software, sample form, a preparation
+     step all samples share): EVERY measured curve id it applies to, listed one by one.
+   - Measurement set-up: for every figure, ALSO return the set-up of its patterns
+     (radiation, wavelength, diffractometer / facility / beamline, geometry, scan
+     range, step size), even when the paper states it only once in the methods. Put
+     each value on the curves that were measured with it; if the paper used one
+     set-up for all its XRD, that is all measured curves.
+   - Several set-ups in the paper (e.g. a lab diffractometer and a synchrotron, two
+     radiations or wavelengths, room-temperature and in-situ measurements, patterns
+     taken from another work or a database): be careful. Give each set-up value only
+     to the curves the paper says were measured with it. If the paper does not say
+     which curves used which set-up, use [] for that value instead of guessing.
+   - A phase (reported_phases): ONLY the curves whose pattern shows that phase's
+     peaks. Never a curve that shows no peaks (amorphous / flat).
+   - A property of a phase (crystal structure, space group, lattice parameters, cell
+     volume, database card, ...) not specific to one sample: ["phase:<name>"].
+     The same property given per sample (e.g. one table row per sample): that
+     sample's curve ids.
+   - A peak or hkl list: the curves whose pattern it describes; if the paper gives it
+     for a phase in general, ["phase:<name>"].
+3. [] only if you truly cannot tell which curves the value belongs to.
+4. Record each value once, with all its targets in one applies_to list. A table with
+   one row per sample: one object per row.
+Example. FIGURE STRUCTURE: p1.1 = "800 °C" (peaks), p1.2 = "500 °C" (peaks),
+p1.3 = "30 °C" (no peaks); phase_list: ZnO.
+  diffractometer "Bruker D8"            -> applies_to ["p1.1", "p1.2", "p1.3"]
+  synthesis_temperature "800" °C        -> applies_to ["p1.1"]
+  reported_phases "ZnO"                 -> applies_to ["p1.1", "p1.2"]
+  crystal_structure "hexagonal" (ZnO)   -> applies_to ["phase:ZnO"]
+
+PHASE LIST (phase_list in finalize, every block):
+List each distinct crystalline phase ONCE: {{"name", "other_names", "evidence_span"}}.
+Choose one name per phase and use exactly that name in every reported_phases value and
+every `phase` key. Put every other wording the paper uses for the same phase in
+other_names; evidence_span = a quote showing they are the same phase. Different crystal
+structures of one compound are different phases. If unsure two wordings are the same
+phase, list them as separate phases.
 
 Strategy:
 1. Start with get_methods_text — methods/experimental sections usually contain
@@ -2093,6 +2171,31 @@ def _normalize_finalize_output(args: Dict) -> Dict:
     out[OTHER_FIELD] = {"value": coerce_other(args.get(OTHER_FIELD), as_xrd)}
     if as_xrd:
         out[OTHER_FIELD]["dropped_xrd_method"] = as_xrd
+    out["phase_list"] = {"value": clean_phase_list(args.get("phase_list"))}
+    return out
+
+
+def clean_phase_list(raw) -> List[Dict]:
+    """[{name, other_names, evidence_span}] with empty items dropped."""
+    out = []
+    for ph in raw if isinstance(raw, list) else []:
+        if not isinstance(ph, dict):
+            continue
+        name = " ".join(str(ph.get("name") or "").split())
+        if not name:
+            continue
+        others = [
+            " ".join(str(o).split()) for o in ph.get("other_names") or []
+        ]
+        out.append(
+            {
+                "name": name,
+                "other_names": [o for o in others if o and o != name],
+                "evidence_span": " ".join(
+                    str(ph.get("evidence_span") or "").split()
+                ),
+            }
+        )
     return out
 
 
@@ -2104,9 +2207,13 @@ def run_phase2_verify_agent(
     fig_num: Optional[int] = None,
     log_prefix: str = "",
     pdf_path: str = "",
+    structure: Optional[Dict] = None,
+    paper_values: Optional[Dict] = None,
 ) -> Optional[Dict]:
     """
     Agentic verification loop — works with ALL providers via ToolCaller.
+    structure: the figure's panels/curves from Step I (figure scope only),
+    so each value's applies_to can name them.
     """
     provider = PHASE2_PROVIDER
     model = PHASE2_MODEL
@@ -2125,8 +2232,24 @@ def run_phase2_verify_agent(
     if fig_num is not None:
         scope_hint += f" This is for Figure {fig_num}."
 
+    struct_txt = ""
+    if structure and structure.get("panels"):
+        struct_txt = (
+            "FIGURE STRUCTURE (panels and curves, from the image):\n"
+            f"{json.dumps(structure, ensure_ascii=False)}\n\n"
+        )
+    if structure and structure.get("panels") and paper_values:
+        struct_txt += (
+            "PAPER-LEVEL VALUES (already found for the whole paper by an earlier "
+            "pass): for each one that applies to this figure, return it in this "
+            "figure's fields with applies_to = the curves measured or made with "
+            "it (follow the FIGURE STRUCTURE AND APPLIES_TO rules); leave out "
+            "the ones that do not apply to this figure:\n"
+            f"{json.dumps(paper_values, ensure_ascii=False)}\n\n"
+        )
     caller.add_user_message(
         f"{scope_hint}\n\n"
+        f"{struct_txt}"
         f"CANDIDATE (from regex):\n{cand_json}\n\n"
         "Search the PDF for evidence to verify or reject each field, then call finalize."
     )
@@ -2291,6 +2414,68 @@ def run_phase2_verify_agent(
     final["agent_trace"] = trace
     final["steps_used"] = steps_used
     return final
+
+
+def paper_values_for_figure(global_struct: Optional[Dict]) -> Dict:
+    """The paper-level block's values, compact (value, unit, note, quote), for
+    the figure agent to assign to this figure's curves."""
+    out = {}
+    for field, item in (global_struct or {}).items():
+        if field in ("agent_trace", "steps_used", OTHER_FIELD):
+            continue
+        vals = item.get("value") if isinstance(item, dict) else None
+        if not isinstance(vals, list) or not vals:
+            continue
+        if field == "phase_list":  # names, not values
+            out[field] = [
+                p for p in vals if isinstance(p, dict) and p.get("name")
+            ]
+            continue
+        keep = []
+        for e in vals:
+            if isinstance(e, dict) and e.get("value") not in ("", None, {}):
+                keep.append(
+                    {
+                        k: e[k]
+                        for k in (
+                            "value",
+                            "unit",
+                            "note",
+                            "evidence_span",
+                            "phase",
+                            "name",
+                            "other_names",
+                        )
+                        if e.get(k) not in (None, "", [], {})
+                    }
+                )
+        if keep:
+            out[field] = keep
+    return out
+
+
+def figure_structure(plot_info: Dict) -> Dict:
+    """Compact panels/curves/markers from Step I's plot_info, for the Step II
+    agent (ids, labels, keys; no colours). {} if Step I gave no panels."""
+    panels = []
+    for p in (plot_info or {}).get("panels") or []:
+        if not isinstance(p, dict):
+            continue
+        curves = [
+            {k: c.get(k) for k in ("id", "kind", "legend_label", "key",
+                                   "stack_index", "shows_peaks", "markers")
+             if c.get(k) not in (None, "", [], {})}
+            for c in p.get("curves") or [] if isinstance(c, dict)
+        ]  # fmt: skip
+        panels.append({k: v for k, v in (
+            ("id", p.get("id")), ("label", p.get("label")),
+            ("scan_type", p.get("scan_type")), ("view_of", p.get("view_of")),
+            ("panel_text", p.get("panel_text")), ("curves", curves))
+            if v not in (None, "", [])})  # fmt: skip
+    out = {"panels": panels} if panels else {}
+    if panels and (plot_info or {}).get("marker_legend"):
+        out["marker_legend"] = plot_info["marker_legend"]
+    return out
 
 
 def tag_if_nonempty_value(v) -> str:
@@ -2473,6 +2658,10 @@ def enrich_one_phase1_json(phase1_json_path: Path):
                     fig_num=fig_num,
                     log_prefix=f"[{phase1_json_path.name} fig{fig_num}] ",
                     pdf_path=str(pdf_path),
+                    structure=figure_structure(plot_info),
+                    paper_values=paper_values_for_figure(
+                        global_verified_struct
+                    ),
                 )
 
             # Figure-level temperatures must be the ones this figure's

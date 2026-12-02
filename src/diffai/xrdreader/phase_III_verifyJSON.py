@@ -2545,6 +2545,31 @@ def _has_evidenced_correction(entry: Dict) -> bool:
     return not evidence.startswith("POST-FINALIZE")
 
 
+_SCOPE_KEYS = ("id", "source", "phase", "applies_to")
+
+
+def _carry_scope(entries: List[Dict], candidates: List[Dict]) -> None:
+    """A value Step III corrected keeps Step II's id/source/phase/applies_to:
+    from the candidate with the same value (and unit), else from the only
+    candidate. Values that already have them are left alone."""
+
+    def vk(e):
+        return _value_key([{"value": e.get("value"), "unit": e.get("unit")}])
+
+    cands = [c for c in candidates or [] if isinstance(c, dict)]
+    by_value = {}
+    for c in cands:
+        by_value.setdefault(vk(c), c)
+    for e in entries or []:
+        if not isinstance(e, dict) or "applies_to" in e:
+            continue
+        src = by_value.get(vk(e)) or (cands[0] if len(cands) == 1 else None)
+        if src:
+            for k in _SCOPE_KEYS:
+                if k in src and k not in e:
+                    e[k] = src[k]
+
+
 def build_supported_only(verified_fields: Dict) -> Dict:
     """Fields kept in the final record.
 
@@ -2578,6 +2603,7 @@ def build_supported_only(verified_fields: Dict) -> Dict:
         val = coerce(
             field, out[field], "" if ev.startswith("POST-FINALIZE") else ev
         )
+        _carry_scope(val, coerce(field, entry.get("candidate_value")))
         if field not in CONDITION_FIELDS:
             # the original fields keep their scored behaviour: an empty
             # corrected value erases the field
@@ -2628,8 +2654,21 @@ def _split_other(candidate: Dict):
     the agent and put back after it."""
     from diffai.xrdreader.condition_fields import OTHER_FIELD, coerce_other
 
-    rest = {k: v for k, v in candidate.items() if k != OTHER_FIELD}
+    # phase_list (the phase names, Step II) is not a value to verify either
+    rest = {
+        k: v
+        for k, v in candidate.items()
+        if k not in (OTHER_FIELD, "phase_list")
+    }
     return rest, coerce_other(candidate.get(OTHER_FIELD))
+
+
+def _with_phase_list(final_supported: Dict, block: Dict) -> Dict:
+    """Put Step II's phase_list back after verification (unchanged)."""
+    pl = (block or {}).get("phase_list")
+    if isinstance(pl, list) and pl:
+        final_supported["phase_list"] = pl
+    return final_supported
 
 
 def _other_only(other: List[Dict]) -> Dict:
@@ -2667,10 +2706,13 @@ def verify_global_block(
     log_prefix: str = "",
 ) -> Dict:
     """Verify the paper-level (global) metadata block."""
-    candidate, other = _split_other(clean_json.get("global", {}) or {})
+    _src_block = clean_json.get("global", {}) or {}
+    candidate, other = _split_other(_src_block)
     if not candidate:
         return {
-            "final_supported": _other_only(other),
+            "final_supported": _with_phase_list(
+                _other_only(other), _src_block
+            ),
             "log": {"verified": {}, "unverified": {}},
         }
 
@@ -2700,6 +2742,7 @@ def verify_global_block(
     final_supported = build_supported_only(verified_fields)
     log = build_log_lists(verified_fields)
     _add_other(final_supported, log, other, verification)
+    _with_phase_list(final_supported, _src_block)
     return {
         "final_supported": final_supported,
         "log": log,
@@ -2717,7 +2760,8 @@ def verify_figure_block(
     log_prefix: str = "",
 ) -> Dict:
     """Verify one figure's metadata block."""
-    candidate, other = _split_other(fig.get("xrd_metadata", {}) or {})
+    _src_block = fig.get("xrd_metadata", {}) or {}
+    candidate, other = _split_other(_src_block)
     figure_number = fig.get("figure_number")
     page_number = fig.get("page")
     caption = fig.get("caption", "")
@@ -2730,7 +2774,9 @@ def verify_figure_block(
             "figure_number": figure_number,
             "page": page_number,
             "caption": caption,
-            "final_supported": _other_only(other),
+            "final_supported": _with_phase_list(
+                _other_only(other), _src_block
+            ),
             "log": {"verified": {}, "unverified": {}},
         }
 
@@ -2765,6 +2811,7 @@ def verify_figure_block(
     final_supported = build_supported_only(verified_fields)
     log = build_log_lists(verified_fields)
     _add_other(final_supported, log, other, verification)
+    _with_phase_list(final_supported, _src_block)
     return {
         "figure_id": figure_id,
         "figure_number": figure_number,
@@ -2949,6 +2996,19 @@ def verify_one_clean_json(input_clean_json: Path):
             sg_log[label] = actions
     if sg_log:
         log_json["space_group_number_check"] = sg_log
+
+    # pattern level: file each figure's values under the curves (and phases)
+    # Step II named in applies_to; only figures whose Step I plot_info has panels
+    from diffai.xrdreader.pattern_metadata import place_figure
+
+    for f in final_json["figures"]:
+        try:
+            place_figure(f)
+        except Exception as e:  # never lose the figure-level record
+            print(
+                f"[WARN] pattern placement failed for figure "
+                f"{f.get('figure_number')}: {repr(e)}"
+            )
 
     pdf_value = clean_json.get("pdf", "")
     pdf_name = (
