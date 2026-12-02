@@ -1,0 +1,102 @@
+#\#CIF_1.1
+
+data_Refinement_of_the_e91da5
+
+# Written by XRDreader from the text of a published paper.
+# Values are as reported by the authors (not refined by XRDreader).
+# ---- publication (standard CIF) ---------------------------------
+loop_
+ _audit_conform.dict_name
+ _audit_conform.dict_version
+ cif_core.dic  3.3.0
+ cif_core_multiblock.dic  1.1.0
+ cif_pd.dic  2.5.0
+ cif_xrdreader.dic  0.3.0
+_audit.block_code                        Refinement_of_the_e91da5
+_audit.creation_method                   'XRDreader: text extraction from the published paper'
+_publ_section.title                      'Refinement of the crystal structure of dicalcium ferrite, Ca2Fe2O5'
+_journal.paper_DOI                       10.3891/acta.chem.scand.25-3616
+
+data_Refinement_of_the_e91da5_doc
+
+_pd_diffractogram.id                     Refinement_of_the_e91da5_doc
+_pd_diffractogram.diffrn_id              Refinement_of_the_e91da5_doc_D
+_diffrn.id                               Refinement_of_the_e91da5_doc_D
+
+data_Refinement_of_the_e91da5_doc_P0
+
+_pd_phase.id                             Refinement_of_the_e91da5_doc_P0
+_structure.id                            Refinement_of_the_e91da5_doc_P0
+_structure.phase_id                      Refinement_of_the_e91da5_doc_P0
+_structure.diffrn_id                     Refinement_of_the_e91da5_doc_D
+# ---- phase (standard CIF) ----------------------------------------------
+# single, unnamed phase
+_chemical_formula.sum                    'Ca2 Fe2 O5'
+# reported as: 5.4253 \%A
+_cell.length_a                           5.4253
+# reported as: 14.7687 \%A
+_cell.length_b                           14.7687
+# reported as: 5.5980 \%A
+_cell.length_c                           5.5980
+# reported as: 90 \%
+_cell.angle_alpha                        90
+# reported as: 90 \%
+_cell.angle_beta                         90
+# reported as: 90 \%
+_cell.angle_gamma                        90
+# reported as: 448.538 \%A^3^
+_cell.volume                             448.538
+_cell.formula_units_Z                    4
+_space_group.IT_number                   62
+_space_group.name_H-M_alt                'P n m a'
+# reported as: 4.026 g/cm^3^
+_exptl_crystal.density_diffrn            4.026
+loop_
+ _database_related.id
+ _database_related.database_id
+ _database_related.entry_code
+ # COD 9013469
+ 1  COD  9013469
+loop_
+ _space_group_symop.id
+ _space_group_symop.operation_xyz
+ 1  x,y,z
+ 2  x,1/2-y,z
+ 3  -x,1/2+y,-z
+ 4  1/2-x,1/2+y,1/2+z
+ 5  1/2+x,1/2-y,1/2-z
+ 6  1/2+x,y,1/2-z
+ 7  1/2-x,-y,1/2+z
+ 8  -x,-y,-z
+loop_
+ _atom_site.label
+ _atom_site.Wyckoff_symbol
+ _atom_site.site_symmetry_multiplicity
+ _atom_site.fract_x
+ _atom_site.fract_y
+ _atom_site.fract_z
+ Ca  ?  ?  0.48170  0.10800  0.02310
+ Fe1  ?  ?  0.00000  0.00000  0.00000
+ Fe2  ?  ?  -0.05410  0.25000  -0.06590
+ O1  ?  ?  0.26230  -0.01540  0.23770
+ O2  ?  ?  0.02240  0.14060  0.07150
+ O3  ?  ?  0.59810  0.25000  -0.12430
+# ---- XRDreader items: values as reported (cif_xrdreader.dic) -----------
+loop_
+ _xrdreader_source_evidence.id
+ _xrdreader_source_evidence.data_name
+ _xrdreader_source_evidence.as_reported
+ _xrdreader_source_evidence.quote
+ _xrdreader_source_evidence.derived
+ 1  '_chemical_formula.sum'  'Ca2 Fe2 O5'  ?  no
+ 2  '_cell.length_a'  '5.4253 \%A'  ?  no
+ 3  '_cell.length_b'  '14.7687 \%A'  ?  no
+ 4  '_cell.length_c'  '5.5980 \%A'  ?  no
+ 5  '_cell.angle_alpha'  '90 \%'  ?  no
+ 6  '_cell.angle_beta'  '90 \%'  ?  no
+ 7  '_cell.angle_gamma'  '90 \%'  ?  no
+ 8  '_cell.volume'  '448.538 \%A^3^'  ?  no
+ 9  '_cell.formula_units_Z'  4  ?  no
+ 10  '_space_group.IT_number'  62  ?  no
+ 11  '_space_group.name_H-M_alt'  'P n m a'  ?  no
+ 12  '_exptl_crystal.density_diffrn'  '4.026 g/cm^3^'  ?  no

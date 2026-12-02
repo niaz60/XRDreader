@@ -1,0 +1,285 @@
+#\#CIF_1.1
+
+data_The_temperature_99cfe2
+
+# Written by XRDreader from the text of a published paper.
+# Values are as reported by the authors (not refined by XRDreader).
+# ---- publication (standard CIF) ---------------------------------
+loop_
+ _audit_conform.dict_name
+ _audit_conform.dict_version
+ cif_core.dic  3.3.0
+ cif_core_multiblock.dic  1.1.0
+ cif_pd.dic  2.5.0
+ cif_xrdreader.dic  0.3.0
+_audit.block_code                        The_temperature_99cfe2
+_audit.creation_method                   'XRDreader: text extraction from the published paper'
+_publ_section.title                      'The temperature dependence of the cation distribution in magnesioferrite (MgFe2O4) from powder XRD structural refinements and Mossbauer spectroscopy batch 1, anneal T = 400 C using Rietveld method'
+
+data_The_temperature_99cfe2_doc
+
+_pd_diffractogram.id                     The_temperature_99cfe2_doc
+_pd_diffractogram.diffrn_id              The_temperature_99cfe2_doc_D
+_diffrn.id                               The_temperature_99cfe2_doc_D
+
+data_The_temperature_99cfe2_doc_P0
+
+_pd_phase.id                             The_temperature_99cfe2_doc_P0
+_structure.id                            The_temperature_99cfe2_doc_P0
+_structure.phase_id                      The_temperature_99cfe2_doc_P0
+_structure.diffrn_id                     The_temperature_99cfe2_doc_D
+# ---- phase (standard CIF) ----------------------------------------------
+# single, unnamed phase
+_chemical_formula.sum                    'Fe2 Mg O4'
+# reported as: 8.3805 \%A
+_cell.length_a                           8.3805
+# reported as: 8.3805 \%A
+_cell.length_b                           8.3805
+# reported as: 8.3805 \%A
+_cell.length_c                           8.3805
+# reported as: 90 \%
+_cell.angle_alpha                        90
+# reported as: 90 \%
+_cell.angle_beta                         90
+# reported as: 90 \%
+_cell.angle_gamma                        90
+# reported as: 588.586 \%A^3^
+_cell.volume                             588.586
+_cell.formula_units_Z                    8
+_space_group.IT_number                   227
+_space_group.name_H-M_alt                'F d -3 m :2'
+# reported as: 4.514 g/cm^3^
+_exptl_crystal.density_diffrn            4.514
+loop_
+ _database_related.id
+ _database_related.database_id
+ _database_related.entry_code
+ # COD 9001446
+ 1  COD  9001446
+loop_
+ _space_group_symop.id
+ _space_group_symop.operation_xyz
+ 1  x,y,z
+ 2  x,1/2+y,1/2+z
+ 3  1/2+x,y,1/2+z
+ 4  1/2+x,1/2+y,z
+ 5  3/4+z,1/2-x,1/4+y
+ 6  3/4+z,-x,3/4+y
+ 7  1/4+z,1/2-x,3/4+y
+ 8  1/4+z,-x,1/4+y
+ 9  3/4-y,1/2+z,1/4-x
+ 10  3/4-y,+z,3/4-x
+ 11  1/4-y,1/2+z,3/4-x
+ 12  1/4-y,+z,1/4-x
+ 13  3/4+x,1/2-y,1/4+z
+ 14  3/4+x,-y,3/4+z
+ 15  1/4+x,1/2-y,3/4+z
+ 16  1/4+x,-y,1/4+z
+ 17  3/4-z,1/2+x,1/4-y
+ 18  3/4-z,+x,3/4-y
+ 19  1/4-z,1/2+x,3/4-y
+ 20  1/4-z,+x,1/4-y
+ 21  3/4+y,1/2-z,1/4+x
+ 22  3/4+y,-z,3/4+x
+ 23  1/4+y,1/2-z,3/4+x
+ 24  1/4+y,-z,1/4+x
+ 25  3/4-x,1/2+y,1/4-z
+ 26  3/4-x,+y,3/4-z
+ 27  1/4-x,1/2+y,3/4-z
+ 28  1/4-x,+y,1/4-z
+ 29  1/2+x,3/4-z,1/4-y
+ 30  1/2+x,1/4-z,3/4-y
+ 31  +x,3/4-z,3/4-y
+ 32  +x,1/4-z,1/4-y
+ 33  1/2-z,3/4+y,1/4+x
+ 34  1/2-z,1/4+y,3/4+x
+ 35  -z,3/4+y,3/4+x
+ 36  -z,1/4+y,1/4+x
+ 37  1/2+y,3/4-x,1/4-z
+ 38  1/2+y,1/4-x,3/4-z
+ 39  +y,3/4-x,3/4-z
+ 40  +y,1/4-x,1/4-z
+ 41  1/2-x,3/4+z,1/4+y
+ 42  1/2-x,1/4+z,3/4+y
+ 43  -x,3/4+z,3/4+y
+ 44  -x,1/4+z,1/4+y
+ 45  1/2+z,3/4-y,1/4-x
+ 46  1/2+z,1/4-y,3/4-x
+ 47  +z,3/4-y,3/4-x
+ 48  +z,1/4-y,1/4-x
+ 49  1/2-y,3/4+x,1/4+z
+ 50  1/2-y,1/4+x,3/4+z
+ 51  -y,3/4+x,3/4+z
+ 52  -y,1/4+x,1/4+z
+ 53  x,1/2+z,1/2+y
+ 54  x,+z,+y
+ 55  1/2+x,1/2+z,+y
+ 56  1/2+x,+z,1/2+y
+ 57  -z,1/2-y,1/2-x
+ 58  -z,-y,-x
+ 59  1/2-z,1/2-y,-x
+ 60  1/2-z,-y,1/2-x
+ 61  y,1/2+x,1/2+z
+ 62  y,+x,+z
+ 63  1/2+y,1/2+x,+z
+ 64  1/2+y,+x,1/2+z
+ 65  -x,1/2-z,1/2-y
+ 66  -x,-z,-y
+ 67  1/2-x,1/2-z,-y
+ 68  1/2-x,-z,1/2-y
+ 69  z,1/2+y,1/2+x
+ 70  z,+y,+x
+ 71  1/2+z,1/2+y,+x
+ 72  1/2+z,+y,1/2+x
+ 73  -y,1/2-x,1/2-z
+ 74  -y,-x,-z
+ 75  1/2-y,1/2-x,-z
+ 76  1/2-y,-x,1/2-z
+ 77  3/4+z,1/4+x,1/2-y
+ 78  3/4+z,3/4+x,-y
+ 79  1/4+z,1/4+x,-y
+ 80  1/4+z,3/4+x,1/2-y
+ 81  3/4-y,1/4-z,1/2+x
+ 82  3/4-y,3/4-z,+x
+ 83  1/4-y,1/4-z,+x
+ 84  1/4-y,3/4-z,1/2+x
+ 85  3/4+x,1/4+y,1/2-z
+ 86  3/4+x,3/4+y,-z
+ 87  1/4+x,1/4+y,-z
+ 88  1/4+x,3/4+y,1/2-z
+ 89  3/4-z,1/4-x,1/2+y
+ 90  3/4-z,3/4-x,+y
+ 91  1/4-z,1/4-x,+y
+ 92  1/4-z,3/4-x,1/2+y
+ 93  3/4+y,1/4+z,1/2-x
+ 94  3/4+y,3/4+z,-x
+ 95  1/4+y,1/4+z,-x
+ 96  1/4+y,3/4+z,1/2-x
+ 97  3/4-x,1/4-y,1/2+z
+ 98  3/4-x,3/4-y,+z
+ 99  1/4-x,1/4-y,+z
+ 100  1/4-x,3/4-y,1/2+z
+ 101  -z,3/4+x,3/4+y
+ 102  -z,1/4+x,1/4+y
+ 103  1/2-z,3/4+x,1/4+y
+ 104  1/2-z,1/4+x,3/4+y
+ 105  y,3/4-z,3/4-x
+ 106  y,1/4-z,1/4-x
+ 107  1/2+y,3/4-z,1/4-x
+ 108  1/2+y,1/4-z,3/4-x
+ 109  -x,3/4+y,3/4+z
+ 110  -x,1/4+y,1/4+z
+ 111  1/2-x,3/4+y,1/4+z
+ 112  1/2-x,1/4+y,3/4+z
+ 113  z,3/4-x,3/4-y
+ 114  z,1/4-x,1/4-y
+ 115  1/2+z,3/4-x,1/4-y
+ 116  1/2+z,1/4-x,3/4-y
+ 117  -y,3/4+z,3/4+x
+ 118  -y,1/4+z,1/4+x
+ 119  1/2-y,3/4+z,1/4+x
+ 120  1/2-y,1/4+z,3/4+x
+ 121  x,3/4-y,3/4-z
+ 122  x,1/4-y,1/4-z
+ 123  1/2+x,3/4-y,1/4-z
+ 124  1/2+x,1/4-y,3/4-z
+ 125  1/4-x,1/2+z,3/4-y
+ 126  1/4-x,+z,1/4-y
+ 127  3/4-x,1/2+z,1/4-y
+ 128  3/4-x,+z,3/4-y
+ 129  1/4+z,1/2-y,3/4+x
+ 130  1/4+z,-y,1/4+x
+ 131  3/4+z,1/2-y,1/4+x
+ 132  3/4+z,-y,3/4+x
+ 133  1/4-y,1/2+x,3/4-z
+ 134  1/4-y,+x,1/4-z
+ 135  3/4-y,1/2+x,1/4-z
+ 136  3/4-y,+x,3/4-z
+ 137  1/4+x,1/2-z,3/4+y
+ 138  1/4+x,-z,1/4+y
+ 139  3/4+x,1/2-z,1/4+y
+ 140  3/4+x,-z,3/4+y
+ 141  1/4-z,1/2+y,3/4-x
+ 142  1/4-z,+y,1/4-x
+ 143  3/4-z,1/2+y,1/4-x
+ 144  3/4-z,+y,3/4-x
+ 145  1/4+y,1/2-x,3/4+z
+ 146  1/4+y,-x,1/4+z
+ 147  3/4+y,1/2-x,1/4+z
+ 148  3/4+y,-x,3/4+z
+ 149  3/4-x,3/4-z,y
+ 150  3/4-x,1/4-z,1/2+y
+ 151  1/4-x,3/4-z,1/2+y
+ 152  1/4-x,1/4-z,y
+ 153  3/4+z,3/4+y,-x
+ 154  3/4+z,1/4+y,1/2-x
+ 155  1/4+z,3/4+y,1/2-x
+ 156  1/4+z,1/4+y,-x
+ 157  3/4-y,3/4-x,z
+ 158  3/4-y,1/4-x,1/2+z
+ 159  1/4-y,3/4-x,1/2+z
+ 160  1/4-y,1/4-x,z
+ 161  3/4+x,3/4+z,-y
+ 162  3/4+x,1/4+z,1/2-y
+ 163  1/4+x,3/4+z,1/2-y
+ 164  1/4+x,1/4+z,-y
+ 165  3/4-z,3/4-y,x
+ 166  3/4-z,1/4-y,1/2+x
+ 167  1/4-z,3/4-y,1/2+x
+ 168  1/4-z,1/4-y,x
+ 169  3/4+y,3/4+x,-z
+ 170  3/4+y,1/4+x,1/2-z
+ 171  1/4+y,3/4+x,1/2-z
+ 172  1/4+y,1/4+x,-z
+ 173  -z,-x,-y
+ 174  -z,1/2-x,1/2-y
+ 175  1/2-z,-x,1/2-y
+ 176  1/2-z,1/2-x,-y
+ 177  y,z,x
+ 178  y,1/2+z,1/2+x
+ 179  1/2+y,z,1/2+x
+ 180  1/2+y,1/2+z,x
+ 181  -x,-y,-z
+ 182  -x,1/2-y,1/2-z
+ 183  1/2-x,-y,1/2-z
+ 184  1/2-x,1/2-y,-z
+ 185  z,x,y
+ 186  z,1/2+x,1/2+y
+ 187  1/2+z,x,1/2+y
+ 188  1/2+z,1/2+x,y
+ 189  -y,-z,-x
+ 190  -y,1/2-z,1/2-x
+ 191  1/2-y,-z,1/2-x
+ 192  1/2-y,1/2-z,-x
+loop_
+ _atom_site.label
+ _atom_site.Wyckoff_symbol
+ _atom_site.site_symmetry_multiplicity
+ _atom_site.fract_x
+ _atom_site.fract_y
+ _atom_site.fract_z
+ _atom_site.occupancy
+ MgT  ?  ?  0.12500  0.12500  0.12500  0.10100
+ FeT  ?  ?  0.12500  0.12500  0.12500  0.89900
+ MgO  ?  ?  0.50000  0.50000  0.50000  0.44950
+ FeO  ?  ?  0.50000  0.50000  0.50000  0.55050
+ O  ?  ?  0.25570  0.25570  0.25570  1.00000
+# ---- XRDreader items: values as reported (cif_xrdreader.dic) -----------
+loop_
+ _xrdreader_source_evidence.id
+ _xrdreader_source_evidence.data_name
+ _xrdreader_source_evidence.as_reported
+ _xrdreader_source_evidence.quote
+ _xrdreader_source_evidence.derived
+ 1  '_chemical_formula.sum'  'Fe2 Mg O4'  ?  no
+ 2  '_cell.length_a'  '8.3805 \%A'  ?  no
+ 3  '_cell.length_b'  '8.3805 \%A'  ?  no
+ 4  '_cell.length_c'  '8.3805 \%A'  ?  no
+ 5  '_cell.angle_alpha'  '90 \%'  ?  no
+ 6  '_cell.angle_beta'  '90 \%'  ?  no
+ 7  '_cell.angle_gamma'  '90 \%'  ?  no
+ 8  '_cell.volume'  '588.586 \%A^3^'  ?  no
+ 9  '_cell.formula_units_Z'  8  ?  no
+ 10  '_space_group.IT_number'  227  ?  no
+ 11  '_space_group.name_H-M_alt'  'F d -3 m :2'  ?  no
+ 12  '_exptl_crystal.density_diffrn'  '4.514 g/cm^3^'  ?  no

@@ -1,0 +1,120 @@
+#\#CIF_1.1
+
+data_Rietveld_refinement_ee7ca9
+
+# Written by XRDreader from the text of a published paper.
+# Values are as reported by the authors (not refined by XRDreader).
+# ---- publication (standard CIF) ---------------------------------
+loop_
+ _audit_conform_dict_name
+ _audit_conform_dict_version
+ cif_core.dic  3.3.0
+ cif_core_multiblock.dic  1.1.0
+ cif_pd.dic  2.5.0
+ cif_xrdreader.dic  0.3.0
+_audit_block_code                        Rietveld_refinement_ee7ca9
+_audit_creation_method                   'XRDreader: text extraction from the published paper'
+_publ_section_title                      'Rietveld refinement of the kaolinite structure at 1.5 K Note: sample at T = 1.5 K'
+_journal_paper_DOI                       10.1346/CCMN.1993.0410613
+
+data_Rietveld_refinement_ee7ca9_doc
+
+_pd_diffractogram.id                     Rietveld_refinement_ee7ca9_doc
+_pd_diffractogram.diffrn_id              Rietveld_refinement_ee7ca9_doc_D
+_diffrn.id                               Rietveld_refinement_ee7ca9_doc_D
+# ---- measurement (standard CIF, powder dictionary) ---------------------
+# reported as: 1.5 K
+_diffrn_ambient_temperature              1.5
+# ---- XRDreader items: legend, values not written, values as reported (cif_xrdreader.dic) ----
+loop_
+ _xrdreader_source_evidence_id
+ _xrdreader_source_evidence_data_name
+ _xrdreader_source_evidence_as_reported
+ _xrdreader_source_evidence_quote
+ _xrdreader_source_evidence_derived
+ 1  '_diffrn_ambient_temperature'  '1.5 K'  ?  no
+
+data_Rietveld_refinement_ee7ca9_doc_P0
+
+_pd_phase_id                             Rietveld_refinement_ee7ca9_doc_P0
+_structure.id                            Rietveld_refinement_ee7ca9_doc_P0
+_structure.phase_id                      Rietveld_refinement_ee7ca9_doc_P0
+_structure.diffrn_id                     Rietveld_refinement_ee7ca9_doc_D
+# ---- phase (standard CIF) ----------------------------------------------
+# single, unnamed phase
+_chemical_formula_sum                    'Al2 H4 O9 Si2'
+# reported as: 5.1535 \%A
+_cell_length_a                           5.1535
+# reported as: 8.9419 \%A
+_cell_length_b                           8.9419
+# reported as: 7.3906 \%A
+_cell_length_c                           7.3906
+# reported as: 91.926 \%
+_cell_angle_alpha                        91.926
+# reported as: 105.046 \%
+_cell_angle_beta                         105.046
+# reported as: 89.797 \%
+_cell_angle_gamma                        89.797
+# reported as: 328.708 \%A^3^
+_cell_volume                             328.708
+_cell_formula_units_Z                    2
+_space_group_crystal_system              triclinic
+_space_group_IT_number                   1
+_space_group_name_H-M_alt                'C 1'
+# reported as: 2.608 g/cm^3^
+_exptl_crystal_density_diffrn            2.608
+loop_
+ _database_related.id
+ _database_related.database_id
+ _database_related.entry_code
+ # COD 9009234
+ 1  COD  9009234
+loop_
+ _space_group_symop_id
+ _space_group_symop_operation_xyz
+ 1  x,y,z
+ 2  x+1/2,y+1/2,z
+loop_
+ _atom_site_label
+ _atom_site_Wyckoff_symbol
+ _atom_site_site_symmetry_multiplicity
+ _atom_site_fract_x
+ _atom_site_fract_y
+ _atom_site_fract_z
+ Al1  ?  ?  0.28900  0.49660  0.46600
+ Al2  ?  ?  0.79300  0.32880  0.46500
+ Si1  ?  ?  0.98900  0.33950  0.09060
+ Si2  ?  ?  0.50700  0.16650  0.09380
+ O1  ?  ?  0.04900  0.34820  0.31680
+ O2  ?  ?  0.11300  0.65990  0.31880
+ O3  ?  ?  0.00000  0.50000  0.00000
+ O4  ?  ?  0.20400  0.22910  0.03000
+ O5  ?  ?  0.19700  0.76410  0.00100
+ O-h1  ?  ?  0.05000  0.97100  0.32500
+ O-h2  ?  ?  0.96000  0.16580  0.60700
+ O-h3  ?  ?  0.03700  0.47260  0.60460
+ O-h4  ?  ?  0.03800  0.85820  0.60900
+ H1  ?  ?  0.14500  0.06510  0.32600
+ H2  ?  ?  0.06300  0.16380  0.73900
+ H3  ?  ?  0.03600  0.50570  0.73200
+ H4  ?  ?  0.53400  0.31540  0.72800
+# ---- XRDreader items: values as reported (cif_xrdreader.dic) -----------
+loop_
+ _xrdreader_source_evidence_id
+ _xrdreader_source_evidence_data_name
+ _xrdreader_source_evidence_as_reported
+ _xrdreader_source_evidence_quote
+ _xrdreader_source_evidence_derived
+ 1  '_chemical_formula_sum'  'Al2 H4 O9 Si2'  ?  no
+ 2  '_cell_length_a'  '5.1535 \%A'  ?  no
+ 3  '_cell_length_b'  '8.9419 \%A'  ?  no
+ 4  '_cell_length_c'  '7.3906 \%A'  ?  no
+ 5  '_cell_angle_alpha'  '91.926 \%'  ?  no
+ 6  '_cell_angle_beta'  '105.046 \%'  ?  no
+ 7  '_cell_angle_gamma'  '89.797 \%'  ?  no
+ 8  '_cell_volume'  '328.708 \%A^3^'  ?  no
+ 9  '_cell_formula_units_Z'  2  ?  no
+ 10  '_space_group_crystal_system'  triclinic  ?  no
+ 11  '_space_group_IT_number'  1  ?  no
+ 12  '_space_group_name_H-M_alt'  'C 1'  ?  no
+ 13  '_exptl_crystal_density_diffrn'  '2.608 g/cm^3^'  ?  no

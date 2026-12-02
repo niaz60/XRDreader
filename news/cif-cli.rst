@@ -8,9 +8,11 @@
 * Every run writes its results as CIF files into ``cif/`` in the run folder
   when it finishes; ``--no-cif`` (or ``WRITE_RUN_CIF=false``) turns this off.
 * ``examples/cif/``: converted examples in both directions (a COD entry and
-  three CIFs written by XRDreader from openly licensed papers), the script
-  that builds them, and a test that checks they are current and that the
-  round trip loses nothing.
+  three CIFs written by XRDreader from openly licensed papers), a round trip
+  of six complete COD crystal structures (CIF -> XRDreader -> CIF) for which
+  ASE and pymatgen build the same structure as from the original, the script
+  that builds them, and a test that checks they are current, that the round
+  trip loses nothing, and that the structures match.
 
 **Changed:**
 

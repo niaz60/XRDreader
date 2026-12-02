@@ -1,7 +1,7 @@
 """Reproduce every file in examples/cif/ with the current code.
 
-Three folders, one per direction; the inputs are kept and this script writes
-the rest from them (no AI model, no API key):
+Four folders; the inputs are kept and this script writes the rest from them
+(no AI model, no API key):
 
     1_cif_to_xrdreader/<name>/      an outside CIF -> XRDreader JSON
         input.cif        the CIF (kept)
@@ -16,15 +16,26 @@ the rest from them (no AI model, no API key):
                          so both folders show the same record
         2_xrdreader.json CIF -> XRDreader JSON
         3_back_to_cif.cif JSON -> CIF again
+    4_cod_round_trip/<name>/        a complete crystal structure from the
+                                    COD, there and back
+        1_input.cif             the COD entry (kept)
+        2_xrdreader.json        CIF -> XRDreader JSON
+        3_back_to_cif.cif       JSON -> CIF again (DDLm names)
+        3_back_to_cif_DDL1.cif  the same with DDL1 names (read by ASE and
+                                pymatgen)
 
 and prints, for each round trip, the CIF values lost on the way back and
-whether a second round trip gives the same file.
+whether a second round trip gives the same file, and, for the COD
+structures, the crystal structure ASE and pymatgen build from the original
+and from the CIF written back (when ASE and pymatgen are installed).
 
 Run from the repository root:
 
     python examples/cif/make_examples.py
 """
 
+import contextlib
+import io
 import json
 import re
 import sys
@@ -101,6 +112,7 @@ def check(cif_text):
 CIF_TO_X = HERE / "1_cif_to_xrdreader"
 X_TO_CIF = HERE / "2_xrdreader_to_cif"
 ROUND = HERE / "3_cif_xrdreader_cif"
+COD_ROUND = HERE / "4_cod_round_trip"
 
 
 def _json(obj):
@@ -129,6 +141,43 @@ def build_round_trip(folder):
     (folder / "2_xrdreader.json").write_text(_json(doc), encoding="utf-8")
     (folder / "3_back_to_cif.cif").write_text(to_cif(doc), encoding="ascii")
     return doc
+
+
+def build_cod_round_trip(folder):
+    """1_input.cif (COD) -> 2_xrdreader.json -> 3_back_to_cif.cif and
+    3_back_to_cif_DDL1.cif."""
+    doc, _log = to_json(folder / "1_input.cif")
+    (folder / "2_xrdreader.json").write_text(_json(doc), encoding="utf-8")
+    cif = convert_document(doc)
+    (folder / "3_back_to_cif.cif").write_text(
+        document_to_cif(cif), encoding="ascii"
+    )
+    (folder / "3_back_to_cif_DDL1.cif").write_text(
+        document_to_cif(cif, ddl1=True), encoding="ascii"
+    )
+    return doc
+
+
+def structure(path):
+    """(ASE, pymatgen) description of the crystal structure built from a
+    CIF: formula and number of atoms; None if ASE or pymatgen is missing."""
+    try:
+        from ase.io import read
+        from pymatgen.io.cif import CifParser
+    except ImportError:
+        return None
+    try:
+        atoms = read(str(path))
+        a = f"{atoms.get_chemical_formula()} ({len(atoms)} atoms)"
+    except Exception as e:  # noqa: BLE001
+        a = f"fails ({type(e).__name__})"
+    try:
+        with contextlib.redirect_stderr(io.StringIO()):
+            s = CifParser(str(path)).parse_structures(primitive=False)[0]
+        p = f"{s.composition.reduced_formula} ({len(s)} sites)"
+    except Exception as e:  # noqa: BLE001
+        p = f"fails ({type(e).__name__})"
+    return a, p
 
 
 def examples(base):
@@ -168,6 +217,31 @@ def main():
             ]
         )
     )
+    rows = []
+    for folder in examples(COD_ROUND):
+        build_cod_round_trip(folder)
+        print(f"4_cod_round_trip/{folder.name}: done")
+        orig = structure(folder / "1_input.cif")
+        ours = structure(folder / "3_back_to_cif_DDL1.cif")
+        if orig is not None:
+            rows.append(
+                f"| `{folder.name}` | {orig[0]} | {ours[0]} | {orig[1]} | "
+                f"{ours[1]} |"
+            )
+    if rows:
+        print(
+            "\n".join(
+                [
+                    "",
+                    "| COD structure | ASE: original | ASE: written back | "
+                    "pymatgen: original | pymatgen: written back |",
+                    "|---|---|---|---|---|",
+                    *rows,
+                ]
+            )
+        )
+    else:
+        print("(ASE or pymatgen not installed: structures not compared)")
     return 0
 
 
