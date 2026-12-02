@@ -337,7 +337,11 @@ def test_paper_wording_and_greek_letters_come_back(tmp_path):
     assert m["chemical_formula"][0]["value"] == "Np2O5"
     assert m["space_group"][0]["value"] == "P2/c"
     t = m["measurement_temperature"][0]
-    assert (t["value"], t["unit"], t["evidence_span"]) == ("30", "°C", "at 30 °C")
+    assert (t["value"], t["unit"], t["evidence_span"]) == (
+        "30",
+        "°C",
+        "at 30 °C",
+    )
     assert "ζ" in doc["title"]
 
 
@@ -355,3 +359,104 @@ def test_second_round_trip_gives_the_same_cif(tmp_path):
     f = tmp_path / "x.cif"
     f.write_text(document_to_cif(convert_document(TWO_FIGS)), encoding="utf-8")
     assert again(f) == again(f)
+
+
+# --- CIF -> JSON -> CIF keeps what links a value to its phase / source ---
+
+
+def _rt(final, tmp_path):
+    from diffai.xrdreader.schema.from_cif import cif_to_documents
+
+    first = legacy_to_cif(final)
+    path = tmp_path / "paper.cif"
+    path.write_text(first, encoding="ascii")
+    doc, _log = cif_to_documents(path)[0]
+    return first, doc, legacy_to_cif(doc)
+
+
+def _rt_paper(**fig):
+    base = {"figure_number": 1, "page": 1, "caption": "XRD patterns"}
+    return {
+        "pdf": "p.pdf",
+        "title": "T",
+        "doi": "10.1/x",
+        "methods": {},
+        "figures": [{**base, **fig}],
+    }
+
+
+def _rt_items(text, tag):
+    import gemmi
+
+    out = []
+    for b in gemmi.cif.read_string(text):
+        out += [gemmi.cif.as_string(v) for v in b.find_values(tag)]
+    return sorted(out)
+
+
+def test_space_group_bar_is_part_of_the_symbol():
+    from diffai.xrdreader.schema.from_cif import _same_value
+
+    # the PDF text lost the overbar: 'R 3c' is not the CIF's R -3 c
+    assert not _same_value({"value": "R -3 c"}, "space_group", "R 3c")
+    assert _same_value({"value": "P 2/c"}, "space_group", "P2/c")
+    assert _same_value({"value": "P 63/m m c"}, "space_group", "P6_3/mmc")
+
+
+def test_phase_values_go_back_to_their_phase(tmp_path):
+    final = _rt_paper(
+        xrd_metadata={
+            "reported_phases": ["ZnO", "ZrO2"],
+            "crystal_structure": ["ZnO hexagonal", "ZrO2 tetragonal"],
+        }
+    )
+    first, doc, second = _rt(final, tmp_path)
+    systems = doc["figures"][0]["xrd_metadata"]["crystal_structure"]
+    assert {(e["value"], e["note"]) for e in systems} == {
+        ("hexagonal", "ZnO"),
+        ("tetragonal", "ZrO2"),
+    }
+    tag = "_space_group.crystal_system"
+    assert (
+        _rt_items(first, tag)
+        == _rt_items(second, tag)
+        == [
+            "hexagonal",
+            "tetragonal",
+        ]
+    )
+
+
+def test_several_cell_volumes_one_per_phase(tmp_path):
+    doc = _rt_paper(
+        xrd_metadata={
+            "reported_phases": [
+                {"value": p, "unit": "", "note": "", "evidence_span": ""}
+                for p in ("anatase", "rutile")
+            ],
+            "cell_volume": [
+                {"value": v, "unit": "Å³", "note": p, "evidence_span": ""}
+                for v, p in (("136.3", "anatase"), ("62.4", "rutile"))
+            ],
+        }
+    )
+    assert _rt_items(legacy_to_cif(doc), "_cell.volume") == ["136.3", "62.4"]
+
+
+def test_wavelength_keeps_its_source_and_legend_its_panel(tmp_path):
+    final = _rt_paper(
+        xrd_metadata={
+            "radiation": "Co Kα and Cu Kα",
+            "radiation_wavelength": "Co Kα: 1.7903 Å; Cu Kα: 1.5418 Å",
+        },
+        plot_info={"legend_entries": [{"label": "1 h", "panel": "(e)"}]},
+    )
+    first, _doc, second = _rt(final, tmp_path)
+    tag = "_diffrn_radiation_wavelength.type"
+    assert (
+        _rt_items(first, tag)
+        == _rt_items(second, tag)
+        == [r"Co K\a", r"Cu K\a"]
+    )
+    for text in (first, second):
+        assert _rt_items(text, "_xrdreader_legend.panel") == ["(e)"]

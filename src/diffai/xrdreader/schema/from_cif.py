@@ -38,6 +38,7 @@ from diffai.xrdreader.condition_fields import (
     NUMERIC_FIELDS,
     coerce,
 )
+from diffai.xrdreader.condition_fields import joined as _joined
 from diffai.xrdreader.schema import load_cif_fields
 from diffai.xrdreader.schema.convert_legacy import _kelvin, formula_sum
 from diffai.xrdreader.schema.to_cif import GREEK, XRD_CATEGORIES
@@ -260,6 +261,18 @@ STRUCTURE = {
     "pd_spec_prep_id",
     "pd_prep_id",
 }
+# values of a phase block that belong to that phase: read back with the
+# phase's name as their note (format v2 names the phase there), so that
+# writing the JSON back to CIF puts each in its own phase block again
+PHASE_NOTE_FIELDS = {
+    "crystal_structure",
+    "space_group",
+    "space_group_number",
+    "cell_volume",
+    "formula_units_Z",
+    "xray_density",
+    "formula_weight",
+}
 # the database an entry comes from, when the file names its own code
 OWN_CODE = {"_cod_database_code": "COD"}
 PLACEHOLDER_LABEL = re.compile(r"^site\d+$")  # XRDreader's row names
@@ -275,13 +288,28 @@ class _Block:
         self.paper, self.figure, self.legend = {}, {}, []
         self.other = []  # _xrdreader_other_measurement rows
         self.links = {}
+        self.notes = {}  # field -> {value: note}
         self.curve_of = None  # figure block this curve belongs to
         self._read_items()
         self._read_loops()
+        self._phase_notes()
+
+    def _phase_notes(self):
+        """An XRDreader phase block (one _pd_phase.name, no figure): its
+        phase's name is the note of its phase-scope values."""
+        phases = self.values.get("reported_phases") or []
+        if not self.xrdreader_file or self.figure or len(phases) != 1:
+            return
+        for field in PHASE_NOTE_FIELDS & set(self.values):
+            v = self.values[field]
+            for x in v if isinstance(v, list) else str(v).split("; "):
+                self.notes.setdefault(field, {}).setdefault(x, phases[0])
 
     # -- one value -------------------------------------------------------
     def put(self, field, value, tag, raw=None, note=""):
         ev = f"{self.source}: {tag} {raw if raw is not None else value}"
+        if note and field not in CONDITION_FIELDS:
+            self.notes.setdefault(field, {})[value] = note
         if field in CONDITION_FIELDS:
             entry = {"value": value, "note": note, "evidence": ev}
             if CONDITION_FIELDS[field][0] == "list":
@@ -435,6 +463,8 @@ class _Block:
                             w + " Å",
                             "_diffrn_radiation_wavelength loop",
                             w,
+                            # the row's type: which source this one is
+                            note=t if t and len(rows) > 1 else "",
                         )
                     if t:
                         self.put(
@@ -568,8 +598,14 @@ FINAL_KEYS = (
 )
 
 
-def _merge(into, values):
-    """Add one block's values to a methods / xrd_metadata dict."""
+def _merge(into, values, notes=None):
+    """Add one block's values to a methods / xrd_metadata dict; notes
+    ({field: {value: note}}) are kept in into["_notes"] (a value given two
+    different notes keeps none)."""
+    for field, by_value in (notes or {}).items():
+        mine = into.setdefault("_notes", {}).setdefault(field, {})
+        for value, note in by_value.items():
+            mine[value] = note if mine.get(value, note) == note else ""
     for k, v in values.items():
         if k == "lattice_parameters":
             # kept per phase; written as one dict, or grouped by phase name
@@ -645,6 +681,11 @@ def _split_reported(text):
     return text, ""
 
 
+def _sg_key(text):
+    # 'P 2/c' = 'P2/c', 'P6_3' = 'P63'; the minus (bar) and '/' are kept
+    return re.sub(r"[^a-z0-9/\-]+", "", str(text).lower().replace("−", "-"))
+
+
 def _key(text):
     # 'Co-Kα' = 'Co Kα', 'P2/c' = 'P 2/c', 'thin films' = 'thin film'
     return re.sub(r"[\W_]+", "", str(text).lower()).removesuffix("s")
@@ -654,6 +695,10 @@ def _same_value(entry, field, reported):
     """Is 'reported' (the paper's form) the value of this entry?"""
     val = str(entry.get("value"))
     unit = str(entry.get("unit") or "")
+    if field == "space_group":
+        # the bar is part of the symbol: 'R -3 c' (167) is not 'R 3c' (161),
+        # e.g. when the PDF text lost the overbar
+        return _sg_key(reported) == _sg_key(val)
     if _key(reported) in (_key(val), _key(f"{val} {unit}")):
         return True
     if field in _TEMPERATURES:  # compared in K
@@ -661,7 +706,9 @@ def _same_value(entry, field, reported):
         return k is not None and k == _kelvin(reported.replace("°c", "°C"))
     if field == "sample_form" and val == "other":
         return True  # a form not in the list ('crystal') is written 'other'
-    if field == "chemical_formula":  # '(ZnO)0.5 (ZrO2)0.5' = 'O1.5 Zn0.5 Zr0.5'
+    if (
+        field == "chemical_formula"
+    ):  # '(ZnO)0.5 (ZrO2)0.5' = 'O1.5 Zn0.5 Zr0.5'
         try:
             return _key(formula_sum(reported) or "") == _key(val)
         except Exception:  # not a formula
@@ -722,7 +769,9 @@ def _with_paper_quote(entry, field, quotes):
     if _same_value(entry, field, reported):
         if field in _TEMPERATURES:
             # '30 °C', not the CIF's 303.15 K
-            num = re.match(r"^(-?[\d.]+(?:\(\d+\))?)\s*([^\d\s-].*)$", reported)
+            num = re.match(
+                r"^(-?[\d.]+(?:\(\d+\))?)\s*([^\d\s-].*)$", reported
+            )
             if num:
                 entry["value"], entry["unit"] = num.group(1), num.group(2)
         elif not entry.get("unit") and isinstance(entry.get("value"), str):
@@ -742,6 +791,7 @@ def _to_v2(values, evidence, as_reported=None):
     quote that an XRDreader CIF keeps for it. Several lattices: one object
     each, the phase (if named) in note."""
     quotes = _paper_quotes(as_reported)
+    notes = values.pop("_notes", {})
     out = {}
     for k, v in values.items():
         ev = evidence.get(k) if isinstance(evidence.get(k), str) else ""
@@ -763,7 +813,17 @@ def _to_v2(values, evidence, as_reported=None):
         else:
             out[k] = coerce(k, v, ev)
         out[k] = [_with_paper_quote(o, k, quotes) for o in out[k]]
+        if notes.get(k):
+            by_key = {_note_key(x): n for x, n in notes[k].items()}
+            for o in out[k]:
+                n = by_key.get(_note_key(_joined(o)))
+                if n and not o.get("note"):
+                    o["note"] = n
     return out
+
+
+def _note_key(text):
+    return re.sub(r"\s+", "", str(text)).lower()
 
 
 # curve blocks of files written before _xrdreader_figure.curve_of existed
@@ -830,7 +890,7 @@ def _document(blocks, source):
             target = figures[blk.fig_key]["xrd_metadata"]
         elif link in by_diffrn:
             target = by_diffrn[link]["xrd_metadata"]
-        _merge(target, blk.values)
+        _merge(target, blk.values, blk.notes)
         ev = own_ev.setdefault(id(target), {})
         for k, v in blk.evidence.items():
             if k == "as_reported":

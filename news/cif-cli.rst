@@ -26,7 +26,15 @@
 
 **Fixed:**
 
-* No news
+* ``--to-xjson``: a space group read back from an XRDreader CIF keeps its bar
+  (``R -3 c``, not the paper's ``R 3c`` where the PDF text lost the overbar).
+* ``--to-xjson`` then ``--to-cif``: values of a phase (crystal system, space
+  group, cell volume, Z, density) keep their phase, and each wavelength its
+  X-ray source, so they are written to the same phase / wavelength again
+  instead of being left out.
+* CIF export: the panel of a legend entry is written
+  (``_xrdreader_legend.panel``), also when Step I gives it on the entry
+  itself.
 
 **Security:**
 

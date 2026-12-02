@@ -717,7 +717,7 @@ def _legend(entries):
         elif isinstance(e, dict):
             row = {
                 k: e.get(k)
-                for k in ("label", "color", "linestyle")
+                for k in ("panel", "label", "color", "linestyle")
                 if e.get(k) not in (None, "")
             }
             if row:
@@ -1422,6 +1422,7 @@ class FigureConverter:
         self._doubt_logged = set()  # doubtful entries already logged
         self._paper_form = {}  # field -> {text in CIF unit: paper's text}
         self._entries_of = {}  # field -> [(joined text, paper text, quote)]
+        self._notes_of = {}  # field -> {joined text: the entry's note}
         self._limits = {}  # field -> [('lt' | 'gt', entry, level)]
         # (field, level) with an own value that can't be written (a range):
         # no fallback to the paper-level value for it
@@ -1606,6 +1607,14 @@ class FigureConverter:
             for o in objs
             if isinstance(o, dict) and not isinstance(o.get("value"), dict)
         ]
+        # each entry's note (format v2 names the phase or source there)
+        self._notes_of[field] = {
+            _joined(o): o["note"]
+            for o in objs
+            if isinstance(o, dict)
+            and not isinstance(o.get("value"), dict)
+            and o.get("note")
+        }
         p = _plain_field(field, v)
         return "; ".join(p) if field in _ONE_VALUE else p
 
@@ -1924,6 +1933,21 @@ class FigureConverter:
                 return sec
         return None
 
+    def note_of(self, field, item):
+        """The note of the format-v2 entry written as item, or ''."""
+        return self._notes_of.get(field, {}).get(
+            " ".join(str(item).split()), ""
+        )
+
+    def section_for(self, field, item):
+        """The phase named in the value itself, else the phase its note
+        names (format v2: 'note' gives the phase), else the figure's."""
+        return (
+            self.phase_for(item)
+            or self.phase_for(self.note_of(field, item))
+            or self.figure_phase
+        )
+
     # -- fields ----------------------------------------------------------
     def reported_phases(self):
         # one CIF item: _pd_phase.name (cards and % stay in 'reported')
@@ -2080,7 +2104,7 @@ class FigureConverter:
                     if re.search(pat, low):
                         systems.add(system)
             if len(systems) == 1:
-                sec = self.phase_for(item) or self.figure_phase
+                sec = self.section_for("crystal_structure", item)
                 self.put(
                     sec,
                     "space_group_crystal_system",
@@ -2121,7 +2145,7 @@ class FigureConverter:
                     "not stated as the sample's space group",
                 )
                 continue
-            sec = self.phase_for(item) or self.figure_phase
+            sec = self.section_for("space_group", item)
             fixed = screw_brackets(fixed)  # 'P2(1)/c' -> 'P2_1/c' (not P2/c)
             core = re.sub(r"\((?:No\.?\s*)?\d+\)|\(for .*?\)", "", fixed)
             core = core.split("(")[0].strip()
@@ -2250,7 +2274,7 @@ class FigureConverter:
             for v in syms if isinstance(syms, list) else [syms]:
                 if isinstance(v, dict) and v.get("it_number") == number:
                     return sec
-        return self.phase_for(item) or self.figure_phase
+        return self.section_for("space_group_number", item)
 
     def chemical_formula(self):
         # every written form (IUPAC, structural, hydrate, refined with
@@ -2285,8 +2309,35 @@ class FigureConverter:
         ):
             val, lvl = self.legacy(legacy)
             items = _as_list(val)
-            if len(items) == 1 and isinstance(items[0], (str, int, float)):
-                item = str(items[0])
+            # format v2: several values, each with the phase it belongs to
+            # in its note -> one value per phase section (the plain form
+            # joins them, '136.3 Å3; 62.4 Å3': use the entries)
+            entries = [j for j, _r, _q in self._entries_of.get(legacy, [])]
+            if len(items) == 1 and len(entries) > 1:
+                one_each = [
+                    self.phase_for(self.note_of(legacy, j)) for j in entries
+                ]
+                if None not in one_each and len(
+                    {id(x) for x in one_each}
+                ) == len(one_each):
+                    items = entries
+            secs = [
+                (
+                    self.phase_for(self.note_of(legacy, x))
+                    if isinstance(x, (str, int, float))
+                    else None
+                )
+                for x in items
+            ]
+            if len(items) == 1:
+                secs = [self.figure_phase]
+            elif None in secs or len({id(x) for x in secs}) < len(secs):
+                secs = []  # not one phase each: nothing is written
+            written = set()
+            for i, (item, sec) in enumerate(zip(items, secs)):
+                if not isinstance(item, (str, int, float)):
+                    continue
+                item = str(item)
                 bare = re.sub(
                     r"(Å|A|nm)\s*\^?\s*3|g\s*/\s*mol|Z\s*=", "", item
                 )
@@ -2300,7 +2351,7 @@ class FigureConverter:
                     ):
                         n, note = _scale(n, 1000), "converted from nm^3"
                     self.put(
-                        self.figure_phase,
+                        sec,
                         field,
                         V(
                             (
@@ -2315,14 +2366,15 @@ class FigureConverter:
                         legacy,
                         lvl,
                     )  # Z may be 0.5
-                    continue
-            for item in items:
-                self.drop(
-                    legacy,
-                    lvl,
-                    _text(item),
-                    "several values or not a single number",
-                )
+                    written.add(i)
+            for i, item in enumerate(items):
+                if i not in written:
+                    self.drop(
+                        legacy,
+                        lvl,
+                        _text(item),
+                        "several values or not a single number",
+                    )
 
     def density(self):
         # one CIF item: _exptl_crystal.density_diffrn (Mg/m^3 = g/cm^3)
@@ -2346,7 +2398,7 @@ class FigureConverter:
                 if re.search(r"kg\s*/?\s*m\s*\^?\s*[-−]?3|kg\s*m", item):
                     n, note = f"{_float(n) / 1000:g}", "converted from kg/m^3"
                 self.put(
-                    self.figure_phase,
+                    self.section_for("xray_density", item),
                     "exptl_crystal_density_diffrn",
                     V(n, item, "g/cm^3", note=note),
                     "xray_density",
@@ -2937,7 +2989,9 @@ class FigureConverter:
             for i, (m, (n, unit)) in enumerate(zip(found, lams), 1):
                 value = angstrom(n, unit)
                 # the source named just before this wavelength, if any
-                src = _kalpha_type(w[start : m.start()])
+                src = _kalpha_type(w[start : m.start()]) or _kalpha_type(
+                    self.note_of("radiation_wavelength", m.group(0))
+                )  # format v2: the source in this wavelength's note
                 start = m.end()
                 why = implausible(value)
                 if why:
