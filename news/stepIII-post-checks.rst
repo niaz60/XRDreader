@@ -22,7 +22,8 @@
 * Step III radiation/wavelength check: the anode is matched as a whole word or
   symbol followed by a line or source word ("Cu Kα", "CuKα", "Mo anode"), not
   as a substring, so "copper" is no longer read as Co and "Fe-filtered Co" as
-  Fe.
+  Fe; the word "in" ("radiation in X-ray diffraction") counts as indium only
+  when its line or an anode word follows ("In Kα", "In anode").
 * Step III radiation/wavelength check: a wavelength that fits another line of
   the same anode (e.g. Kα1 instead of Kα) is kept rather than removed, since
   both values are what the publication reports.

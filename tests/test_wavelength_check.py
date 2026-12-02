@@ -119,3 +119,22 @@ def test_non_system_crystal_structure_does_not_remove_space_group():
         {},
     )
     assert bad["space_group"]["status"] == "unsupported"
+
+
+@pytest.mark.parametrize(
+    "radiation, wavelength, expected",
+    [
+        # 'in' is the English word here, not indium
+        ("synchrotron radiation in X-ray diffraction", "0.4 Å", []),
+        ("measured in (transmission) mode", "0.7 Å", []),
+        ("Cu Kα radiation used in X-ray diffraction", "1.5406 Å", ["cu"]),
+        # indium written as an X-ray source
+        ("In Kα", "0.5135 Å", ["in"]),
+        ("In anode", "0.5135 Å", ["in"]),
+    ],
+)
+def test_the_word_in_is_not_indium(radiation, wavelength, expected):
+    rad = radiation.lower().replace("α", "a")
+    assert _detect_source_elements(rad) == expected
+    status = _check_wavelength(radiation, wavelength)["status"]
+    assert status not in ("MISMATCH", "MISLABELED", "multiple_sources")

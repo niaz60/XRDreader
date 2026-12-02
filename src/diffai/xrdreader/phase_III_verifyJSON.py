@@ -825,6 +825,10 @@ _SYM_SOURCE = re.compile(
     r"|k[ab][12]?\s*(" + _SYM + r")(?![a-z])"
 )
 _FILTER_AFTER = re.compile(r"^\s*[-‐–]?\s*filter")
+# "in" is also the English word ("radiation in X-ray diffraction",
+# "measured in (transmission) mode"): indium counts only when its line or an
+# anode word follows ("In Kα", "In anode")
+_INDIUM_SOURCE = re.compile(r"^\s*[-‐–]?\s*(?:k[ab]|anode|tube|target)")
 
 
 def _detect_source_elements(rad_lower: str) -> List[str]:
@@ -838,6 +842,10 @@ def _detect_source_elements(rad_lower: str) -> List[str]:
                 found.append((m.start(), sym))
     for m in _SYM_SOURCE.finditer(rad_lower):
         sym = m.group(1) or m.group(2)
+        if sym == "in" and not (
+            m.group(1) and _INDIUM_SOURCE.match(rad_lower[m.end() :])
+        ):
+            continue
         if not _FILTER_AFTER.match(rad_lower[m.end() :]):
             found.append((m.start(), sym))
     out: List[str] = []
