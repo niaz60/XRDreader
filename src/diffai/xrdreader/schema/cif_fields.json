@@ -16,7 +16,7 @@
    "title": "CIF_PD",
    "version": "2.5.0",
    "date": "2026-10-26",
-   "source": "https://cif-dictionaries.iucr.org/cifdic/dic/cif_pd.dic"
+   "source": "https://github.com/COMCIFS/Powder_Dictionary (tag v2.5.0)"
   },
   "templ_attr.cif": {
    "title": "TEMPL_ATTR",
