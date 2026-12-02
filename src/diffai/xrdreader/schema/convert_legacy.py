@@ -1423,6 +1423,9 @@ class FigureConverter:
         self._paper_form = {}  # field -> {text in CIF unit: paper's text}
         self._entries_of = {}  # field -> [(joined text, paper text, quote)]
         self._notes_of = {}  # field -> {joined text: the entry's note}
+        # field -> {joined text: structure details read from a CIF}
+        # (symops of a space group; type_symbol, occupancy of an atom site)
+        self._extra_of = {}
         self._limits = {}  # field -> [('lt' | 'gt', entry, level)]
         # (field, level) with an own value that can't be written (a range):
         # no fallback to the paper-level value for it
@@ -1614,6 +1617,17 @@ class FigureConverter:
             if isinstance(o, dict)
             and not isinstance(o.get("value"), dict)
             and o.get("note")
+        }
+        self._extra_of[field] = {
+            _joined(o): {
+                k: o[k]
+                for k in ("symops", "type_symbol", "occupancy")
+                if o.get(k)
+            }
+            for o in objs
+            if isinstance(o, dict)
+            and not isinstance(o.get("value"), dict)
+            and any(o.get(k) for k in ("symops", "type_symbol", "occupancy"))
         }
         p = _plain_field(field, v)
         return "; ".join(p) if field in _ONE_VALUE else p
@@ -1933,6 +1947,13 @@ class FigureConverter:
                 return sec
         return None
 
+    def extra_of(self, field, item):
+        """Structure details of the format-v2 entry written as item, read
+        from a CIF (symops; type_symbol, occupancy), or {}."""
+        return self._extra_of.get(field, {}).get(
+            " ".join(str(item).split()), {}
+        )
+
     def note_of(self, field, item):
         """The note of the format-v2 entry written as item, or ''."""
         return self._notes_of.get(field, {}).get(
@@ -2149,10 +2170,30 @@ class FigureConverter:
             fixed = screw_brackets(fixed)  # 'P2(1)/c' -> 'P2_1/c' (not P2/c)
             core = re.sub(r"\((?:No\.?\s*)?\d+\)|\(for .*?\)", "", fixed)
             core = core.split("(")[0].strip()
+            # a setting written after the symbol ('I 41/a m d :2', origin
+            # choice 2; ':H' hexagonal axes) is kept in the written symbol
+            setting = re.search(r"\s*:\s*([12HRhr])\s*$", core)
+            if setting:
+                core = core[: setting.start()].strip()
             number, canon = lookup_space_group(core)
             note = None
             if number is None:
                 number, canon, note = lookup_other_notation(core)
+            symops = self.extra_of("space_group", item).get("symops")
+            if number is None and symops:
+                # a symbol of a setting not in the tables ('C 1'), read from
+                # a CIF together with its symmetry operations: written as
+                # given, with those operations
+                self.put(
+                    sec,
+                    "space_group_name_h_m_alt",
+                    V(core, item, note="setting as given in the CIF"),
+                    "space_group",
+                    lvl,
+                    many=True,
+                )
+                sec.setdefault("symops", symops)
+                continue
             if number is None:
                 self.drop(
                     "space_group",
@@ -2161,10 +2202,15 @@ class FigureConverter:
                     "symbol not found in any notation",
                 )
                 continue
+            if symops:
+                sec.setdefault("symops", symops)
+            symbol = cif_hm(canon)
+            if setting:
+                symbol += " :" + setting.group(1).upper()
             self.put(
                 sec,
                 "space_group_name_h_m_alt",
-                V(cif_hm(canon), item, it_number=number, note=note),
+                V(symbol, item, it_number=number, note=note),
                 "space_group",
                 lvl,
                 many=True,
@@ -3224,6 +3270,10 @@ class FigureConverter:
                     }
                     for axis, c in zip("xyz", xyz):
                         site[f"atom_site_fract_{axis}"] = c
+                    for k, v in self.extra_of(
+                        "wyckoff_positions", part
+                    ).items():
+                        site[f"atom_site_{k}"] = v
                     sec = self.phase_for(part) or self.figure_phase
                     sec.setdefault("atom_sites", []).append(site)
                     continue
@@ -3242,6 +3292,8 @@ class FigureConverter:
                 if len(xyz) == 3 and None not in xyz:
                     for axis, c in zip("xyz", xyz):
                         site[f"atom_site_fract_{axis}"] = c
+                for k, v in self.extra_of("wyckoff_positions", part).items():
+                    site[f"atom_site_{k}"] = v
                 sec.setdefault("atom_sites", []).append(site)
 
     def peaks(self):

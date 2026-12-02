@@ -462,15 +462,23 @@ def _phase_items(b, sec, pid):
            [[i, r["value"]["database_id"], r["value"]["entry_code"]]
             for i, r in enumerate(refs, 1)],
            [r["reported"] for r in refs])  # fmt: skip
+    # symmetry operations, when the record has them (read from a CIF):
+    # they fix the setting of the space group (e.g. origin choice 2)
+    ops = sec.get("symops") or []
+    b.loop(["space_group_symop_id", "space_group_symop_operation_xyz"],
+           [[i, op] for i, op in enumerate(ops, 1)])  # fmt: skip
     sites = sec.get("atom_sites", [])
+    # element and occupancy columns only when some site has them
+    more = [k for k in ("atom_site_type_symbol", "atom_site_occupancy")
+            if any(s.get(k) for s in sites)]  # fmt: skip
     b.loop(["atom_site_label", "atom_site_wyckoff_symbol",
             "atom_site_site_symmetry_multiplicity", "atom_site_fract_x",
-            "atom_site_fract_y", "atom_site_fract_z"],
+            "atom_site_fract_y", "atom_site_fract_z", *more],
            [[s.get("atom_site_label") or f"site{i}",
              s.get("atom_site_wyckoff_symbol"),
              s.get("atom_site_site_symmetry_multiplicity"),
              s.get("atom_site_fract_x"), s.get("atom_site_fract_y"),
-             s.get("atom_site_fract_z")]
+             s.get("atom_site_fract_z"), *[s.get(k) for k in more]]
             for i, s in enumerate(sites, 1)],
            [None if s.get("atom_site_label") else
             f"label not reported; site from '{s['reported']}'"

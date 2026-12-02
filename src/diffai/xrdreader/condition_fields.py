@@ -231,6 +231,14 @@ def coerce_entry(x, field=None, fallback_evidence=""):
             at = [at]
         if isinstance(at, list):
             e["applies_to"] = [_clean(t) for t in at if _clean(t)]
+        # structure details read from a CIF (from_cif): the symmetry
+        # operations of a space group; the element and occupancy of an
+        # atom site. Kept so that writing the CIF again keeps the structure.
+        if isinstance(x.get("symops"), list) and x["symops"]:
+            e["symops"] = [_clean(s) for s in x["symops"]]
+        for key in ("type_symbol", "occupancy"):
+            if x.get(key) not in (None, ""):
+                e[key] = _clean(x[key])
     elif isinstance(x, dict):  # a plain lattice dict (older outputs)
         return coerce_entry({"value": x}, field, fallback_evidence)
     elif isinstance(x, (str, int, float)):
