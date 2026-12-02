@@ -1,0 +1,223 @@
+{
+ "pdf": "",
+ "title": "Rietveld refinement of the kaolinite structure at 1.5 K Note: sample at T = 1.5 K",
+ "doi": "10.1346/CCMN.1993.0410613",
+ "author": "Bish, D. L.",
+ "source_type": "cif",
+ "arxiv_id": "",
+ "doi_source": "cif",
+ "published_doi": "",
+ "methods": {
+  "chemical_formula": [
+   {
+    "value": "Al2 H4 O9 Si2",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _chemical_formula_sum Al2 H4 O9 Si2"
+   }
+  ],
+  "crystal_structure": [
+   {
+    "value": "triclinic",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _space_group_crystal_system triclinic"
+   }
+  ],
+  "space_group_number": [
+   {
+    "value": "1",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _space_group_IT_number 1"
+   }
+  ],
+  "space_group": [
+   {
+    "value": "C 1",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _space_group_name_H-M_alt C 1 ... 1_input.cif: _symmetry_space_group_name_H-M C 1"
+   }
+  ],
+  "formula_units_Z": [
+   {
+    "value": "2",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _cell_formula_units_Z 2"
+   }
+  ],
+  "cell_volume": [
+   {
+    "value": "328.708",
+    "unit": "Å³",
+    "note": "",
+    "evidence_span": "1_input.cif: _cell_volume 328.708"
+   }
+  ],
+  "measurement_temperature": [
+   {
+    "value": "1.5",
+    "unit": "K",
+    "note": "",
+    "evidence_span": "1_input.cif: _diffrn_ambient_temperature 1.5"
+   }
+  ],
+  "xray_density": [
+   {
+    "value": "2.608",
+    "unit": "g/cm³",
+    "note": "",
+    "evidence_span": "1_input.cif: _exptl_crystal_density_diffrn 2.608"
+   }
+  ],
+  "database_refs": [
+   {
+    "value": "COD 9009234",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _cod_database_code 9009234"
+   }
+  ],
+  "wyckoff_positions": [
+   {
+    "value": "Al1 (0.28900, 0.49660, 0.46600)",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _atom_site loop"
+   },
+   {
+    "value": "Al2 (0.79300, 0.32880, 0.46500)",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _atom_site loop"
+   },
+   {
+    "value": "Si1 (0.98900, 0.33950, 0.09060)",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _atom_site loop"
+   },
+   {
+    "value": "Si2 (0.50700, 0.16650, 0.09380)",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _atom_site loop"
+   },
+   {
+    "value": "O1 (0.04900, 0.34820, 0.31680)",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _atom_site loop"
+   },
+   {
+    "value": "O2 (0.11300, 0.65990, 0.31880)",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _atom_site loop"
+   },
+   {
+    "value": "O3 (0.00000, 0.50000, 0.00000)",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _atom_site loop"
+   },
+   {
+    "value": "O4 (0.20400, 0.22910, 0.03000)",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _atom_site loop"
+   },
+   {
+    "value": "O5 (0.19700, 0.76410, 0.00100)",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _atom_site loop"
+   },
+   {
+    "value": "O-h1 (0.05000, 0.97100, 0.32500)",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _atom_site loop"
+   },
+   {
+    "value": "O-h2 (0.96000, 0.16580, 0.60700)",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _atom_site loop"
+   },
+   {
+    "value": "O-h3 (0.03700, 0.47260, 0.60460)",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _atom_site loop"
+   },
+   {
+    "value": "O-h4 (0.03800, 0.85820, 0.60900)",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _atom_site loop"
+   },
+   {
+    "value": "H1 (0.14500, 0.06510, 0.32600)",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _atom_site loop"
+   },
+   {
+    "value": "H2 (0.06300, 0.16380, 0.73900)",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _atom_site loop"
+   },
+   {
+    "value": "H3 (0.03600, 0.50570, 0.73200)",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _atom_site loop"
+   },
+   {
+    "value": "H4 (0.53400, 0.31540, 0.72800)",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _atom_site loop"
+   }
+  ],
+  "lattice_parameters": [
+   {
+    "value": {
+     "a": {
+      "value": "5.1535",
+      "unit": "Å"
+     },
+     "b": {
+      "value": "8.9419",
+      "unit": "Å"
+     },
+     "c": {
+      "value": "7.3906",
+      "unit": "Å"
+     },
+     "α": {
+      "value": "91.926",
+      "unit": "°"
+     },
+     "β": {
+      "value": "105.046",
+      "unit": "°"
+     },
+     "γ": {
+      "value": "89.797",
+      "unit": "°"
+     }
+    },
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _cell_angle_alpha 91.926, _cell_angle_beta 105.046, _cell_angle_gamma 89.797, _cell_length_a 5.1535, _cell_length_b 8.9419, _cell_length_c 7.3906"
+   }
+  ]
+ },
+ "figures": [],
+ "main_material": "Kaolinite"
+}
