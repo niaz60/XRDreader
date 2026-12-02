@@ -12,31 +12,15 @@
   {
    "figure_number": 3,
    "page": 6,
-   "caption": "Figure 3: XRD models of binary nanoparticles (ZnO)0.5 (ZrO2)0.5 prepared at (a) room temperature 30 ° C and calcination temperatures (b) 500°c (c) 600°c (d) 700°c and (e) 800°c",
+   "caption": "Figure 3: XRD models of binary nanoparticles (ZnO)0.5 (ZrO2)0.5 prepared at (a) \nroom temperature 30 ° C and calcination temperatures (b) 500°c (c) 600°c (d) 700°c \nand (e) 800°c",
    "material": "(ZnO)0.5 (ZrO2)0.5",
    "xrd_metadata": {
-    "sample_form": [
+    "scan_range_2theta": [
      {
-      "value": "nanoparticles",
-      "unit": "",
-      "note": "binary nanoparticles in Fig. 3 caption",
-      "evidence_span": "Figure 3: XRD models of binary nanoparticles (ZnO)0.5 (ZrO2)0.5"
-     }
-    ],
-    "measurement_temperature": [
-     {
-      "value": "30",
-      "unit": "°C",
-      "note": "XRD pattern set includes sample prepared at room temperature 30°C (Figure 3 caption)",
-      "evidence_span": "prepared at (a) room temperature 30 ° C"
-     }
-    ],
-    "diffractometer": [
-     {
-      "value": "Broker D8 Advance",
-      "unit": "",
-      "note": "X-ray diffract meter",
-      "evidence_span": "performed using Broker D8 Advance X-ray diffract meter"
+      "value": "20-80",
+      "unit": "°",
+      "note": "",
+      "evidence_span": "1_input.cif: _pd_meas.2theta_range_min 20 (max 80)"
      }
     ],
     "peak_positions_2theta": [
@@ -160,7 +144,55 @@
       "value": "(ZnO)0.5 (ZrO2)0.5",
       "unit": "",
       "note": "",
-      "evidence_span": "Figure 3: XRD models of binary nanoparticles (ZnO)0.5 (ZrO2)0.5"
+      "evidence_span": "1_input.cif: _chemical_formula.sum O1.5 Zn0.5 Zr0.5"
+     }
+    ],
+    "reported_phases": [
+     {
+      "value": "(ZnO)0.5 (ZrO2)0.5",
+      "unit": "",
+      "note": "",
+      "evidence_span": "1_input.cif: _pd_phase.name (ZnO)0.5 (ZrO2)0.5 ... 1_input.cif: _pd_phase.name ZnO ... 1_input.cif: _pd_phase.name ZrO2"
+     },
+     {
+      "value": "ZnO",
+      "unit": "",
+      "note": "",
+      "evidence_span": "1_input.cif: _pd_phase.name (ZnO)0.5 (ZrO2)0.5 ... 1_input.cif: _pd_phase.name ZnO ... 1_input.cif: _pd_phase.name ZrO2"
+     },
+     {
+      "value": "ZrO2",
+      "unit": "",
+      "note": "",
+      "evidence_span": "1_input.cif: _pd_phase.name (ZnO)0.5 (ZrO2)0.5 ... 1_input.cif: _pd_phase.name ZnO ... 1_input.cif: _pd_phase.name ZrO2"
+     }
+    ],
+    "crystal_structure": [
+     {
+      "value": "hexagonal",
+      "unit": "",
+      "note": "ZnO",
+      "evidence_span": "1_input.cif: _space_group.crystal_system hexagonal ... 1_input.cif: _space_group.crystal_system tetragonal"
+     },
+     {
+      "value": "tetragonal",
+      "unit": "",
+      "note": "ZrO2",
+      "evidence_span": "1_input.cif: _space_group.crystal_system hexagonal ... 1_input.cif: _space_group.crystal_system tetragonal"
+     }
+    ],
+    "database_refs": [
+     {
+      "value": "PDF 36-1451",
+      "unit": "",
+      "note": "",
+      "evidence_span": "1_input.cif: _database_related loop PDF 36-1451 ... 1_input.cif: _database_related loop PDF 0030640"
+     },
+     {
+      "value": "PDF 0030640",
+      "unit": "",
+      "note": "",
+      "evidence_span": "1_input.cif: _database_related loop PDF 36-1451 ... 1_input.cif: _database_related loop PDF 0030640"
      }
     ],
     "miller_indices": [
@@ -168,143 +200,119 @@
       "value": "(1 0 0)",
       "unit": "",
       "note": "",
-      "evidence_span": "1_input.cif: _refln loop"
+      "evidence_span": "1_input.cif: _refln loop ... 1_input.cif: _refln loop"
      },
      {
       "value": "(0 0 2)",
       "unit": "",
       "note": "",
-      "evidence_span": "1_input.cif: _refln loop"
+      "evidence_span": "1_input.cif: _refln loop ... 1_input.cif: _refln loop"
      },
      {
       "value": "(1 0 1)",
       "unit": "",
       "note": "",
-      "evidence_span": "1_input.cif: _refln loop"
+      "evidence_span": "1_input.cif: _refln loop ... 1_input.cif: _refln loop"
      },
      {
       "value": "(1 0 2)",
       "unit": "",
       "note": "",
-      "evidence_span": "1_input.cif: _refln loop"
+      "evidence_span": "1_input.cif: _refln loop ... 1_input.cif: _refln loop"
      },
      {
       "value": "(1 3 0)",
       "unit": "",
       "note": "",
-      "evidence_span": "1_input.cif: _refln loop"
+      "evidence_span": "1_input.cif: _refln loop ... 1_input.cif: _refln loop"
      },
      {
       "value": "(2 2 2)",
       "unit": "",
       "note": "",
-      "evidence_span": "1_input.cif: _refln loop"
+      "evidence_span": "1_input.cif: _refln loop ... 1_input.cif: _refln loop"
      },
      {
       "value": "(1 1 0)",
       "unit": "",
       "note": "",
-      "evidence_span": "1_input.cif: _refln loop"
+      "evidence_span": "1_input.cif: _refln loop ... 1_input.cif: _refln loop"
      },
      {
       "value": "(1 0 3)",
       "unit": "",
       "note": "",
-      "evidence_span": "1_input.cif: _refln loop"
+      "evidence_span": "1_input.cif: _refln loop ... 1_input.cif: _refln loop"
      },
      {
       "value": "(2 0 0)",
       "unit": "",
       "note": "",
-      "evidence_span": "1_input.cif: _refln loop"
+      "evidence_span": "1_input.cif: _refln loop ... 1_input.cif: _refln loop"
      },
      {
       "value": "(1 1 2)",
       "unit": "",
       "note": "",
-      "evidence_span": "1_input.cif: _refln loop"
-     },
-     {
-      "value": "(1 0 1)",
-      "unit": "",
-      "note": "",
-      "evidence_span": "1_input.cif: _refln loop"
+      "evidence_span": "1_input.cif: _refln loop ... 1_input.cif: _refln loop"
      },
      {
       "value": "(0 0 3)",
       "unit": "",
       "note": "",
-      "evidence_span": "1_input.cif: _refln loop"
+      "evidence_span": "1_input.cif: _refln loop ... 1_input.cif: _refln loop"
      },
      {
       "value": "(0 1 2)",
       "unit": "",
       "note": "",
-      "evidence_span": "1_input.cif: _refln loop"
+      "evidence_span": "1_input.cif: _refln loop ... 1_input.cif: _refln loop"
      },
      {
       "value": "(1 2 3)",
       "unit": "",
       "note": "",
-      "evidence_span": "1_input.cif: _refln loop"
-     },
-     {
-      "value": "(1 1 2)",
-      "unit": "",
-      "note": "",
-      "evidence_span": "1_input.cif: _refln loop"
+      "evidence_span": "1_input.cif: _refln loop ... 1_input.cif: _refln loop"
      },
      {
       "value": "(1 1 3)",
       "unit": "",
       "note": "",
-      "evidence_span": "1_input.cif: _refln loop"
+      "evidence_span": "1_input.cif: _refln loop ... 1_input.cif: _refln loop"
      },
      {
       "value": "(0 2 4)",
       "unit": "",
       "note": "",
-      "evidence_span": "1_input.cif: _refln loop"
+      "evidence_span": "1_input.cif: _refln loop ... 1_input.cif: _refln loop"
      }
     ],
-    "reported_phases": [
+    "lattice_parameters": [
      {
-      "value": "ZnO",
+      "value": {
+       "a": {
+        "value": "3.25",
+        "unit": "Å"
+       },
+       "c": {
+        "value": "5.21",
+        "unit": "Å"
+       }
+      },
       "unit": "",
-      "note": "",
-      "evidence_span": "Peaks of ZnO at 2θ ... Likewise, peaks of ZrO2 at 2θ value"
+      "note": "ZnO",
+      "evidence_span": "1_input.cif: _cell.length_a 3.25, _cell.length_c 5.21 ... 1_input.cif: _cell.length_a 5.04"
      },
      {
-      "value": "ZrO2",
+      "value": {
+       "a": {
+        "value": "5.04",
+        "unit": "Å"
+       }
+      },
       "unit": "",
-      "note": "",
-      "evidence_span": "Peaks of ZnO at 2θ ... Likewise, peaks of ZrO2 at 2θ value"
-     }
-    ],
-    "synthesis_temperature": [
-     {
-      "value": "500",
-      "unit": "°c",
-      "note": "calcination temperature (Fig. 3b)",
-      "evidence_span": "Figure 3: XRD models of binary nanoparticles (ZnO)0.5 (ZrO2)0.5 prepared at (a) room temperature 30 ° C and calcination temperatures (b) 500°c (c) 600°c (d) 700°c and (e) 800°c"
-     },
-     {
-      "value": "600",
-      "unit": "°c",
-      "note": "calcination temperature (Fig. 3c)",
-      "evidence_span": "Figure 3: XRD models of binary nanoparticles (ZnO)0.5 (ZrO2)0.5 prepared at (a) room temperature 30 ° C and calcination temperatures (b) 500°c (c) 600°c (d) 700°c and (e) 800°c"
-     },
-     {
-      "value": "700",
-      "unit": "°c",
-      "note": "calcination temperature (Fig. 3d)",
-      "evidence_span": "Figure 3: XRD models of binary nanoparticles (ZnO)0.5 (ZrO2)0.5 prepared at (a) room temperature 30 ° C and calcination temperatures (b) 500°c (c) 600°c (d) 700°c and (e) 800°c"
-     },
-     {
-      "value": "800",
-      "unit": "°c",
-      "note": "calcination temperature (Fig. 3e)",
-      "evidence_span": "Figure 3: XRD models of binary nanoparticles (ZnO)0.5 (ZrO2)0.5 prepared at (a) room temperature 30 ° C and calcination temperatures (b) 500°c (c) 600°c (d) 700°c and (e) 800°c"
+      "note": "ZrO2",
+      "evidence_span": "1_input.cif: _cell.length_a 3.25, _cell.length_c 5.21 ... 1_input.cif: _cell.length_a 5.04"
      }
     ]
    },

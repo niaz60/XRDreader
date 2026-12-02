@@ -32,6 +32,9 @@
   group, cell volume, Z, density) keep their phase, and each wavelength its
   X-ray source, so they are written to the same phase / wavelength again
   instead of being left out.
+* CIF export: evidence that only points to a CIF line (as read back from a
+  CIF) is not written as a paper quote, so converting a CIF again does not
+  make that text grow.
 * CIF export: the panel of a legend entry is written
   (``_xrdreader_legend.panel``), also when Step I gives it on the entry
   itself.
