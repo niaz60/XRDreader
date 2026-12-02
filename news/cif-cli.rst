@@ -14,20 +14,20 @@
 
 **Changed:**
 
-* <news item>
+* No news
 
 **Deprecated:**
 
-* <news item>
+* No news
 
 **Removed:**
 
-* <news item>
+* No news
 
 **Fixed:**
 
-* <news item>
+* No news
 
 **Security:**
 
-* <news item>
+* No news
