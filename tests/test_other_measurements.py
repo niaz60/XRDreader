@@ -593,6 +593,10 @@ def test_step3_logs_values_dropped_for_an_xrd_method():
 
 
 def test_web_formula_hints_skip_methods_and_non_xrd_values():
+    # the web app's packages (OpenCV, Streamlit) are not in the CI test
+    # environment (requirements/conda.txt): skipped there, run locally
+    pytest.importorskip("cv2")
+    pytest.importorskip("streamlit")
     from diffai.xrdreader.webapp import extract_mp_hints_from_json
 
     doc = {"methods": {OTHER_FIELD: [

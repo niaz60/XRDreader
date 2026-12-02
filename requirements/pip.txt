@@ -12,3 +12,4 @@ arxiv
 beautifulsoup4
 pandas
 springernature-api-client
+openpyxl

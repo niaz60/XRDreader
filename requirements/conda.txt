@@ -2,3 +2,6 @@ numpy
 pymupdf
 pdfplumber
 pillow
+pandas
+openpyxl
+openai
