@@ -1,0 +1,2 @@
+# GitHub fills in .git_archival.txt when it builds a zip (version of zips)
+.git_archival.txt  export-subst

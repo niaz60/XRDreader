@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=62.0", "setuptools-git-versioning>=2.0"]
+requires = ["setuptools>=64", "setuptools-scm>=8"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -52,16 +52,17 @@ webapp = [
     "mp_api",
 ]
 
-[tool.setuptools-git-versioning]
-enabled = true
-template = "{tag}"
-dev_template = "{tag}"
-dirty_template = "{tag}"
-# Derive the version ONLY from real version tags (e.g. 0.1.0). Without this,
-# the most recent tag of ANY name is used, so a snapshot/backup tag like
-# "pre-formatter" becomes the version and `pip install .` fails with
-# InvalidVersion. If no version tag is reachable, the tool falls back to 0.0.1.
-tag_filter = '^[0-9]+\.[0-9]+\.[0-9]+'
+[tool.setuptools_scm]
+# The version is the release tag (e.g. 2.0.0), read from git when installing
+# from a clone. A zip downloaded from GitHub or Zenodo has no .git folder:
+# there it is read from .git_archival.txt, which GitHub fills in when it
+# builds the zip (see .gitattributes). Only tags like 2.0.0 count, not
+# XRDreader-v1 or snapshot tags; a commit after a release is e.g.
+# 2.0.1.dev3 (3 commits after 2.0.0). No version tag at all: 0.0.1.
+tag_regex = '^(?P<version>[0-9]+\.[0-9]+\.[0-9]+)$'
+git_describe_command = "git describe --dirty --tags --long --match [0-9]*.[0-9]*.[0-9]*"
+local_scheme = "no-local-version"
+fallback_version = "0.0.1"
 
 [tool.setuptools.packages.find]
 where = ["src"]  # list of folders that contain the packages (["."] by default)

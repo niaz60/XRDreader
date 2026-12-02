@@ -1,12 +1,11 @@
 name: Build Wheel and Release
 
-# Trigger on tag push or manual dispatch.
-# Tag and release privilege are verified inside the reusable workflow.
+# Manual dispatch only. XRDreader is released from the GitHub Releases page
+# (tag e.g. 2.0.0), not to PyPI; this template workflow publishes to PyPI
+# and checks the template maintainer's privileges, so running it on every
+# tag push only failed. Run it by hand once PyPI publishing is set up.
 on:
   workflow_dispatch:
-  push:
-    tags:
-      - "*"
 
 # ── Release modality ──────────────────────────────────────────────────────────
 # Three options are provided below. Only ONE job should be active at a time.
