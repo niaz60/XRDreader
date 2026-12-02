@@ -11,8 +11,10 @@ It does not commit or push: check CHANGELOG.rst, then commit.
 This is the script the scikit-package release workflow runs on a tag push
 (scikit-package/release-scripts, .github/workflows/update-changelog.py),
 kept here so the changelog can be made without that workflow. Changes:
-files are read, written and printed as UTF-8 (Windows), and it runs from the
-repository root wherever it is started.
+files are read, written and printed as UTF-8 (Windows); it runs from the
+repository root wherever it is started; the heading underline is as long as
+the version, and wrapped lines of a news item stay indented under it (valid
+reStructuredText).
 
 Copyright (c) 2025, The Trustees of Columbia University in the City of
 New York. All Rights Reserved. BSD 3-Clause License (see LICENSE.rst in
@@ -65,6 +67,10 @@ def extract_news_items(file_path):
                 and line
                 and not line.startswith("* <news item>")
             ):
+                # a wrapped line of a bullet stays indented under it, as
+                # reStructuredText needs (the original script stripped it)
+                if not line.startswith("* "):
+                    line = "  " + line
                 news_items[current_category].append(line)
 
 
@@ -77,7 +83,7 @@ def write_merged_file():
     CHANGELOG_HEADER = ".. current developments"
 
     # Insert news
-    new_news_content = f"\n{tag}\n=====\n\n"
+    new_news_content = f"\n{tag}\n{'=' * len(tag)}\n\n"
     for category_name in sorted(news_items.keys()):
         items = news_items[category_name]
         if items:
