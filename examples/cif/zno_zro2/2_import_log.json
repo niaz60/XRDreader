@@ -1,0 +1,159 @@
+{
+ "source_cif": "1_input.cif",
+ "blocks": [
+  "International_30b571",
+  "International_30b571_fig3",
+  "International_30b571_fig3_P0",
+  "International_30b571_fig3_P1",
+  "International_30b571_fig3_P2",
+  "International_30b571_fig3_prep773_15K",
+  "International_30b571_fig3_prep873_15K",
+  "International_30b571_fig3_prep973_15K",
+  "International_30b571_fig3_prep1073_15K"
+ ],
+ "evidence": {
+  "sample_form": "1_input.cif: _xrdreader_sample.form nanoparticles",
+  "measurement_temperature": "1_input.cif: _diffrn.ambient_temperature 303.15",
+  "diffractometer": "1_input.cif: _diffrn_measurement.device_make Broker D8 Advance",
+  "peak_positions_2theta": "1_input.cif: _pd_peak loop",
+  "as_reported": [
+   {
+    "data_name": "_xrdreader_sample.form",
+    "as_reported": "nanoparticles (binary nanoparticles in Fig. 3 caption)",
+    "quote": "Figure 3: XRD models of binary nanoparticles (ZnO)0.5 (ZrO2)0.5",
+    "derived": "no"
+   },
+   {
+    "data_name": "_diffrn.ambient_temperature",
+    "as_reported": "30 °C (XRD pattern set includes sample prepared at room temperature 30°C (Figure 3 caption))",
+    "quote": "prepared at (a) room temperature 30 ° C",
+    "derived": "no"
+   },
+   {
+    "data_name": "_diffrn_measurement.device_make",
+    "as_reported": "Broker D8 Advance (X-ray diffract meter)",
+    "quote": "performed using Broker D8 Advance X-ray diffract meter",
+    "derived": "no"
+   },
+   {
+    "data_name": "_chemical_formula.sum",
+    "as_reported": "(ZnO)0.5 (ZrO2)0.5",
+    "quote": "Figure 3: XRD models of binary nanoparticles (ZnO)0.5 (ZrO2)0.5",
+    "derived": "no"
+   },
+   {
+    "data_name": "_pd_phase.name",
+    "as_reported": "ZnO",
+    "quote": "Peaks of ZnO at 2θ ... Likewise, peaks of ZrO2 at 2θ value",
+    "derived": "no"
+   },
+   {
+    "data_name": "_pd_phase.name",
+    "as_reported": "ZrO2",
+    "quote": "Peaks of ZnO at 2θ ... Likewise, peaks of ZrO2 at 2θ value",
+    "derived": "no"
+   },
+   {
+    "data_name": "_xrdreader_sample.form",
+    "as_reported": "nanoparticles (binary nanoparticles in Fig. 3 caption)",
+    "quote": "Figure 3: XRD models of binary nanoparticles (ZnO)0.5 (ZrO2)0.5",
+    "derived": "no"
+   },
+   {
+    "data_name": "_pd_prep.temperature",
+    "as_reported": "500 °c (calcination temperature (Fig. 3b))",
+    "quote": "Figure 3: XRD models of binary nanoparticles (ZnO)0.5 (ZrO2)0.5 prepared at (a) room temperature 30 ° C and calcination temperatures (b) 500°c (c) 600°c (d) 700°c and (e) 800°c",
+    "derived": "no"
+   },
+   {
+    "data_name": "_diffrn.ambient_temperature",
+    "as_reported": "30 °C (XRD pattern set includes sample prepared at room temperature 30°C (Figure 3 caption))",
+    "quote": "prepared at (a) room temperature 30 ° C",
+    "derived": "no"
+   },
+   {
+    "data_name": "_diffrn_measurement.device_make",
+    "as_reported": "Broker D8 Advance (X-ray diffract meter)",
+    "quote": "performed using Broker D8 Advance X-ray diffract meter",
+    "derived": "no"
+   },
+   {
+    "data_name": "_xrdreader_sample.form",
+    "as_reported": "nanoparticles (binary nanoparticles in Fig. 3 caption)",
+    "quote": "Figure 3: XRD models of binary nanoparticles (ZnO)0.5 (ZrO2)0.5",
+    "derived": "no"
+   },
+   {
+    "data_name": "_pd_prep.temperature",
+    "as_reported": "600 °c (calcination temperature (Fig. 3c))",
+    "quote": "Figure 3: XRD models of binary nanoparticles (ZnO)0.5 (ZrO2)0.5 prepared at (a) room temperature 30 ° C and calcination temperatures (b) 500°c (c) 600°c (d) 700°c and (e) 800°c",
+    "derived": "no"
+   },
+   {
+    "data_name": "_diffrn.ambient_temperature",
+    "as_reported": "30 °C (XRD pattern set includes sample prepared at room temperature 30°C (Figure 3 caption))",
+    "quote": "prepared at (a) room temperature 30 ° C",
+    "derived": "no"
+   },
+   {
+    "data_name": "_diffrn_measurement.device_make",
+    "as_reported": "Broker D8 Advance (X-ray diffract meter)",
+    "quote": "performed using Broker D8 Advance X-ray diffract meter",
+    "derived": "no"
+   },
+   {
+    "data_name": "_xrdreader_sample.form",
+    "as_reported": "nanoparticles (binary nanoparticles in Fig. 3 caption)",
+    "quote": "Figure 3: XRD models of binary nanoparticles (ZnO)0.5 (ZrO2)0.5",
+    "derived": "no"
+   },
+   {
+    "data_name": "_pd_prep.temperature",
+    "as_reported": "700 °c (calcination temperature (Fig. 3d))",
+    "quote": "Figure 3: XRD models of binary nanoparticles (ZnO)0.5 (ZrO2)0.5 prepared at (a) room temperature 30 ° C and calcination temperatures (b) 500°c (c) 600°c (d) 700°c and (e) 800°c",
+    "derived": "no"
+   },
+   {
+    "data_name": "_diffrn.ambient_temperature",
+    "as_reported": "30 °C (XRD pattern set includes sample prepared at room temperature 30°C (Figure 3 caption))",
+    "quote": "prepared at (a) room temperature 30 ° C",
+    "derived": "no"
+   },
+   {
+    "data_name": "_diffrn_measurement.device_make",
+    "as_reported": "Broker D8 Advance (X-ray diffract meter)",
+    "quote": "performed using Broker D8 Advance X-ray diffract meter",
+    "derived": "no"
+   },
+   {
+    "data_name": "_xrdreader_sample.form",
+    "as_reported": "nanoparticles (binary nanoparticles in Fig. 3 caption)",
+    "quote": "Figure 3: XRD models of binary nanoparticles (ZnO)0.5 (ZrO2)0.5",
+    "derived": "no"
+   },
+   {
+    "data_name": "_pd_prep.temperature",
+    "as_reported": "800 °c (calcination temperature (Fig. 3e))",
+    "quote": "Figure 3: XRD models of binary nanoparticles (ZnO)0.5 (ZrO2)0.5 prepared at (a) room temperature 30 ° C and calcination temperatures (b) 500°c (c) 600°c (d) 700°c and (e) 800°c",
+    "derived": "no"
+   },
+   {
+    "data_name": "_diffrn.ambient_temperature",
+    "as_reported": "30 °C (XRD pattern set includes sample prepared at room temperature 30°C (Figure 3 caption))",
+    "quote": "prepared at (a) room temperature 30 ° C",
+    "derived": "no"
+   },
+   {
+    "data_name": "_diffrn_measurement.device_make",
+    "as_reported": "Broker D8 Advance (X-ray diffract meter)",
+    "quote": "performed using Broker D8 Advance X-ray diffract meter",
+    "derived": "no"
+   }
+  ],
+  "chemical_formula": "1_input.cif: _chemical_formula.sum O1.5 Zn0.5 Zr0.5",
+  "miller_indices": "1_input.cif: _refln loop",
+  "reported_phases": "1_input.cif: _pd_phase.name ZnO",
+  "synthesis_temperature": "1_input.cif: _pd_prep.temperature 773.15"
+ },
+ "cif_unmapped": {}
+}
