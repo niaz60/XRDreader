@@ -92,6 +92,7 @@ timestamped folder, so runs never overwrite each other ::
             documents/   the PDFs it downloaded
             results/     extracted JSON and cropped figures
             logs/        the run log
+            cif/         the results as CIF files (see below)
             report.html  what the run did, as one page
 
 The file ending ``__phase3_validated_FINAL.json`` holds the validated result for each paper.
@@ -102,6 +103,20 @@ needs no server and no network.
 
 Add ``--dry-run`` to any command to print the configuration it resolved and exit, without
 downloading anything or calling a model. Launch the web interface with ``diffai-xrdreader --ui``.
+
+CIF output
+----------
+
+Every run also writes its results as CIF files into ``cif/``, using the standard CIF core and
+powder (pdCIF) dictionaries, plus XRDreader's own dictionary for items they do not cover. CIF files
+can also be read back into XRDreader's JSON format, including files from databases such as COD.
+Neither direction calls a model or needs an API key ::
+
+        diffai-xrdreader --to-cif xrdreader_output/2026-10-06_091740     # an earlier run -> CIF
+        diffai-xrdreader --to-xjson structure.cif -o converted             # CIF -> XRDreader JSON
+
+See `CLI_REFERENCE.md <CLI_REFERENCE.md>`_ (section 15) for the details, and
+`examples/cif <examples/cif>`_ for worked examples in both directions.
 
 Documentation
 -------------
