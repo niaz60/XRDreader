@@ -168,8 +168,7 @@ diffai-xrdreader --to-cif "xrdreader_output\2026-08-07_143022"
 diffai-xrdreader --to-xjson structure.cif -o converted
 ```
 
-Every run also writes its results as CIF files into `cif/` in the run folder; see
-`examples/cif/` for converted examples in both directions.
+Every run also writes its results as CIF files into `cif/` in the run folder.
 
 Steps run in order and each needs the previous one's output, so to continue an earlier run,
 point `-o` at its folder.
