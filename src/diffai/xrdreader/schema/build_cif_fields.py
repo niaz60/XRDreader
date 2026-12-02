@@ -10,7 +10,7 @@ Usage::
     cif_core_multiblock.dic
                     multi-block linking items imported by CIF_PD
                     (COMCIFS/cif_core_multiblock, tag v1.1.0)
-    cif_pd.dic      CIF_PD      (cif-dictionaries.iucr.org, version 2.5.0)
+    cif_pd.dic      CIF_PD      (COMCIFS/Powder_Dictionary, tag v2.5.0)
     templ_attr.cif  attribute templates   (COMCIFS/Attribute_Templates)
     templ_enum.cif  enumeration templates (COMCIFS/Enumeration_Templates)
 
@@ -28,7 +28,8 @@ SOURCES = {
     "cif_core.dic": "https://github.com/COMCIFS/cif_core (tag v3.3.0)",
     "cif_core_multiblock.dic": "https://github.com/COMCIFS/"
     "cif_core_multiblock (tag v1.1.0)",
-    "cif_pd.dic": "https://cif-dictionaries.iucr.org/cifdic/dic/cif_pd.dic",
+    # the IUCr site serves the latest release only (2.5.1 since 2026-11-20)
+    "cif_pd.dic": "https://github.com/COMCIFS/Powder_Dictionary (tag v2.5.0)",
     "templ_attr.cif": "https://github.com/COMCIFS/Attribute_Templates "
     "(tag v2.0.0)",
     "templ_enum.cif": "https://github.com/COMCIFS/Enumeration_Templates "

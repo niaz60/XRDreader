@@ -32,3 +32,7 @@ report.html
 Thumbs.db
 .idea/
 .vscode/
+
+# IUCr CIF dictionaries for rebuilding schema/cif_fields.json (local only;
+# versions and sources: src/diffai/xrdreader/schema/build_cif_fields.py)
+dictionaries/
