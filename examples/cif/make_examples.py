@@ -1,7 +1,7 @@
 """Reproduce every file in examples/cif/ with the current code.
 
-Three folders, one per direction; each example folder keeps its input and
-this script writes the rest from it (no AI model, no API key):
+Three folders, one per direction; the inputs are kept and this script writes
+the rest from them (no AI model, no API key):
 
     1_cif_to_xrdreader/<name>/      an outside CIF -> XRDreader JSON
         input.cif        the CIF (kept)
@@ -12,7 +12,8 @@ this script writes the rest from it (no AI model, no API key):
         input.json       the record (kept; from the Zenodo deposit)
         output.cif       the CIF (--to-cif)
     3_cif_xrdreader_cif/<name>/     a CIF written by XRDreader, there and back
-        1_input.cif      the CIF (kept)
+        1_input.cif      the CIF: output.cif of 2_xrdreader_to_cif/<name>/,
+                         so both folders show the same record
         2_xrdreader.json CIF -> XRDreader JSON
         3_back_to_cif.cif JSON -> CIF again
 
@@ -141,6 +142,12 @@ def main():
     for folder in examples(X_TO_CIF):
         build_xrdreader_to_cif(folder)
         print(f"2_xrdreader_to_cif/{folder.name}: done")
+    # the round trip starts from the CIF written in 2_xrdreader_to_cif/
+    for src in examples(X_TO_CIF):
+        (ROUND / src.name).mkdir(parents=True, exist_ok=True)
+        (ROUND / src.name / "1_input.cif").write_bytes(
+            (src / "output.cif").read_bytes()
+        )
     rows = []
     for folder in examples(ROUND):
         doc = build_round_trip(folder)

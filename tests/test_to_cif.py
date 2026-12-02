@@ -342,3 +342,16 @@ def test_paper_code_is_short_and_unique():
     assert (
         _paper_code({"xrdreader": {"title": "T test"}}) == "T_test"
     )  # short: unchanged
+
+
+def test_a_pointer_to_a_cif_line_is_not_written_as_a_paper_quote():
+    from diffai.xrdreader.schema.to_cif import _paper_quote
+
+    # evidence from_cif gives a value read from a CIF: not a paper quote, so
+    # converting the CIF again does not add to it
+    assert _paper_quote("paper.cif: _pd_phase.name Cu ... a.cif: _x 1") == ""
+    assert (
+        _paper_quote("ZnO is hexagonal ... paper.cif: _pd_phase.name ZnO")
+        == "ZnO is hexagonal"
+    )
+    assert _paper_quote("lattice a = 3.25 Å") == "lattice a = 3.25 Å"

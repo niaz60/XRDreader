@@ -23,7 +23,7 @@ One folder per direction:
 
 3_cif_xrdreader_cif/     a CIF written by XRDreader -> JSON -> CIF again
   zno_zro2/  nbse2/  cu10sn3/
-    1_input.cif            the CIF
+    1_input.cif            the CIF: output.cif of 2_xrdreader_to_cif/
     2_xrdreader.json       CIF -> XRDreader JSON
     3_back_to_cif.cif      JSON -> CIF again
 ```
@@ -31,14 +31,14 @@ One folder per direction:
 | example | shows |
 |---|---|
 | `cod_kaolinite` | an outside CIF: no figures, every value at the paper level; items with no XRDreader field are listed in the import log |
-| `zno_zro2` | one figure with four curves (samples calcined at different temperatures): a figure block plus one block per curve |
-| `cu10sn3` | four figures with up to six phases each, every phase block linked to its figure |
-| `nbse2` | three figures; synchrotron and in-house measurements |
+| `zno_zro2` | one figure (Fig. 3) and its phases ((ZnO)0.5 (ZrO2)0.5, ZnO, ZrO2): a figure block plus one block per phase, linked to the figure |
+| `cu10sn3` | four figures (Figs. 3–6) with up to eight phase blocks each, every phase block linked to its figure |
+| `nbse2` | three figures (Fig. 1, Fig. 2 and the supplementary Fig. 1) of synchrotron data |
 
+Folders 2 and 3 show the same three records, from the Zenodo deposit: the
+CIF written in `2_xrdreader_to_cif/` is the input of `3_cif_xrdreader_cif/`.
 In `3_cif_xrdreader_cif/`, no value is lost on the way back, and a second
-round trip gives the same file. The input of `2_xrdreader_to_cif/` is the
-record of the same paper in the Zenodo deposit, from another run than the
-CIFs of `3_cif_xrdreader_cif/`, so their CIFs differ.
+round trip gives the same file.
 
 ## Try it
 

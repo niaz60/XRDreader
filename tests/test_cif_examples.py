@@ -81,3 +81,10 @@ def test_round_trip_files_are_up_to_date(folder, tmp_path):
     mk.build_round_trip(new)
     assert _same_json(new / "2_xrdreader.json", folder / "2_xrdreader.json")
     assert _same_cif(new / "3_back_to_cif.cif", folder / "3_back_to_cif.cif")
+
+
+@pytest.mark.parametrize("folder", ROUND, ids=_name)
+def test_round_trip_starts_from_the_cif_of_folder_2(folder):
+    # both folders show the same record (one run, the Zenodo deposit)
+    src = mk.X_TO_CIF / folder.name / "output.cif"
+    assert (folder / "1_input.cif").read_bytes() == src.read_bytes()

@@ -230,6 +230,21 @@ def _slug(text, limit=40):
     return s[:limit].rstrip("_") or "xrdreader"
 
 
+# evidence that points to a CIF line ('paper.cif: _pd_phase.name ZnO'), as
+# from_cif writes for a value read from a CIF: not a quote from the paper
+_CIF_POINTER = re.compile(r"^[^\s:][^:]*\.cif: _\S+")
+
+
+def _paper_quote(evidence):
+    """The paper's quote(s) in an evidence text, without the parts that only
+    point to a CIF line (so they are not written as a quote, and converting
+    the CIF again does not add to them)."""
+    if not evidence:
+        return evidence
+    parts = [p.strip() for p in str(evidence).split(" ... ")]
+    return " ... ".join(p for p in parts if not _CIF_POINTER.match(p))
+
+
 def _values(entry):
     """List of schema values from a field entry (single or list)."""
     items = entry if isinstance(entry, list) else [entry]
@@ -355,7 +370,7 @@ class Block:
                     i,
                     tag,
                     self._one_line(rep),
-                    self._one_line(ev),
+                    self._one_line(_paper_quote(ev)),
                     "yes" if derived else "no",
                 ]
                 for i, (tag, rep, ev, derived) in enumerate(self.reported, 1)
