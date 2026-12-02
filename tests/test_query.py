@@ -2,7 +2,7 @@
 
 import json
 
-from diffai.xrdreader import query
+from diffai.xrdreader import query_xrdreader as query
 
 
 def _write(path, doc):
