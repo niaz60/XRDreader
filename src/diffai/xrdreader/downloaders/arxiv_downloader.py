@@ -31,7 +31,7 @@ from diffai.xrdreader.utils import (
 
 # main function (returns 'true' if at least 1 pdf is downloaded/counted, 'false' if none/failed)
 
-# arXiv's Atom API -- which the `arxiv` package wraps -- carries no licence
+# arXiv's Atom API -- which the `arxiv` package wraps -- carries no license
 # field at all (its entries expose only title, authors, summary, categories,
 # links and friends). Reading result.license therefore always produced an
 # empty string, so REQUIRE_CC_LICENSE silently skipped every arXiv paper.
@@ -41,7 +41,7 @@ _LICENSE_RE = re.compile(r"<license>(.*?)</license>", re.S)
 
 
 def fetch_arxiv_license(arxiv_id: str, timeout: int = 20):
-    """Return the licence URL arXiv records for a paper, or None.
+    """Return the license URL arXiv records for a paper, or None.
 
     None means 'could not determine', which is deliberately distinct from
     'not Creative Commons' -- the caller must not treat a lookup failure as a
@@ -107,14 +107,14 @@ def download_arxiv_pdfs() -> bool:
                 -1
             ]  # extracts the arXiv ID from paper URL (tries to)
 
-            # CC licence filtering. Note that arXiv's default licence is
+            # CC license filtering. Note that arXiv's default license is
             # nonexclusive-distrib, not Creative Commons, so most papers are
             # expected to fail this filter -- authors have to opt in to CC.
             if REQUIRE_CC_LICENSE:
                 arxiv_license = fetch_arxiv_license(arxiv_id)
                 if arxiv_license is None:
                     log(
-                        f"Skipping arXiv {arxiv_id}: licence could not be "
+                        f"Skipping arXiv {arxiv_id}: license could not be "
                         "determined (OAI-PMH lookup failed)"
                     )
                     continue
@@ -122,7 +122,7 @@ def download_arxiv_pdfs() -> bool:
                 if "creativecommons" not in low and "/cc/" not in low:
                     log(
                         f"Skipping arXiv {arxiv_id}: not CC "
-                        f"(licence={arxiv_license})"
+                        f"(license={arxiv_license})"
                     )
                     continue
 

@@ -503,9 +503,9 @@ CRYSTAL_SYSTEM_WORDS = {
     "rhombohedral": "trigonal", "hexagonal": "hexagonal", "cubic": "cubic",
 }  # fmt: skip
 _W = r"(?<![a-z])"  # word start; '_' allowed after (CALPHAD 'FCC_A1')
-# abbreviations that name the system (fcc = face-centred cubic, hcp =
+# abbreviations that name the system (fcc = face-centered cubic, hcp =
 # hexagonal close-packed; Ramsdell 2H / 3R / 3C). Structure types (B2, L1_2,
-# spinel, ...) and 'body-centred' alone (cubic or tetragonal) are not here
+# spinel, ...) and 'body-centered' alone (cubic or tetragonal) are not here
 LATTICE_SYSTEM = [
     (rf"{_W}fcc(?![a-z])|{_W}bcc(?![a-z])", "cubic"),
     (rf"{_W}fct(?![a-z])|{_W}bct(?![a-z])", "tetragonal"),
@@ -527,7 +527,7 @@ _NUM = r"-?\d+(?:\.\d+)?(?:\s?\(\d+\))?"
 
 
 def V(value, reported, units=None, **extra):
-    """A schema value: normalised value, units, and the text as stored."""
+    """A schema value: normalized value, units, and the text as stored."""
     out = {"value": value}
     if units:
         out["units"] = units
@@ -1697,7 +1697,7 @@ class FigureConverter:
         )
 
     def _neutron_wavelengths(self, w, lvl):
-        """Neutron figure: write only wavelengths labelled neutron or given
+        """Neutron figure: write only wavelengths labeled neutron or given
         in the caption / notes; X-ray values in the same text are skipped."""
         notes = (self.fig.get("plot_info") or {}).get("notes")
         ctx = " ".join(str(x) for x in (self.fig.get("caption"), notes) if x)
@@ -1744,7 +1744,7 @@ class FigureConverter:
                     )
 
     def _fwhm_context(self):
-        """Context used to recognise rocking-curve (omega-scan) widths."""
+        """Context used to recognize rocking-curve (omega-scan) widths."""
         return self._context("fwhm")
 
     # -- one value per CIF block -------------------------------------------
@@ -2115,7 +2115,7 @@ class FigureConverter:
             systems = {CRYSTAL_SYSTEM_WORDS[w] for w in re.findall(words, low)}
             how = None
             # only a system the paper states: its word, or a lattice
-            # abbreviation of it (fcc = face-centred cubic, hcp = hexagonal
+            # abbreviation of it (fcc = face-centered cubic, hcp = hexagonal
             # close-packed). Not derived from a space-group symbol or a
             # structure type (spinel, NASICON-type, ...): the paper does not
             # state it, and names can mislead (hausmannite is a tetragonal

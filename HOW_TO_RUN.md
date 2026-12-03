@@ -131,7 +131,7 @@ steps, model, output folder — and exits without downloading or calling the AI.
 | `--no-report` | Do not write `report.html` when the run finishes |
 | `--to-cif DIR` | Write an earlier run's results as CIF files (into `DIR/cif/`) and exit |
 | `--to-xjson CIF ...` | Read CIF files (COD, ICSD, or written by XRDreader) into XRDreader JSON and exit |
-| `--no-cif` | Do not write the CIF files when the run finishes |
+| `--cif` | Also write the results as CIF files (into `cif/`) when the run finishes |
 | `--ui` | Launch the web interface |
 | `--help` | Full option list |
 
@@ -168,8 +168,9 @@ diffai-xrdreader --to-cif "xrdreader_output\2026-08-07_143022"
 diffai-xrdreader --to-xjson structure.cif -o converted
 ```
 
-Every run also writes its results as CIF files into `cif/` in the run folder; see
-`examples/cif/` for converted examples in both directions.
+CIF files are not written by default: add `--cif` to a run to write them into `cif/` in the run
+folder, or convert a finished run with `--to-cif`. See `examples/cif/` for converted examples in
+both directions.
 
 Steps run in order and each needs the previous one's output, so to continue an earlier run,
 point `-o` at its folder.

@@ -9,7 +9,7 @@ paper. It will find the X-ray diffraction figures in that paper and pull out the
 
 **Time:** about 25 minutes, and most of that is waiting for things to download.
 
-**How to use this page:** work through the parts in order. Each grey box is one command —
+**How to use this page:** work through the parts in order. Each gray box is one command —
 click it, copy it, paste it into your window, press Enter. After each one, this page tells you
 what you should see. If you see that, carry on.
 

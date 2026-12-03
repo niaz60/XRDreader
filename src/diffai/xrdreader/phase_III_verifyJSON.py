@@ -985,7 +985,7 @@ def _post_finalize_consistency_check(
                 val = "; ".join(val)
         # NOTE: space_group and crystal_structure arrive as LISTS from Phase II
         # (e.g. ["Fm-3m"], ["fcc"]).  Reading them only when isinstance(val, str)
-        # — the previous behaviour — silently disabled this whole safety net.
+        # — the previous behavior — silently disabled this whole safety net.
         if field == "space_group":
             sg_list = _as_str_list(val)
         elif field == "space_group_number":
@@ -2579,7 +2579,7 @@ def build_supported_only(verified_fields: Dict) -> Dict:
             field, out[field], "" if ev.startswith("POST-FINALIZE") else ev
         )
         if field not in CONDITION_FIELDS:
-            # the original fields keep their scored behaviour: an empty
+            # the original fields keep their scored behavior: an empty
             # corrected value erases the field
             if val:
                 out[field] = val
@@ -2589,7 +2589,7 @@ def build_supported_only(verified_fields: Dict) -> Dict:
         if val in ([], {}) and entry.get("status") in {"supported", "unclear"}:
             # an empty corrected_value ({} for one-object fields) means "no
             # correction", not "erase" (only for these fields; the original
-            # 22 keep their scored behaviour)
+            # 22 keep their scored behavior)
             val = coerce(field, entry.get("candidate_value"))
         if val in ([], {}):
             del out[field]

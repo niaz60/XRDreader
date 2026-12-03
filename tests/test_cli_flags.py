@@ -75,9 +75,18 @@ def test_set_overrides_any_key():
     assert os.environ["PHASE1_MODEL"] == "gpt-4o"
 
 
-def test_no_cif_turns_the_cif_write_off():
-    _apply_cli_flags(["--full-run", "--no-cif"])
-    assert os.environ["WRITE_RUN_CIF"] == "false"
+def test_cif_turns_the_cif_write_on():
+    _apply_cli_flags(["--full-run", "--cif"])
+    assert os.environ["WRITE_RUN_CIF"] == "true"
+
+
+def test_cif_write_is_off_by_default(monkeypatch):
+    import importlib
+
+    from diffai.xrdreader import config
+
+    monkeypatch.delenv("WRITE_RUN_CIF", raising=False)
+    assert importlib.reload(config).WRITE_RUN_CIF is False
 
 
 def test_cif_flags_parse():

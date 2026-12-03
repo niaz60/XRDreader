@@ -5,8 +5,9 @@
 * ``--to-xjson CIF ...``: read CIF files (COD, ICSD, or written by XRDreader)
   into the XRDreader JSON format, with an import log listing the CIF items
   that have no XRDreader field. No API calls.
-* Every run writes its results as CIF files into ``cif/`` in the run folder
-  when it finishes; ``--no-cif`` (or ``WRITE_RUN_CIF=false``) turns this off.
+* ``--cif``: also write the results as CIF files into ``cif/`` in the run
+  folder when the run finishes (or ``WRITE_RUN_CIF=true``). Off by default:
+  the results are the JSON files.
 * ``examples/cif/``: converted examples in both directions (a COD entry and
   three CIFs written by XRDreader from openly licensed papers), a round trip
   of six complete COD crystal structures (CIF -> XRDreader -> CIF) for which

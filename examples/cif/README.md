@@ -84,8 +84,8 @@ diffai-xrdreader --to-xjson examples/cif/1_cif_to_xrdreader/cod_kaolinite/input.
 diffai-xrdreader --to-cif xrdreader_output/<run>
 ```
 
-A normal run writes the CIFs itself, into `<run>/cif/`, when it finishes
-(`--no-cif` turns this off).
+A run does not write CIFs by default; add `--cif` to write them into
+`<run>/cif/` when it finishes.
 
 ## Reproducing these files
 
@@ -117,13 +117,13 @@ match, so after changing the converter, run it again.
   - The paper's wording, quote and note come back for each value, e.g.
     `30 °C (room temperature)` rather than the CIF's `303.15` K.
 
-## Sources and licences
+## Sources and licenses
 
 The XRDreader CIFs contain short quotes and figure captions from the papers
 they were extracted from. These examples use only openly licensed sources; the
-files derived from each source are under that source's licence:
+files derived from each source are under that source's license:
 
-| example | source | licence |
+| example | source | license |
 |---|---|---|
 | `cod_kaolinite` | D. L. Bish, *Clays and Clay Minerals* **41**, 738–744 (1993), doi:10.1346/CCMN.1993.0410613; entry 9009234 of the Crystallography Open Database | COD data: public domain |
 | `zno_zro2` | I. H. Midala, M. Buba, U. Abdul-Lateef, "X-ray diffraction (XRD) analysis of zinc oxide (ZnO)0.5 zirconia oxide (ZrO2)0.5 nanoparticles for solar cell application", *Int. J. Modeling and Applied Science Research* (2025), doi:10.70382/caijmasr.v7i9.003 | CC BY 4.0 |
@@ -136,4 +136,4 @@ files derived from each source are under that source's licence:
 | `4_cod_round_trip/tio2_anatase` | T. E. Weirich, M. Winterer, S. Seifried, H. Fuess, H. Hahn, *Ultramicroscopy* **81**, 263–270 (2000); COD 1526931 | COD data: public domain |
 | `4_cod_round_trip/kaolinite` | as `cod_kaolinite` above; COD 9009234 | COD data: public domain |
 
-The code in this repository is under the licence in `LICENSE.rst`.
+The code in this repository is under the license in `LICENSE.rst`.

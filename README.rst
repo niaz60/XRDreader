@@ -40,7 +40,7 @@ record for every paper it keeps:
 
 **Step II — metadata extraction** (``step2``, ``clean``)
     Extracts metadata—crystal structure, space group, lattice parameters, phases and wavelength, then
-    normalises and deduplicates the records. The cleaning function does not use any model.
+    normalizes and deduplicates the records. The cleaning function does not use any model.
 
 **Step III — validation** (``step3``)
     A second model cross-checks every field against the information in the paper.
@@ -92,7 +92,7 @@ timestamped folder, so runs never overwrite each other ::
             documents/   the PDFs it downloaded
             results/     extracted JSON and cropped figures
             logs/        the run log
-            cif/         the results as CIF files (see below)
+            cif/         the results as CIF files, with --cif (see below)
             report.html  what the run did, as one page
 
 The file ending ``__phase3_validated_FINAL.json`` holds the validated result for each paper.
@@ -107,11 +107,14 @@ downloading anything or calling a model. Launch the web interface with ``diffai-
 CIF output
 ----------
 
-Every run also writes its results as CIF files into ``cif/``, using the standard CIF core and
-powder (pdCIF) dictionaries, plus XRDreader's own dictionary for items they do not cover. CIF files
-can also be read back into XRDreader's JSON format, including files from databases such as COD.
-Neither direction calls a model or needs an API key ::
+XRDreader's results are the JSON files. A CIF adapter converts them into CIF files, using the
+standard CIF core and powder (pdCIF) dictionaries, plus XRDreader's own dictionary for items they
+do not cover. CIF files are not written by default: add ``--cif`` to a run to write them into
+``cif/``, or convert a finished run with ``--to-cif``. CIF files can also be read back into
+XRDreader's JSON format, including files from databases such as COD. Neither direction calls a
+model or needs an API key ::
 
+        diffai-xrdreader --full-run --sources arxiv -n 1 --cif             # a run, also as CIF
         diffai-xrdreader --to-cif xrdreader_output/2026-10-06_091740     # an earlier run -> CIF
         diffai-xrdreader --to-xjson structure.cif -o converted             # CIF -> XRDreader JSON
 

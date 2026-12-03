@@ -159,7 +159,7 @@ _definition.scope             Category
 _definition.class             Loop
 _name.category_id             XRDREADER
 _name.object_id               XRDREADER_LEGEND
-_description.text             'Legend entries of the figure: one row per curve label, with its colour and line style where reported.'
+_description.text             'Legend entries of the figure: one row per curve label, with its color and line style where reported.'
 _category_key.name            '_xrdreader_legend.id'
 save_
 
@@ -208,7 +208,7 @@ _type.purpose                 Describe
 _type.source                  Recorded
 _type.container               Single
 _type.contents                Text
-_description.text             'Curve colour, as named by XRDreader.'
+_description.text             'Curve color, as named by XRDreader.'
 save_
 
 save_xrdreader_legend.linestyle

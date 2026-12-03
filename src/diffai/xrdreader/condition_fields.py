@@ -202,7 +202,7 @@ def coerce_entry(x, field=None, fallback_evidence=""):
             e["value"], e["unit"] = _value_unit(v, x.get("unit"), numeric)
         if "evidence_found" in x:
             e["evidence_found"] = bool(x["evidence_found"])
-        if x.get("as_reported"):  # wording before a value was normalised
+        if x.get("as_reported"):  # wording before a value was normalized
             e["as_reported"] = _clean(x["as_reported"])
         # structure details read from a CIF (from_cif): the symmetry
         # operations of a space group; the element and occupancy of an
@@ -420,7 +420,7 @@ def plain(field, raw):
 
 
 def _squash(text):
-    """Lower-case text without spaces, hyphens or line-break artefacts, for
+    """Lower-case text without spaces, hyphens or line-break artifacts, for
     matching an evidence quote against PDF text."""
     t = unicodedata.normalize("NFKC", str(text)).lower()
     return re.sub(r"[\s\-‐‑–—]+", "", t)
@@ -446,7 +446,7 @@ def mark_evidence(field_value, pages_text):
 # --------------------------------------------------------------------------
 # other_measurements (2026-11-27): structural values the paper gives from a
 # technique that is NOT X-ray (or neutron) diffraction, e.g. a lattice
-# parameter from RHEED or a d-spacing from HRTEM. They are kept, labelled
+# parameter from RHEED or a d-spacing from HRTEM. They are kept, labeled
 # with their method, instead of being put in an XRD field or lost. Not an
 # XRD field: not in ALL_FIELDS, not checked as XRD by Step III, never written
 # to a standard CIF item; the CIF has them in XRDreader's own loop

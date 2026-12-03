@@ -364,9 +364,11 @@ automatic write off permanently.*
 ---
 
 ## 15. CIF files: export and import
-Every run also writes its results as CIF files (coreCIF / pdCIF names, plus XRDreader's own
-`cif_xrdreader.dic` items) into `cif/` beside `report.html`: one folder per paper, with
-`README_CIF.md` explaining the blocks. Converting needs no AI and no key.
+XRDreader's results are the JSON files. The CIF adapter converts them into CIF files (coreCIF /
+pdCIF names, plus XRDreader's own `cif_xrdreader.dic` items), into `cif/` beside `report.html`:
+one folder per paper, with `README_CIF.md` explaining the blocks. CIF files are not written by
+default; ask for them with `--cif` when you run, or convert a finished run with `--to-cif`.
+Converting needs no AI and no key.
 
 ```bash
 # CIF files for a run that already finished (into <run>/cif/, or -o DIR)
@@ -375,13 +377,13 @@ diffai-xrdreader --to-cif "xrdreader_output\2026-08-07_143045"
 # CIF -> XRDreader JSON: <name>.json + <name>__cif_import_log.json for each file
 diffai-xrdreader --to-xjson COD_9009234.cif other.cif -o converted
 
-# skip writing CIF files at the end of a run
-diffai-xrdreader --full-run -n 1 --no-cif
+# also write CIF files at the end of a run
+diffai-xrdreader --full-run -n 1 --cif
 ```
 *An outside CIF (COD, ICSD, ...) has no figures: all its values go to `methods`, and items with no
 XRDreader field are listed under `cif_unmapped` in the import log. A CIF written by XRDreader is put
 back into its figures and phases, with the paper's wording and quotes, so CIF -> JSON -> CIF gives
-the same file. `WRITE_RUN_CIF=false` turns the automatic write off permanently. Examples:
+the same file. `WRITE_RUN_CIF=true` writes the CIF files at the end of every run. Examples:
 `examples/cif/`.*
 
 ### Query the records

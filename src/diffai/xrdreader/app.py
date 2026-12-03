@@ -171,8 +171,7 @@ def _build_parser():
         const=".",
         help="Write the results of an existing run as CIF files and exit. "
         "DIR is a run folder, or any folder containing final JSON files "
-        "(default: here); the CIFs go to DIR/cif/, or to -o DIR. A run "
-        "writes them automatically when it finishes.",
+        "(default: here); the CIFs go to DIR/cif/, or to -o DIR.",
     )
     c.add_argument(
         "--to-xjson",
@@ -184,10 +183,10 @@ def _build_parser():
         "DIR.",
     )
     c.add_argument(
-        "--no-cif",
+        "--cif",
         action="store_true",
-        help="Do not write CIF files at the end of the run "
-        "(WRITE_RUN_CIF=false).",
+        help="Also write the results as CIF files (into cif/ in the run "
+        "folder) when the run finishes (WRITE_RUN_CIF=true). Off by default.",
     )
     ap.add_argument(
         "--ui",
@@ -265,8 +264,8 @@ def _apply_cli_flags(argv=None):
         os.environ["DISABLE_ALL_AGENTS"] = "true"
     if args.no_report:
         os.environ["WRITE_RUN_REPORT"] = "false"
-    if args.no_cif:
-        os.environ["WRITE_RUN_CIF"] = "false"
+    if args.cif:
+        os.environ["WRITE_RUN_CIF"] = "true"
 
     # ---- generic escape hatch (applied last so it overrides anything above) ----
     for item in args.overrides:
