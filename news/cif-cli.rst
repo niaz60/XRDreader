@@ -1,7 +1,8 @@
 **Added:**
 
 * ``--to-cif DIR``: write the results of an earlier run as CIF files (into
-  ``DIR/cif/``, or ``-o DIR``). No API calls.
+  ``DIR/cif/``, or ``-o DIR``). It also takes a single XRDreader JSON file,
+  such as one written by ``--to-xjson``. No API calls.
 * ``--to-xjson CIF ...``: read CIF files (COD, ICSD, or written by XRDreader)
   into the XRDreader JSON format, with an import log listing the CIF items
   that have no XRDreader field. No API calls.

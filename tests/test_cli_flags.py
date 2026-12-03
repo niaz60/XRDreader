@@ -117,6 +117,32 @@ def test_to_xjson_and_to_cif(tmp_path):
     assert (tmp_path / "run" / "cif" / "x" / "XRDreader_per_paper.cif").is_file()
 
 
+def test_to_cif_takes_a_json_file_from_to_xjson(tmp_path):
+    """CIF -> JSON (--to-xjson) -> CIF (--to-cif on that JSON file)."""
+    from diffai.xrdreader.app import to_cif, to_xjson
+
+    cif = tmp_path / "x.cif"
+    cif.write_text(
+        "data_x\n_cell_length_a 5.1535\n_symmetry_space_group_name_H-M "
+        "'C 1'\n_chemical_formula_sum 'Al2 H4 O9 Si2'\n",
+        encoding="utf-8",
+    )
+    to_xjson([str(cif)])
+    to_cif(str(tmp_path / "x.json"))
+    back = tmp_path / "cif" / "x" / "XRDreader_per_paper.cif"
+    assert "5.1535" in back.read_text(encoding="ascii")
+    to_cif(str(tmp_path / "x.json"), str(tmp_path / "out"))
+    assert (tmp_path / "out" / "XRDreader_per_paper.cif").is_file()
+
+
+def test_to_cif_rejects_a_file_that_is_not_json(tmp_path):
+    from diffai.xrdreader.app import to_cif
+
+    (tmp_path / "x.cif").write_text("data_x\n", encoding="utf-8")
+    with pytest.raises(SystemExit, match="Not a JSON file"):
+        to_cif(str(tmp_path / "x.cif"))
+
+
 def test_to_xjson_checks_every_file_first(tmp_path):
     from diffai.xrdreader.app import to_xjson
 

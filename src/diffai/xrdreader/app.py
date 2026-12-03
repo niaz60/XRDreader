@@ -166,12 +166,14 @@ def _build_parser():
     c = ap.add_argument_group("CIF (no API calls)")
     c.add_argument(
         "--to-cif",
-        metavar="DIR",
+        metavar="DIR|JSON",
         nargs="?",
         const=".",
         help="Write the results of an existing run as CIF files and exit. "
         "DIR is a run folder, or any folder containing final JSON files "
-        "(default: here); the CIFs go to DIR/cif/, or to -o DIR.",
+        "(default: here); the CIFs go to DIR/cif/, or to -o DIR. A single "
+        "XRDreader JSON file (e.g. one written by --to-xjson) can also be "
+        "given; its CIFs go to cif/<name>/ next to it, or to -o DIR.",
     )
     c.add_argument(
         "--to-xjson",
@@ -385,12 +387,22 @@ def _write_cif(log):
 
 
 def to_cif(folder, out=None):
-    """--to-cif: CIF files for every final JSON under folder."""
+    """--to-cif: CIF files for every final JSON under folder, or for one
+    XRDreader JSON file (e.g. written by --to-xjson)."""
     from pathlib import Path
 
-    from diffai.xrdreader.schema.to_cif import convert_tree
+    from diffai.xrdreader.schema.to_cif import convert_tree, write_both
 
     folder = Path(folder)
+    if not folder.exists():
+        raise SystemExit(f"No such file or folder: {folder}")
+    if folder.is_file():
+        if folder.suffix.lower() != ".json":
+            raise SystemExit(f"Not a JSON file: {folder}")
+        target = Path(out) if out else folder.parent / "cif" / folder.stem
+        write_both(folder, target)
+        print(f"{folder.name} written as CIF to {target}")
+        return
     target = Path(out) if out else folder / "cif"
     # a run folder: read its results/, so the layout is cif/<paper>/ as
     # in a run

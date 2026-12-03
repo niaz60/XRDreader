@@ -129,7 +129,7 @@ steps, model, output folder — and exits without downloading or calling the AI.
 | `--report DIR` | Build `report.html` for an earlier run and exit |
 | `--embed-report` | Put the images inside the report so it can be sent on its own |
 | `--no-report` | Do not write `report.html` when the run finishes |
-| `--to-cif DIR` | Write an earlier run's results as CIF files (into `DIR/cif/`) and exit |
+| `--to-cif DIR` | Write an earlier run's results as CIF files (into `DIR/cif/`) and exit; also takes one XRDreader JSON file |
 | `--to-xjson CIF ...` | Read CIF files (COD, ICSD, or written by XRDreader) into XRDreader JSON and exit |
 | `--cif` | Also write the results as CIF files (into `cif/`) when the run finishes |
 | `--ui` | Launch the web interface |

@@ -377,6 +377,9 @@ diffai-xrdreader --to-cif "xrdreader_output\2026-08-07_143045"
 # CIF -> XRDreader JSON: <name>.json + <name>__cif_import_log.json for each file
 diffai-xrdreader --to-xjson COD_9009234.cif other.cif -o converted
 
+# one XRDreader JSON file (e.g. from --to-xjson) -> CIF (into converted/cif/COD_9009234/, or -o DIR)
+diffai-xrdreader --to-cif converted/COD_9009234.json
+
 # also write CIF files at the end of a run
 diffai-xrdreader --full-run -n 1 --cif
 ```
