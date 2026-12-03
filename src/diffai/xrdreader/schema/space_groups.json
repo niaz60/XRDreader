@@ -1,0 +1,4778 @@
+{
+"provenance": {
+"spglib": "2.7.0",
+"note": "first setting of each number is the ITA standard setting"
+},
+"settings": [
+{
+"hall_number": 1,
+"number": 1,
+"short": "P1",
+"full": "P 1",
+"schoenflies": "C1^1",
+"hall": "P 1",
+"choice": ""
+},
+{
+"hall_number": 2,
+"number": 2,
+"short": "P-1",
+"full": "P -1",
+"schoenflies": "Ci^1",
+"hall": "-P 1",
+"choice": ""
+},
+{
+"hall_number": 3,
+"number": 3,
+"short": "P2",
+"full": "P 1 2 1",
+"schoenflies": "C2^1",
+"hall": "P 2y",
+"choice": "b"
+},
+{
+"hall_number": 4,
+"number": 3,
+"short": "P2",
+"full": "P 1 1 2",
+"schoenflies": "C2^1",
+"hall": "P 2",
+"choice": "c"
+},
+{
+"hall_number": 5,
+"number": 3,
+"short": "P2",
+"full": "P 2 1 1",
+"schoenflies": "C2^1",
+"hall": "P 2x",
+"choice": "a"
+},
+{
+"hall_number": 6,
+"number": 4,
+"short": "P2_1",
+"full": "P 1 2_1 1",
+"schoenflies": "C2^2",
+"hall": "P 2yb",
+"choice": "b"
+},
+{
+"hall_number": 7,
+"number": 4,
+"short": "P2_1",
+"full": "P 1 1 2_1",
+"schoenflies": "C2^2",
+"hall": "P 2c",
+"choice": "c"
+},
+{
+"hall_number": 8,
+"number": 4,
+"short": "P2_1",
+"full": "P 2_1 1 1",
+"schoenflies": "C2^2",
+"hall": "P 2xa",
+"choice": "a"
+},
+{
+"hall_number": 9,
+"number": 5,
+"short": "C2",
+"full": "C 1 2 1",
+"schoenflies": "C2^3",
+"hall": "C 2y",
+"choice": "b1"
+},
+{
+"hall_number": 10,
+"number": 5,
+"short": "C2",
+"full": "A 1 2 1",
+"schoenflies": "C2^3",
+"hall": "A 2y",
+"choice": "b2"
+},
+{
+"hall_number": 11,
+"number": 5,
+"short": "C2",
+"full": "I 1 2 1",
+"schoenflies": "C2^3",
+"hall": "I 2y",
+"choice": "b3"
+},
+{
+"hall_number": 12,
+"number": 5,
+"short": "C2",
+"full": "A 1 1 2",
+"schoenflies": "C2^3",
+"hall": "A 2",
+"choice": "c1"
+},
+{
+"hall_number": 13,
+"number": 5,
+"short": "C2",
+"full": "B 1 1 2",
+"schoenflies": "C2^3",
+"hall": "B 2",
+"choice": "c2"
+},
+{
+"hall_number": 14,
+"number": 5,
+"short": "C2",
+"full": "I 1 1 2",
+"schoenflies": "C2^3",
+"hall": "I 2",
+"choice": "c3"
+},
+{
+"hall_number": 15,
+"number": 5,
+"short": "C2",
+"full": "B 2 1 1",
+"schoenflies": "C2^3",
+"hall": "B 2x",
+"choice": "a1"
+},
+{
+"hall_number": 16,
+"number": 5,
+"short": "C2",
+"full": "C 2 1 1",
+"schoenflies": "C2^3",
+"hall": "C 2x",
+"choice": "a2"
+},
+{
+"hall_number": 17,
+"number": 5,
+"short": "C2",
+"full": "I 2 1 1",
+"schoenflies": "C2^3",
+"hall": "I 2x",
+"choice": "a3"
+},
+{
+"hall_number": 18,
+"number": 6,
+"short": "Pm",
+"full": "P 1 m 1",
+"schoenflies": "Cs^1",
+"hall": "P -2y",
+"choice": "b"
+},
+{
+"hall_number": 19,
+"number": 6,
+"short": "Pm",
+"full": "P 1 1 m",
+"schoenflies": "Cs^1",
+"hall": "P -2",
+"choice": "c"
+},
+{
+"hall_number": 20,
+"number": 6,
+"short": "Pm",
+"full": "P m 1 1",
+"schoenflies": "Cs^1",
+"hall": "P -2x",
+"choice": "a"
+},
+{
+"hall_number": 21,
+"number": 7,
+"short": "Pc",
+"full": "P 1 c 1",
+"schoenflies": "Cs^2",
+"hall": "P -2yc",
+"choice": "b1"
+},
+{
+"hall_number": 22,
+"number": 7,
+"short": "Pc",
+"full": "P 1 n 1",
+"schoenflies": "Cs^2",
+"hall": "P -2yac",
+"choice": "b2"
+},
+{
+"hall_number": 23,
+"number": 7,
+"short": "Pc",
+"full": "P 1 a 1",
+"schoenflies": "Cs^2",
+"hall": "P -2ya",
+"choice": "b3"
+},
+{
+"hall_number": 24,
+"number": 7,
+"short": "Pc",
+"full": "P 1 1 a",
+"schoenflies": "Cs^2",
+"hall": "P -2a",
+"choice": "c1"
+},
+{
+"hall_number": 25,
+"number": 7,
+"short": "Pc",
+"full": "P 1 1 n",
+"schoenflies": "Cs^2",
+"hall": "P -2ab",
+"choice": "c2"
+},
+{
+"hall_number": 26,
+"number": 7,
+"short": "Pc",
+"full": "P 1 1 b",
+"schoenflies": "Cs^2",
+"hall": "P -2b",
+"choice": "c3"
+},
+{
+"hall_number": 27,
+"number": 7,
+"short": "Pc",
+"full": "P b 1 1",
+"schoenflies": "Cs^2",
+"hall": "P -2xb",
+"choice": "a1"
+},
+{
+"hall_number": 28,
+"number": 7,
+"short": "Pc",
+"full": "P n 1 1",
+"schoenflies": "Cs^2",
+"hall": "P -2xbc",
+"choice": "a2"
+},
+{
+"hall_number": 29,
+"number": 7,
+"short": "Pc",
+"full": "P c 1 1",
+"schoenflies": "Cs^2",
+"hall": "P -2xc",
+"choice": "a3"
+},
+{
+"hall_number": 30,
+"number": 8,
+"short": "Cm",
+"full": "C 1 m 1",
+"schoenflies": "Cs^3",
+"hall": "C -2y",
+"choice": "b1"
+},
+{
+"hall_number": 31,
+"number": 8,
+"short": "Cm",
+"full": "A 1 m 1",
+"schoenflies": "Cs^3",
+"hall": "A -2y",
+"choice": "b2"
+},
+{
+"hall_number": 32,
+"number": 8,
+"short": "Cm",
+"full": "I 1 m 1",
+"schoenflies": "Cs^3",
+"hall": "I -2y",
+"choice": "b3"
+},
+{
+"hall_number": 33,
+"number": 8,
+"short": "Cm",
+"full": "A 1 1 m",
+"schoenflies": "Cs^3",
+"hall": "A -2",
+"choice": "c1"
+},
+{
+"hall_number": 34,
+"number": 8,
+"short": "Cm",
+"full": "B 1 1 m",
+"schoenflies": "Cs^3",
+"hall": "B -2",
+"choice": "c2"
+},
+{
+"hall_number": 35,
+"number": 8,
+"short": "Cm",
+"full": "I 1 1 m",
+"schoenflies": "Cs^3",
+"hall": "I -2",
+"choice": "c3"
+},
+{
+"hall_number": 36,
+"number": 8,
+"short": "Cm",
+"full": "B m 1 1",
+"schoenflies": "Cs^3",
+"hall": "B -2x",
+"choice": "a1"
+},
+{
+"hall_number": 37,
+"number": 8,
+"short": "Cm",
+"full": "C m 1 1",
+"schoenflies": "Cs^3",
+"hall": "C -2x",
+"choice": "a2"
+},
+{
+"hall_number": 38,
+"number": 8,
+"short": "Cm",
+"full": "I m 1 1",
+"schoenflies": "Cs^3",
+"hall": "I -2x",
+"choice": "a3"
+},
+{
+"hall_number": 39,
+"number": 9,
+"short": "Cc",
+"full": "C 1 c 1",
+"schoenflies": "Cs^4",
+"hall": "C -2yc",
+"choice": "b1"
+},
+{
+"hall_number": 40,
+"number": 9,
+"short": "Cc",
+"full": "A 1 n 1",
+"schoenflies": "Cs^4",
+"hall": "A -2yab",
+"choice": "b2"
+},
+{
+"hall_number": 41,
+"number": 9,
+"short": "Cc",
+"full": "I 1 a 1",
+"schoenflies": "Cs^4",
+"hall": "I -2ya",
+"choice": "b3"
+},
+{
+"hall_number": 42,
+"number": 9,
+"short": "Cc",
+"full": "A 1 a 1",
+"schoenflies": "Cs^4",
+"hall": "A -2ya",
+"choice": "-b1"
+},
+{
+"hall_number": 43,
+"number": 9,
+"short": "Cc",
+"full": "C 1 n 1",
+"schoenflies": "Cs^4",
+"hall": "C -2yac",
+"choice": "-b2"
+},
+{
+"hall_number": 44,
+"number": 9,
+"short": "Cc",
+"full": "I 1 c 1",
+"schoenflies": "Cs^4",
+"hall": "I -2yc",
+"choice": "-b3"
+},
+{
+"hall_number": 45,
+"number": 9,
+"short": "Cc",
+"full": "A 1 1 a",
+"schoenflies": "Cs^4",
+"hall": "A -2a",
+"choice": "c1"
+},
+{
+"hall_number": 46,
+"number": 9,
+"short": "Cc",
+"full": "B 1 1 n",
+"schoenflies": "Cs^4",
+"hall": "B -2ab",
+"choice": "c2"
+},
+{
+"hall_number": 47,
+"number": 9,
+"short": "Cc",
+"full": "I 1 1 b",
+"schoenflies": "Cs^4",
+"hall": "I -2b",
+"choice": "c3"
+},
+{
+"hall_number": 48,
+"number": 9,
+"short": "Cc",
+"full": "B 1 1 b",
+"schoenflies": "Cs^4",
+"hall": "B -2b",
+"choice": "-c1"
+},
+{
+"hall_number": 49,
+"number": 9,
+"short": "Cc",
+"full": "A 1 1 n",
+"schoenflies": "Cs^4",
+"hall": "A -2ab",
+"choice": "-c2"
+},
+{
+"hall_number": 50,
+"number": 9,
+"short": "Cc",
+"full": "I 1 1 a",
+"schoenflies": "Cs^4",
+"hall": "I -2a",
+"choice": "-c3"
+},
+{
+"hall_number": 51,
+"number": 9,
+"short": "Cc",
+"full": "B b 1 1",
+"schoenflies": "Cs^4",
+"hall": "B -2xb",
+"choice": "a1"
+},
+{
+"hall_number": 52,
+"number": 9,
+"short": "Cc",
+"full": "C n 1 1",
+"schoenflies": "Cs^4",
+"hall": "C -2xac",
+"choice": "a2"
+},
+{
+"hall_number": 53,
+"number": 9,
+"short": "Cc",
+"full": "I c 1 1",
+"schoenflies": "Cs^4",
+"hall": "I -2xc",
+"choice": "a3"
+},
+{
+"hall_number": 54,
+"number": 9,
+"short": "Cc",
+"full": "C c 1 1",
+"schoenflies": "Cs^4",
+"hall": "C -2xc",
+"choice": "-a1"
+},
+{
+"hall_number": 55,
+"number": 9,
+"short": "Cc",
+"full": "B n 1 1",
+"schoenflies": "Cs^4",
+"hall": "B -2xab",
+"choice": "-a2"
+},
+{
+"hall_number": 56,
+"number": 9,
+"short": "Cc",
+"full": "I b 1 1",
+"schoenflies": "Cs^4",
+"hall": "I -2xb",
+"choice": "-a3"
+},
+{
+"hall_number": 57,
+"number": 10,
+"short": "P2/m",
+"full": "P 1 2/m 1",
+"schoenflies": "C2h^1",
+"hall": "-P 2y",
+"choice": "b"
+},
+{
+"hall_number": 58,
+"number": 10,
+"short": "P2/m",
+"full": "P 1 1 2/m",
+"schoenflies": "C2h^1",
+"hall": "-P 2",
+"choice": "c"
+},
+{
+"hall_number": 59,
+"number": 10,
+"short": "P2/m",
+"full": "P 2/m 1 1",
+"schoenflies": "C2h^1",
+"hall": "-P 2x",
+"choice": "a"
+},
+{
+"hall_number": 60,
+"number": 11,
+"short": "P2_1/m",
+"full": "P 1 2_1/m 1",
+"schoenflies": "C2h^2",
+"hall": "-P 2yb",
+"choice": "b"
+},
+{
+"hall_number": 61,
+"number": 11,
+"short": "P2_1/m",
+"full": "P 1 1 2_1/m",
+"schoenflies": "C2h^2",
+"hall": "-P 2c",
+"choice": "c"
+},
+{
+"hall_number": 62,
+"number": 11,
+"short": "P2_1/m",
+"full": "P 2_1/m 1 1",
+"schoenflies": "C2h^2",
+"hall": "-P 2xa",
+"choice": "a"
+},
+{
+"hall_number": 63,
+"number": 12,
+"short": "C2/m",
+"full": "C 1 2/m 1",
+"schoenflies": "C2h^3",
+"hall": "-C 2y",
+"choice": "b1"
+},
+{
+"hall_number": 64,
+"number": 12,
+"short": "C2/m",
+"full": "A 1 2/m 1",
+"schoenflies": "C2h^3",
+"hall": "-A 2y",
+"choice": "b2"
+},
+{
+"hall_number": 65,
+"number": 12,
+"short": "C2/m",
+"full": "I 1 2/m 1",
+"schoenflies": "C2h^3",
+"hall": "-I 2y",
+"choice": "b3"
+},
+{
+"hall_number": 66,
+"number": 12,
+"short": "C2/m",
+"full": "A 1 1 2/m",
+"schoenflies": "C2h^3",
+"hall": "-A 2",
+"choice": "c1"
+},
+{
+"hall_number": 67,
+"number": 12,
+"short": "C2/m",
+"full": "B 1 1 2/m",
+"schoenflies": "C2h^3",
+"hall": "-B 2",
+"choice": "c2"
+},
+{
+"hall_number": 68,
+"number": 12,
+"short": "C2/m",
+"full": "I 1 1 2/m",
+"schoenflies": "C2h^3",
+"hall": "-I 2",
+"choice": "c3"
+},
+{
+"hall_number": 69,
+"number": 12,
+"short": "C2/m",
+"full": "B 2/m 1 1",
+"schoenflies": "C2h^3",
+"hall": "-B 2x",
+"choice": "a1"
+},
+{
+"hall_number": 70,
+"number": 12,
+"short": "C2/m",
+"full": "C 2/m 1 1",
+"schoenflies": "C2h^3",
+"hall": "-C 2x",
+"choice": "a2"
+},
+{
+"hall_number": 71,
+"number": 12,
+"short": "C2/m",
+"full": "I 2/m 1 1",
+"schoenflies": "C2h^3",
+"hall": "-I 2x",
+"choice": "a3"
+},
+{
+"hall_number": 72,
+"number": 13,
+"short": "P2/c",
+"full": "P 1 2/c 1",
+"schoenflies": "C2h^4",
+"hall": "-P 2yc",
+"choice": "b1"
+},
+{
+"hall_number": 73,
+"number": 13,
+"short": "P2/c",
+"full": "P 1 2/n 1",
+"schoenflies": "C2h^4",
+"hall": "-P 2yac",
+"choice": "b2"
+},
+{
+"hall_number": 74,
+"number": 13,
+"short": "P2/c",
+"full": "P 1 2/a 1",
+"schoenflies": "C2h^4",
+"hall": "-P 2ya",
+"choice": "b3"
+},
+{
+"hall_number": 75,
+"number": 13,
+"short": "P2/c",
+"full": "P 1 1 2/a",
+"schoenflies": "C2h^4",
+"hall": "-P 2a",
+"choice": "c1"
+},
+{
+"hall_number": 76,
+"number": 13,
+"short": "P2/c",
+"full": "P 1 1 2/n",
+"schoenflies": "C2h^4",
+"hall": "-P 2ab",
+"choice": "c2"
+},
+{
+"hall_number": 77,
+"number": 13,
+"short": "P2/c",
+"full": "P 1 1 2/b",
+"schoenflies": "C2h^4",
+"hall": "-P 2b",
+"choice": "c3"
+},
+{
+"hall_number": 78,
+"number": 13,
+"short": "P2/c",
+"full": "P 2/b 1 1",
+"schoenflies": "C2h^4",
+"hall": "-P 2xb",
+"choice": "a1"
+},
+{
+"hall_number": 79,
+"number": 13,
+"short": "P2/c",
+"full": "P 2/n 1 1",
+"schoenflies": "C2h^4",
+"hall": "-P 2xbc",
+"choice": "a2"
+},
+{
+"hall_number": 80,
+"number": 13,
+"short": "P2/c",
+"full": "P 2/c 1 1",
+"schoenflies": "C2h^4",
+"hall": "-P 2xc",
+"choice": "a3"
+},
+{
+"hall_number": 81,
+"number": 14,
+"short": "P2_1/c",
+"full": "P 1 2_1/c 1",
+"schoenflies": "C2h^5",
+"hall": "-P 2ybc",
+"choice": "b1"
+},
+{
+"hall_number": 82,
+"number": 14,
+"short": "P2_1/c",
+"full": "P 1 2_1/n 1",
+"schoenflies": "C2h^5",
+"hall": "-P 2yn",
+"choice": "b2"
+},
+{
+"hall_number": 83,
+"number": 14,
+"short": "P2_1/c",
+"full": "P 1 2_1/a 1",
+"schoenflies": "C2h^5",
+"hall": "-P 2yab",
+"choice": "b3"
+},
+{
+"hall_number": 84,
+"number": 14,
+"short": "P2_1/c",
+"full": "P 1 1 2_1/a",
+"schoenflies": "C2h^5",
+"hall": "-P 2ac",
+"choice": "c1"
+},
+{
+"hall_number": 85,
+"number": 14,
+"short": "P2_1/c",
+"full": "P 1 1 2_1/n",
+"schoenflies": "C2h^5",
+"hall": "-P 2n",
+"choice": "c2"
+},
+{
+"hall_number": 86,
+"number": 14,
+"short": "P2_1/c",
+"full": "P 1 1 2_1/b",
+"schoenflies": "C2h^5",
+"hall": "-P 2bc",
+"choice": "c3"
+},
+{
+"hall_number": 87,
+"number": 14,
+"short": "P2_1/c",
+"full": "P 2_1/b 1 1",
+"schoenflies": "C2h^5",
+"hall": "-P 2xab",
+"choice": "a1"
+},
+{
+"hall_number": 88,
+"number": 14,
+"short": "P2_1/c",
+"full": "P 2_1/n 1 1",
+"schoenflies": "C2h^5",
+"hall": "-P 2xn",
+"choice": "a2"
+},
+{
+"hall_number": 89,
+"number": 14,
+"short": "P2_1/c",
+"full": "P 2_1/c 1 1",
+"schoenflies": "C2h^5",
+"hall": "-P 2xac",
+"choice": "a3"
+},
+{
+"hall_number": 90,
+"number": 15,
+"short": "C2/c",
+"full": "C 1 2/c 1",
+"schoenflies": "C2h^6",
+"hall": "-C 2yc",
+"choice": "b1"
+},
+{
+"hall_number": 91,
+"number": 15,
+"short": "C2/c",
+"full": "A 1 2/n 1",
+"schoenflies": "C2h^6",
+"hall": "-A 2yab",
+"choice": "b2"
+},
+{
+"hall_number": 92,
+"number": 15,
+"short": "C2/c",
+"full": "I 1 2/a 1",
+"schoenflies": "C2h^6",
+"hall": "-I 2ya",
+"choice": "b3"
+},
+{
+"hall_number": 93,
+"number": 15,
+"short": "C2/c",
+"full": "A 1 2/a 1",
+"schoenflies": "C2h^6",
+"hall": "-A 2ya",
+"choice": "-b1"
+},
+{
+"hall_number": 94,
+"number": 15,
+"short": "C2/c",
+"full": "C 1 2/n 1",
+"schoenflies": "C2h^6",
+"hall": "-C 2yac",
+"choice": "-b2"
+},
+{
+"hall_number": 95,
+"number": 15,
+"short": "C2/c",
+"full": "I 1 2/c 1",
+"schoenflies": "C2h^6",
+"hall": "-I 2yc",
+"choice": "-b3"
+},
+{
+"hall_number": 96,
+"number": 15,
+"short": "C2/c",
+"full": "A 1 1 2/a",
+"schoenflies": "C2h^6",
+"hall": "-A 2a",
+"choice": "c1"
+},
+{
+"hall_number": 97,
+"number": 15,
+"short": "C2/c",
+"full": "B 1 1 2/n",
+"schoenflies": "C2h^6",
+"hall": "-B 2ab",
+"choice": "c2"
+},
+{
+"hall_number": 98,
+"number": 15,
+"short": "C2/c",
+"full": "I 1 1 2/b",
+"schoenflies": "C2h^6",
+"hall": "-I 2b",
+"choice": "c3"
+},
+{
+"hall_number": 99,
+"number": 15,
+"short": "C2/c",
+"full": "B 1 1 2/b",
+"schoenflies": "C2h^6",
+"hall": "-B 2b",
+"choice": "-c1"
+},
+{
+"hall_number": 100,
+"number": 15,
+"short": "C2/c",
+"full": "A 1 1 2/n",
+"schoenflies": "C2h^6",
+"hall": "-A 2ab",
+"choice": "-c2"
+},
+{
+"hall_number": 101,
+"number": 15,
+"short": "C2/c",
+"full": "I 1 1 2/a",
+"schoenflies": "C2h^6",
+"hall": "-I 2a",
+"choice": "-c3"
+},
+{
+"hall_number": 102,
+"number": 15,
+"short": "C2/c",
+"full": "B 2/b 1 1",
+"schoenflies": "C2h^6",
+"hall": "-B 2xb",
+"choice": "a1"
+},
+{
+"hall_number": 103,
+"number": 15,
+"short": "C2/c",
+"full": "C 2/n 1 1",
+"schoenflies": "C2h^6",
+"hall": "-C 2xac",
+"choice": "a2"
+},
+{
+"hall_number": 104,
+"number": 15,
+"short": "C2/c",
+"full": "I 2/c 1 1",
+"schoenflies": "C2h^6",
+"hall": "-I 2xc",
+"choice": "a3"
+},
+{
+"hall_number": 105,
+"number": 15,
+"short": "C2/c",
+"full": "C 2/c 1 1",
+"schoenflies": "C2h^6",
+"hall": "-C 2xc",
+"choice": "-a1"
+},
+{
+"hall_number": 106,
+"number": 15,
+"short": "C2/c",
+"full": "B 2/n 1 1",
+"schoenflies": "C2h^6",
+"hall": "-B 2xab",
+"choice": "-a2"
+},
+{
+"hall_number": 107,
+"number": 15,
+"short": "C2/c",
+"full": "I 2/b 1 1",
+"schoenflies": "C2h^6",
+"hall": "-I 2xb",
+"choice": "-a3"
+},
+{
+"hall_number": 108,
+"number": 16,
+"short": "P222",
+"full": "P 2 2 2",
+"schoenflies": "D2^1",
+"hall": "P 2 2",
+"choice": ""
+},
+{
+"hall_number": 109,
+"number": 17,
+"short": "P222_1",
+"full": "P 2 2 2_1",
+"schoenflies": "D2^2",
+"hall": "P 2c 2",
+"choice": ""
+},
+{
+"hall_number": 110,
+"number": 17,
+"short": "P2_122",
+"full": "P 2_1 2 2",
+"schoenflies": "D2^2",
+"hall": "P 2a 2a",
+"choice": "cab"
+},
+{
+"hall_number": 111,
+"number": 17,
+"short": "P22_12",
+"full": "P 2 2_1 2",
+"schoenflies": "D2^2",
+"hall": "P 2 2b",
+"choice": "bca"
+},
+{
+"hall_number": 112,
+"number": 18,
+"short": "P2_12_12",
+"full": "P 2_1 2_1 2",
+"schoenflies": "D2^3",
+"hall": "P 2 2ab",
+"choice": ""
+},
+{
+"hall_number": 113,
+"number": 18,
+"short": "P22_12_1",
+"full": "P 2 2_1 2_1",
+"schoenflies": "D2^3",
+"hall": "P 2bc 2",
+"choice": "cab"
+},
+{
+"hall_number": 114,
+"number": 18,
+"short": "P2_122_1",
+"full": "P 2_1 2 2_1",
+"schoenflies": "D2^3",
+"hall": "P 2ac 2ac",
+"choice": "bca"
+},
+{
+"hall_number": 115,
+"number": 19,
+"short": "P2_12_12_1",
+"full": "P 2_1 2_1 2_1",
+"schoenflies": "D2^4",
+"hall": "P 2ac 2ab",
+"choice": ""
+},
+{
+"hall_number": 116,
+"number": 20,
+"short": "C222_1",
+"full": "C 2 2 2_1",
+"schoenflies": "D2^5",
+"hall": "C 2c 2",
+"choice": ""
+},
+{
+"hall_number": 117,
+"number": 20,
+"short": "A2_122",
+"full": "A 2_1 2 2",
+"schoenflies": "D2^5",
+"hall": "A 2a 2a",
+"choice": "cab"
+},
+{
+"hall_number": 118,
+"number": 20,
+"short": "B22_12",
+"full": "B 2 2_1 2",
+"schoenflies": "D2^5",
+"hall": "B 2 2b",
+"choice": "bca"
+},
+{
+"hall_number": 119,
+"number": 21,
+"short": "C222",
+"full": "C 2 2 2",
+"schoenflies": "D2^6",
+"hall": "C 2 2",
+"choice": ""
+},
+{
+"hall_number": 120,
+"number": 21,
+"short": "A222",
+"full": "A 2 2 2",
+"schoenflies": "D2^6",
+"hall": "A 2 2",
+"choice": "cab"
+},
+{
+"hall_number": 121,
+"number": 21,
+"short": "B222",
+"full": "B 2 2 2",
+"schoenflies": "D2^6",
+"hall": "B 2 2",
+"choice": "bca"
+},
+{
+"hall_number": 122,
+"number": 22,
+"short": "F222",
+"full": "F 2 2 2",
+"schoenflies": "D2^7",
+"hall": "F 2 2",
+"choice": ""
+},
+{
+"hall_number": 123,
+"number": 23,
+"short": "I222",
+"full": "I 2 2 2",
+"schoenflies": "D2^8",
+"hall": "I 2 2",
+"choice": ""
+},
+{
+"hall_number": 124,
+"number": 24,
+"short": "I2_12_12_1",
+"full": "I 2_1 2_1 2_1",
+"schoenflies": "D2^9",
+"hall": "I 2b 2c",
+"choice": ""
+},
+{
+"hall_number": 125,
+"number": 25,
+"short": "Pmm2",
+"full": "P m m 2",
+"schoenflies": "C2v^1",
+"hall": "P 2 -2",
+"choice": ""
+},
+{
+"hall_number": 126,
+"number": 25,
+"short": "P2mm",
+"full": "P 2 m m",
+"schoenflies": "C2v^1",
+"hall": "P -2 2",
+"choice": "cab"
+},
+{
+"hall_number": 127,
+"number": 25,
+"short": "Pm2m",
+"full": "P m 2 m",
+"schoenflies": "C2v^1",
+"hall": "P -2 -2",
+"choice": "bca"
+},
+{
+"hall_number": 128,
+"number": 26,
+"short": "Pmc2_1",
+"full": "P m c 2_1",
+"schoenflies": "C2v^2",
+"hall": "P 2c -2",
+"choice": ""
+},
+{
+"hall_number": 129,
+"number": 26,
+"short": "Pcm2_1",
+"full": "P c m 2_1",
+"schoenflies": "C2v^2",
+"hall": "P 2c -2c",
+"choice": "ba-c"
+},
+{
+"hall_number": 130,
+"number": 26,
+"short": "P2_1ma",
+"full": "P 2_1 m a",
+"schoenflies": "C2v^2",
+"hall": "P -2a 2a",
+"choice": "cab"
+},
+{
+"hall_number": 131,
+"number": 26,
+"short": "P2_1am",
+"full": "P 2_1 a m",
+"schoenflies": "C2v^2",
+"hall": "P -2 2a",
+"choice": "-cba"
+},
+{
+"hall_number": 132,
+"number": 26,
+"short": "Pb2_1m",
+"full": "P b 2_1 m",
+"schoenflies": "C2v^2",
+"hall": "P -2 -2b",
+"choice": "bca"
+},
+{
+"hall_number": 133,
+"number": 26,
+"short": "Pm2_1b",
+"full": "P m 2_1 b",
+"schoenflies": "C2v^2",
+"hall": "P -2b -2",
+"choice": "a-cb"
+},
+{
+"hall_number": 134,
+"number": 27,
+"short": "Pcc2",
+"full": "P c c 2",
+"schoenflies": "C2v^3",
+"hall": "P 2 -2c",
+"choice": ""
+},
+{
+"hall_number": 135,
+"number": 27,
+"short": "P2aa",
+"full": "P 2 a a",
+"schoenflies": "C2v^3",
+"hall": "P -2a 2",
+"choice": "cab"
+},
+{
+"hall_number": 136,
+"number": 27,
+"short": "Pb2b",
+"full": "P b 2 b",
+"schoenflies": "C2v^3",
+"hall": "P -2b -2b",
+"choice": "bca"
+},
+{
+"hall_number": 137,
+"number": 28,
+"short": "Pma2",
+"full": "P m a 2",
+"schoenflies": "C2v^4",
+"hall": "P 2 -2a",
+"choice": ""
+},
+{
+"hall_number": 138,
+"number": 28,
+"short": "Pbm2",
+"full": "P b m 2",
+"schoenflies": "C2v^4",
+"hall": "P 2 -2b",
+"choice": "ba-c"
+},
+{
+"hall_number": 139,
+"number": 28,
+"short": "P2mb",
+"full": "P 2 m b",
+"schoenflies": "C2v^4",
+"hall": "P -2b 2",
+"choice": "cab"
+},
+{
+"hall_number": 140,
+"number": 28,
+"short": "P2cm",
+"full": "P 2 c m",
+"schoenflies": "C2v^4",
+"hall": "P -2c 2",
+"choice": "-cba"
+},
+{
+"hall_number": 141,
+"number": 28,
+"short": "Pc2m",
+"full": "P c 2 m",
+"schoenflies": "C2v^4",
+"hall": "P -2c -2c",
+"choice": "bca"
+},
+{
+"hall_number": 142,
+"number": 28,
+"short": "Pm2a",
+"full": "P m 2 a",
+"schoenflies": "C2v^4",
+"hall": "P -2a -2a",
+"choice": "a-cb"
+},
+{
+"hall_number": 143,
+"number": 29,
+"short": "Pca2_1",
+"full": "P c a 2_1",
+"schoenflies": "C2v^5",
+"hall": "P 2c -2ac",
+"choice": ""
+},
+{
+"hall_number": 144,
+"number": 29,
+"short": "Pbc2_1",
+"full": "P b c 2_1",
+"schoenflies": "C2v^5",
+"hall": "P 2c -2b",
+"choice": "ba-c"
+},
+{
+"hall_number": 145,
+"number": 29,
+"short": "P2_1ab",
+"full": "P 2_1 a b",
+"schoenflies": "C2v^5",
+"hall": "P -2b 2a",
+"choice": "cab"
+},
+{
+"hall_number": 146,
+"number": 29,
+"short": "P2_1ca",
+"full": "P 2_1 c a",
+"schoenflies": "C2v^5",
+"hall": "P -2ac 2a",
+"choice": "-cba"
+},
+{
+"hall_number": 147,
+"number": 29,
+"short": "Pc2_1b",
+"full": "P c 2_1 b",
+"schoenflies": "C2v^5",
+"hall": "P -2bc -2c",
+"choice": "bca"
+},
+{
+"hall_number": 148,
+"number": 29,
+"short": "Pb2_1a",
+"full": "P b 2_1 a",
+"schoenflies": "C2v^5",
+"hall": "P -2a -2ab",
+"choice": "a-cb"
+},
+{
+"hall_number": 149,
+"number": 30,
+"short": "Pnc2",
+"full": "P n c 2",
+"schoenflies": "C2v^6",
+"hall": "P 2 -2bc",
+"choice": ""
+},
+{
+"hall_number": 150,
+"number": 30,
+"short": "Pcn2",
+"full": "P c n 2",
+"schoenflies": "C2v^6",
+"hall": "P 2 -2ac",
+"choice": "ba-c"
+},
+{
+"hall_number": 151,
+"number": 30,
+"short": "P2na",
+"full": "P 2 n a",
+"schoenflies": "C2v^6",
+"hall": "P -2ac 2",
+"choice": "cab"
+},
+{
+"hall_number": 152,
+"number": 30,
+"short": "P2an",
+"full": "P 2 a n",
+"schoenflies": "C2v^6",
+"hall": "P -2ab 2",
+"choice": "-cba"
+},
+{
+"hall_number": 153,
+"number": 30,
+"short": "Pb2n",
+"full": "P b 2 n",
+"schoenflies": "C2v^6",
+"hall": "P -2ab -2ab",
+"choice": "bca"
+},
+{
+"hall_number": 154,
+"number": 30,
+"short": "Pn2b",
+"full": "P n 2 b",
+"schoenflies": "C2v^6",
+"hall": "P -2bc -2bc",
+"choice": "a-cb"
+},
+{
+"hall_number": 155,
+"number": 31,
+"short": "Pmn2_1",
+"full": "P m n 2_1",
+"schoenflies": "C2v^7",
+"hall": "P 2ac -2",
+"choice": ""
+},
+{
+"hall_number": 156,
+"number": 31,
+"short": "Pnm2_1",
+"full": "P n m 2_1",
+"schoenflies": "C2v^7",
+"hall": "P 2bc -2bc",
+"choice": "ba-c"
+},
+{
+"hall_number": 157,
+"number": 31,
+"short": "P2_1mn",
+"full": "P 2_1 m n",
+"schoenflies": "C2v^7",
+"hall": "P -2ab 2ab",
+"choice": "cab"
+},
+{
+"hall_number": 158,
+"number": 31,
+"short": "P2_1nm",
+"full": "P 2_1 n m",
+"schoenflies": "C2v^7",
+"hall": "P -2 2ac",
+"choice": "-cba"
+},
+{
+"hall_number": 159,
+"number": 31,
+"short": "Pn2_1m",
+"full": "P n 2_1 m",
+"schoenflies": "C2v^7",
+"hall": "P -2 -2bc",
+"choice": "bca"
+},
+{
+"hall_number": 160,
+"number": 31,
+"short": "Pm2_1n",
+"full": "P m 2_1 n",
+"schoenflies": "C2v^7",
+"hall": "P -2ab -2",
+"choice": "a-cb"
+},
+{
+"hall_number": 161,
+"number": 32,
+"short": "Pba2",
+"full": "P b a 2",
+"schoenflies": "C2v^8",
+"hall": "P 2 -2ab",
+"choice": ""
+},
+{
+"hall_number": 162,
+"number": 32,
+"short": "P2cb",
+"full": "P 2 c b",
+"schoenflies": "C2v^8",
+"hall": "P -2bc 2",
+"choice": "cab"
+},
+{
+"hall_number": 163,
+"number": 32,
+"short": "Pc2a",
+"full": "P c 2 a",
+"schoenflies": "C2v^8",
+"hall": "P -2ac -2ac",
+"choice": "bca"
+},
+{
+"hall_number": 164,
+"number": 33,
+"short": "Pna2_1",
+"full": "P n a 2_1",
+"schoenflies": "C2v^9",
+"hall": "P 2c -2n",
+"choice": ""
+},
+{
+"hall_number": 165,
+"number": 33,
+"short": "Pbn2_1",
+"full": "P b n 2_1",
+"schoenflies": "C2v^9",
+"hall": "P 2c -2ab",
+"choice": "ba-c"
+},
+{
+"hall_number": 166,
+"number": 33,
+"short": "P2_1nb",
+"full": "P 2_1 n b",
+"schoenflies": "C2v^9",
+"hall": "P -2bc 2a",
+"choice": "cab"
+},
+{
+"hall_number": 167,
+"number": 33,
+"short": "P2_1cn",
+"full": "P 2_1 c n",
+"schoenflies": "C2v^9",
+"hall": "P -2n 2a",
+"choice": "-cba"
+},
+{
+"hall_number": 168,
+"number": 33,
+"short": "Pc2_1n",
+"full": "P c 2_1 n",
+"schoenflies": "C2v^9",
+"hall": "P -2n -2ac",
+"choice": "bca"
+},
+{
+"hall_number": 169,
+"number": 33,
+"short": "Pn2_1a",
+"full": "P n 2_1 a",
+"schoenflies": "C2v^9",
+"hall": "P -2ac -2n",
+"choice": "a-cb"
+},
+{
+"hall_number": 170,
+"number": 34,
+"short": "Pnn2",
+"full": "P n n 2",
+"schoenflies": "C2v^10",
+"hall": "P 2 -2n",
+"choice": ""
+},
+{
+"hall_number": 171,
+"number": 34,
+"short": "P2nn",
+"full": "P 2 n n",
+"schoenflies": "C2v^10",
+"hall": "P -2n 2",
+"choice": "cab"
+},
+{
+"hall_number": 172,
+"number": 34,
+"short": "Pn2n",
+"full": "P n 2 n",
+"schoenflies": "C2v^10",
+"hall": "P -2n -2n",
+"choice": "bca"
+},
+{
+"hall_number": 173,
+"number": 35,
+"short": "Cmm2",
+"full": "C m m 2",
+"schoenflies": "C2v^11",
+"hall": "C 2 -2",
+"choice": ""
+},
+{
+"hall_number": 174,
+"number": 35,
+"short": "A2mm",
+"full": "A 2 m m",
+"schoenflies": "C2v^11",
+"hall": "A -2 2",
+"choice": "cab"
+},
+{
+"hall_number": 175,
+"number": 35,
+"short": "Bm2m",
+"full": "B m 2 m",
+"schoenflies": "C2v^11",
+"hall": "B -2 -2",
+"choice": "bca"
+},
+{
+"hall_number": 176,
+"number": 36,
+"short": "Cmc2_1",
+"full": "C m c 2_1",
+"schoenflies": "C2v^12",
+"hall": "C 2c -2",
+"choice": ""
+},
+{
+"hall_number": 177,
+"number": 36,
+"short": "Ccm2_1",
+"full": "C c m 2_1",
+"schoenflies": "C2v^12",
+"hall": "C 2c -2c",
+"choice": "ba-c"
+},
+{
+"hall_number": 178,
+"number": 36,
+"short": "A2_1ma",
+"full": "A 2_1 m a",
+"schoenflies": "C2v^12",
+"hall": "A -2a 2a",
+"choice": "cab"
+},
+{
+"hall_number": 179,
+"number": 36,
+"short": "A2_1am",
+"full": "A 2_1 a m",
+"schoenflies": "C2v^12",
+"hall": "A -2 2a",
+"choice": "-cba"
+},
+{
+"hall_number": 180,
+"number": 36,
+"short": "Bb2_1m",
+"full": "B b 2_1 m",
+"schoenflies": "C2v^12",
+"hall": "B -2 -2b",
+"choice": "bca"
+},
+{
+"hall_number": 181,
+"number": 36,
+"short": "Bm2_1b",
+"full": "B m 2_1 b",
+"schoenflies": "C2v^12",
+"hall": "B -2b -2",
+"choice": "a-cb"
+},
+{
+"hall_number": 182,
+"number": 37,
+"short": "Ccc2",
+"full": "C c c 2",
+"schoenflies": "C2v^13",
+"hall": "C 2 -2c",
+"choice": ""
+},
+{
+"hall_number": 183,
+"number": 37,
+"short": "A2aa",
+"full": "A 2 a a",
+"schoenflies": "C2v^13",
+"hall": "A -2a 2",
+"choice": "cab"
+},
+{
+"hall_number": 184,
+"number": 37,
+"short": "Bb2b",
+"full": "B b 2 b",
+"schoenflies": "C2v^13",
+"hall": "B -2b -2b",
+"choice": "bca"
+},
+{
+"hall_number": 185,
+"number": 38,
+"short": "Amm2",
+"full": "A m m 2",
+"schoenflies": "C2v^14",
+"hall": "A 2 -2",
+"choice": ""
+},
+{
+"hall_number": 186,
+"number": 38,
+"short": "Bmm2",
+"full": "B m m 2",
+"schoenflies": "C2v^14",
+"hall": "B 2 -2",
+"choice": "ba-c"
+},
+{
+"hall_number": 187,
+"number": 38,
+"short": "B2mm",
+"full": "B 2 m m",
+"schoenflies": "C2v^14",
+"hall": "B -2 2",
+"choice": "cab"
+},
+{
+"hall_number": 188,
+"number": 38,
+"short": "C2mm",
+"full": "C 2 m m",
+"schoenflies": "C2v^14",
+"hall": "C -2 2",
+"choice": "-cba"
+},
+{
+"hall_number": 189,
+"number": 38,
+"short": "Cm2m",
+"full": "C m 2 m",
+"schoenflies": "C2v^14",
+"hall": "C -2 -2",
+"choice": "bca"
+},
+{
+"hall_number": 190,
+"number": 38,
+"short": "Am2m",
+"full": "A m 2 m",
+"schoenflies": "C2v^14",
+"hall": "A -2 -2",
+"choice": "a-cb"
+},
+{
+"hall_number": 191,
+"number": 39,
+"short": "Aem2",
+"full": "A e m 2",
+"schoenflies": "C2v^15",
+"hall": "A 2 -2b",
+"choice": ""
+},
+{
+"hall_number": 192,
+"number": 39,
+"short": "Bme2",
+"full": "B m e 2",
+"schoenflies": "C2v^15",
+"hall": "B 2 -2a",
+"choice": "ba-c"
+},
+{
+"hall_number": 193,
+"number": 39,
+"short": "B2em",
+"full": "B 2 e m",
+"schoenflies": "C2v^15",
+"hall": "B -2a 2",
+"choice": "cab"
+},
+{
+"hall_number": 194,
+"number": 39,
+"short": "C2me",
+"full": "C 2 m e",
+"schoenflies": "C2v^15",
+"hall": "C -2a 2",
+"choice": "-cba"
+},
+{
+"hall_number": 195,
+"number": 39,
+"short": "Cm2e",
+"full": "C m 2 e",
+"schoenflies": "C2v^15",
+"hall": "C -2a -2a",
+"choice": "bca"
+},
+{
+"hall_number": 196,
+"number": 39,
+"short": "Ae2m",
+"full": "A e 2 m",
+"schoenflies": "C2v^15",
+"hall": "A -2b -2b",
+"choice": "a-cb"
+},
+{
+"hall_number": 197,
+"number": 40,
+"short": "Ama2",
+"full": "A m a 2",
+"schoenflies": "C2v^16",
+"hall": "A 2 -2a",
+"choice": ""
+},
+{
+"hall_number": 198,
+"number": 40,
+"short": "Bbm2",
+"full": "B b m 2",
+"schoenflies": "C2v^16",
+"hall": "B 2 -2b",
+"choice": "ba-c"
+},
+{
+"hall_number": 199,
+"number": 40,
+"short": "B2mb",
+"full": "B 2 m b",
+"schoenflies": "C2v^16",
+"hall": "B -2b 2",
+"choice": "cab"
+},
+{
+"hall_number": 200,
+"number": 40,
+"short": "C2cm",
+"full": "C 2 c m",
+"schoenflies": "C2v^16",
+"hall": "C -2c 2",
+"choice": "-cba"
+},
+{
+"hall_number": 201,
+"number": 40,
+"short": "Cc2m",
+"full": "C c 2 m",
+"schoenflies": "C2v^16",
+"hall": "C -2c -2c",
+"choice": "bca"
+},
+{
+"hall_number": 202,
+"number": 40,
+"short": "Am2a",
+"full": "A m 2 a",
+"schoenflies": "C2v^16",
+"hall": "A -2a -2a",
+"choice": "a-cb"
+},
+{
+"hall_number": 203,
+"number": 41,
+"short": "Aea2",
+"full": "A e a 2",
+"schoenflies": "C2v^17",
+"hall": "A 2 -2ab",
+"choice": ""
+},
+{
+"hall_number": 204,
+"number": 41,
+"short": "Bbe2",
+"full": "B b e 2",
+"schoenflies": "C2v^17",
+"hall": "B 2 -2ab",
+"choice": "ba-c"
+},
+{
+"hall_number": 205,
+"number": 41,
+"short": "B2eb",
+"full": "B 2 e b",
+"schoenflies": "C2v^17",
+"hall": "B -2ab 2",
+"choice": "cab"
+},
+{
+"hall_number": 206,
+"number": 41,
+"short": "C2ce",
+"full": "C 2 c e",
+"schoenflies": "C2v^17",
+"hall": "C -2ac 2",
+"choice": "-cba"
+},
+{
+"hall_number": 207,
+"number": 41,
+"short": "Cc2e",
+"full": "C c 2 e",
+"schoenflies": "C2v^17",
+"hall": "C -2ac -2ac",
+"choice": "bca"
+},
+{
+"hall_number": 208,
+"number": 41,
+"short": "Ae2a",
+"full": "A e 2 a",
+"schoenflies": "C2v^17",
+"hall": "A -2ab -2ab",
+"choice": "a-cb"
+},
+{
+"hall_number": 209,
+"number": 42,
+"short": "Fmm2",
+"full": "F m m 2",
+"schoenflies": "C2v^18",
+"hall": "F 2 -2",
+"choice": ""
+},
+{
+"hall_number": 210,
+"number": 42,
+"short": "F2mm",
+"full": "F 2 m m",
+"schoenflies": "C2v^18",
+"hall": "F -2 2",
+"choice": "cab"
+},
+{
+"hall_number": 211,
+"number": 42,
+"short": "Fm2m",
+"full": "F m 2 m",
+"schoenflies": "C2v^18",
+"hall": "F -2 -2",
+"choice": "bca"
+},
+{
+"hall_number": 212,
+"number": 43,
+"short": "Fdd2",
+"full": "F d d 2",
+"schoenflies": "C2v^19",
+"hall": "F 2 -2d",
+"choice": ""
+},
+{
+"hall_number": 213,
+"number": 43,
+"short": "F2dd",
+"full": "F 2 d d",
+"schoenflies": "C2v^19",
+"hall": "F -2d 2",
+"choice": "cab"
+},
+{
+"hall_number": 214,
+"number": 43,
+"short": "Fd2d",
+"full": "F d 2 d",
+"schoenflies": "C2v^19",
+"hall": "F -2d -2d",
+"choice": "bca"
+},
+{
+"hall_number": 215,
+"number": 44,
+"short": "Imm2",
+"full": "I m m 2",
+"schoenflies": "C2v^20",
+"hall": "I 2 -2",
+"choice": ""
+},
+{
+"hall_number": 216,
+"number": 44,
+"short": "I2mm",
+"full": "I 2 m m",
+"schoenflies": "C2v^20",
+"hall": "I -2 2",
+"choice": "cab"
+},
+{
+"hall_number": 217,
+"number": 44,
+"short": "Im2m",
+"full": "I m 2 m",
+"schoenflies": "C2v^20",
+"hall": "I -2 -2",
+"choice": "bca"
+},
+{
+"hall_number": 218,
+"number": 45,
+"short": "Iba2",
+"full": "I b a 2",
+"schoenflies": "C2v^21",
+"hall": "I 2 -2c",
+"choice": ""
+},
+{
+"hall_number": 219,
+"number": 45,
+"short": "I2cb",
+"full": "I 2 c b",
+"schoenflies": "C2v^21",
+"hall": "I -2a 2",
+"choice": "cab"
+},
+{
+"hall_number": 220,
+"number": 45,
+"short": "Ic2a",
+"full": "I c 2 a",
+"schoenflies": "C2v^21",
+"hall": "I -2b -2b",
+"choice": "bca"
+},
+{
+"hall_number": 221,
+"number": 46,
+"short": "Ima2",
+"full": "I m a 2",
+"schoenflies": "C2v^22",
+"hall": "I 2 -2a",
+"choice": ""
+},
+{
+"hall_number": 222,
+"number": 46,
+"short": "Ibm2",
+"full": "I b m 2",
+"schoenflies": "C2v^22",
+"hall": "I 2 -2b",
+"choice": "ba-c"
+},
+{
+"hall_number": 223,
+"number": 46,
+"short": "I2mb",
+"full": "I 2 m b",
+"schoenflies": "C2v^22",
+"hall": "I -2b 2",
+"choice": "cab"
+},
+{
+"hall_number": 224,
+"number": 46,
+"short": "I2cm",
+"full": "I 2 c m",
+"schoenflies": "C2v^22",
+"hall": "I -2c 2",
+"choice": "-cba"
+},
+{
+"hall_number": 225,
+"number": 46,
+"short": "Ic2m",
+"full": "I c 2 m",
+"schoenflies": "C2v^22",
+"hall": "I -2c -2c",
+"choice": "bca"
+},
+{
+"hall_number": 226,
+"number": 46,
+"short": "Im2a",
+"full": "I m 2 a",
+"schoenflies": "C2v^22",
+"hall": "I -2a -2a",
+"choice": "a-cb"
+},
+{
+"hall_number": 227,
+"number": 47,
+"short": "Pmmm",
+"full": "P 2/m 2/m 2/m",
+"schoenflies": "D2h^1",
+"hall": "-P 2 2",
+"choice": ""
+},
+{
+"hall_number": 228,
+"number": 48,
+"short": "Pnnn",
+"full": "P 2/n 2/n 2/n",
+"schoenflies": "D2h^2",
+"hall": "P 2 2 -1n",
+"choice": "1"
+},
+{
+"hall_number": 229,
+"number": 48,
+"short": "Pnnn",
+"full": "P 2/n 2/n 2/n",
+"schoenflies": "D2h^2",
+"hall": "-P 2ab 2bc",
+"choice": "2"
+},
+{
+"hall_number": 230,
+"number": 49,
+"short": "Pccm",
+"full": "P 2/c 2/c 2/m",
+"schoenflies": "D2h^3",
+"hall": "-P 2 2c",
+"choice": ""
+},
+{
+"hall_number": 231,
+"number": 49,
+"short": "Pmaa",
+"full": "P 2/m 2/a 2/a",
+"schoenflies": "D2h^3",
+"hall": "-P 2a 2",
+"choice": "cab"
+},
+{
+"hall_number": 232,
+"number": 49,
+"short": "Pbmb",
+"full": "P 2/b 2/m 2/b",
+"schoenflies": "D2h^3",
+"hall": "-P 2b 2b",
+"choice": "bca"
+},
+{
+"hall_number": 233,
+"number": 50,
+"short": "Pban",
+"full": "P 2/b 2/a 2/n",
+"schoenflies": "D2h^4",
+"hall": "P 2 2 -1ab",
+"choice": "1"
+},
+{
+"hall_number": 234,
+"number": 50,
+"short": "Pban",
+"full": "P 2/b 2/a 2/n",
+"schoenflies": "D2h^4",
+"hall": "-P 2ab 2b",
+"choice": "2"
+},
+{
+"hall_number": 235,
+"number": 50,
+"short": "Pncb",
+"full": "P 2/n 2/c 2/b",
+"schoenflies": "D2h^4",
+"hall": "P 2 2 -1bc",
+"choice": "1cab"
+},
+{
+"hall_number": 236,
+"number": 50,
+"short": "Pncb",
+"full": "P 2/n 2/c 2/b",
+"schoenflies": "D2h^4",
+"hall": "-P 2b 2bc",
+"choice": "2cab"
+},
+{
+"hall_number": 237,
+"number": 50,
+"short": "Pcna",
+"full": "P 2/c 2/n 2/a",
+"schoenflies": "D2h^4",
+"hall": "P 2 2 -1ac",
+"choice": "1bca"
+},
+{
+"hall_number": 238,
+"number": 50,
+"short": "Pcna",
+"full": "P 2/c 2/n 2/a",
+"schoenflies": "D2h^4",
+"hall": "-P 2a 2c",
+"choice": "2bca"
+},
+{
+"hall_number": 239,
+"number": 51,
+"short": "Pmma",
+"full": "P 2_1/m 2/m 2/a",
+"schoenflies": "D2h^5",
+"hall": "-P 2a 2a",
+"choice": ""
+},
+{
+"hall_number": 240,
+"number": 51,
+"short": "Pmmb",
+"full": "P 2/m 2_1/m 2/b",
+"schoenflies": "D2h^5",
+"hall": "-P 2b 2",
+"choice": "ba-c"
+},
+{
+"hall_number": 241,
+"number": 51,
+"short": "Pbmm",
+"full": "P 2/b 2_1/m 2/m",
+"schoenflies": "D2h^5",
+"hall": "-P 2 2b",
+"choice": "cab"
+},
+{
+"hall_number": 242,
+"number": 51,
+"short": "Pcmm",
+"full": "P 2/c 2/m 2_1/m",
+"schoenflies": "D2h^5",
+"hall": "-P 2c 2c",
+"choice": "-cba"
+},
+{
+"hall_number": 243,
+"number": 51,
+"short": "Pmcm",
+"full": "P 2/m 2/c 2_1/m",
+"schoenflies": "D2h^5",
+"hall": "-P 2c 2",
+"choice": "bca"
+},
+{
+"hall_number": 244,
+"number": 51,
+"short": "Pmam",
+"full": "P 2_1/m 2/a 2/m",
+"schoenflies": "D2h^5",
+"hall": "-P 2 2a",
+"choice": "a-cb"
+},
+{
+"hall_number": 245,
+"number": 52,
+"short": "Pnna",
+"full": "P 2/n 2_1/n 2/a",
+"schoenflies": "D2h^6",
+"hall": "-P 2a 2bc",
+"choice": ""
+},
+{
+"hall_number": 246,
+"number": 52,
+"short": "Pnnb",
+"full": "P 2_1/n 2/n 2/b",
+"schoenflies": "D2h^6",
+"hall": "-P 2b 2n",
+"choice": "ba-c"
+},
+{
+"hall_number": 247,
+"number": 52,
+"short": "Pbnn",
+"full": "P 2/b 2/n 2_1/n",
+"schoenflies": "D2h^6",
+"hall": "-P 2n 2b",
+"choice": "cab"
+},
+{
+"hall_number": 248,
+"number": 52,
+"short": "Pcnn",
+"full": "P 2/c 2_1/n 2/n",
+"schoenflies": "D2h^6",
+"hall": "-P 2ab 2c",
+"choice": "-cba"
+},
+{
+"hall_number": 249,
+"number": 52,
+"short": "Pncn",
+"full": "P 2_1/n 2/c 2/n",
+"schoenflies": "D2h^6",
+"hall": "-P 2ab 2n",
+"choice": "bca"
+},
+{
+"hall_number": 250,
+"number": 52,
+"short": "Pnan",
+"full": "P 2/n 2/a 2_1/n",
+"schoenflies": "D2h^6",
+"hall": "-P 2n 2bc",
+"choice": "a-cb"
+},
+{
+"hall_number": 251,
+"number": 53,
+"short": "Pmna",
+"full": "P 2/m 2/n 2_1/a",
+"schoenflies": "D2h^7",
+"hall": "-P 2ac 2",
+"choice": ""
+},
+{
+"hall_number": 252,
+"number": 53,
+"short": "Pnmb",
+"full": "P 2/n 2/m 2_1/b",
+"schoenflies": "D2h^7",
+"hall": "-P 2bc 2bc",
+"choice": "ba-c"
+},
+{
+"hall_number": 253,
+"number": 53,
+"short": "Pbmn",
+"full": "P 2_1/b 2/m 2/n",
+"schoenflies": "D2h^7",
+"hall": "-P 2ab 2ab",
+"choice": "cab"
+},
+{
+"hall_number": 254,
+"number": 53,
+"short": "Pcnm",
+"full": "P 2_1/c 2/n 2/m",
+"schoenflies": "D2h^7",
+"hall": "-P 2 2ac",
+"choice": "-cba"
+},
+{
+"hall_number": 255,
+"number": 53,
+"short": "Pncm",
+"full": "P 2/n 2_1/c 2/m",
+"schoenflies": "D2h^7",
+"hall": "-P 2 2bc",
+"choice": "bca"
+},
+{
+"hall_number": 256,
+"number": 53,
+"short": "Pman",
+"full": "P 2/m 2_1/a 2/n",
+"schoenflies": "D2h^7",
+"hall": "-P 2ab 2",
+"choice": "a-cb"
+},
+{
+"hall_number": 257,
+"number": 54,
+"short": "Pcca",
+"full": "P 2_1/c 2/c 2/a",
+"schoenflies": "D2h^8",
+"hall": "-P 2a 2ac",
+"choice": ""
+},
+{
+"hall_number": 258,
+"number": 54,
+"short": "Pccb",
+"full": "P 2/c 2_1/c 2/b",
+"schoenflies": "D2h^8",
+"hall": "-P 2b 2c",
+"choice": "ba-c"
+},
+{
+"hall_number": 259,
+"number": 54,
+"short": "Pbaa",
+"full": "P 2/b 2_1/a 2/a",
+"schoenflies": "D2h^8",
+"hall": "-P 2a 2b",
+"choice": "cab"
+},
+{
+"hall_number": 260,
+"number": 54,
+"short": "Pcaa",
+"full": "P 2/c 2/a 2_1/a",
+"schoenflies": "D2h^8",
+"hall": "-P 2ac 2c",
+"choice": "-cba"
+},
+{
+"hall_number": 261,
+"number": 54,
+"short": "Pbcb",
+"full": "P 2/b 2/c 2_1/b",
+"schoenflies": "D2h^8",
+"hall": "-P 2bc 2b",
+"choice": "bca"
+},
+{
+"hall_number": 262,
+"number": 54,
+"short": "Pbab",
+"full": "P 2_1/b 2/a 2/b",
+"schoenflies": "D2h^8",
+"hall": "-P 2b 2ab",
+"choice": "a-cb"
+},
+{
+"hall_number": 263,
+"number": 55,
+"short": "Pbam",
+"full": "P 2_1/b 2_1/a 2/m",
+"schoenflies": "D2h^9",
+"hall": "-P 2 2ab",
+"choice": ""
+},
+{
+"hall_number": 264,
+"number": 55,
+"short": "Pmcb",
+"full": "P 2/m 2_1/c 2_1/b",
+"schoenflies": "D2h^9",
+"hall": "-P 2bc 2",
+"choice": "cab"
+},
+{
+"hall_number": 265,
+"number": 55,
+"short": "Pcma",
+"full": "P 2_1/c 2/m 2_1/a",
+"schoenflies": "D2h^9",
+"hall": "-P 2ac 2ac",
+"choice": "bca"
+},
+{
+"hall_number": 266,
+"number": 56,
+"short": "Pccn",
+"full": "P 2_1/c 2_1/c 2/n",
+"schoenflies": "D2h^10",
+"hall": "-P 2ab 2ac",
+"choice": ""
+},
+{
+"hall_number": 267,
+"number": 56,
+"short": "Pnaa",
+"full": "P 2/n 2_1/a 2_1/a",
+"schoenflies": "D2h^10",
+"hall": "-P 2ac 2bc",
+"choice": "cab"
+},
+{
+"hall_number": 268,
+"number": 56,
+"short": "Pbnb",
+"full": "P 2_1/b 2/n 2_1/b",
+"schoenflies": "D2h^10",
+"hall": "-P 2bc 2ab",
+"choice": "bca"
+},
+{
+"hall_number": 269,
+"number": 57,
+"short": "Pbcm",
+"full": "P 2/b 2_1/c 2_1/m",
+"schoenflies": "D2h^11",
+"hall": "-P 2c 2b",
+"choice": ""
+},
+{
+"hall_number": 270,
+"number": 57,
+"short": "Pcam",
+"full": "P 2_1/c 2/a 2_1/m",
+"schoenflies": "D2h^11",
+"hall": "-P 2c 2ac",
+"choice": "ba-c"
+},
+{
+"hall_number": 271,
+"number": 57,
+"short": "Pmca",
+"full": "P 2_1/m 2/c 2_1/a",
+"schoenflies": "D2h^11",
+"hall": "-P 2ac 2a",
+"choice": "cab"
+},
+{
+"hall_number": 272,
+"number": 57,
+"short": "Pmab",
+"full": "P 2_1/m 2_1/a 2/b",
+"schoenflies": "D2h^11",
+"hall": "-P 2b 2a",
+"choice": "-cba"
+},
+{
+"hall_number": 273,
+"number": 57,
+"short": "Pbma",
+"full": "P 2_1/b 2_1/m 2/a",
+"schoenflies": "D2h^11",
+"hall": "-P 2a 2ab",
+"choice": "bca"
+},
+{
+"hall_number": 274,
+"number": 57,
+"short": "Pcmb",
+"full": "P 2/c 2_1/m 2_1/b",
+"schoenflies": "D2h^11",
+"hall": "-P 2bc 2c",
+"choice": "a-cb"
+},
+{
+"hall_number": 275,
+"number": 58,
+"short": "Pnnm",
+"full": "P 2_1/n 2_1/n 2/m",
+"schoenflies": "D2h^12",
+"hall": "-P 2 2n",
+"choice": ""
+},
+{
+"hall_number": 276,
+"number": 58,
+"short": "Pmnn",
+"full": "P 2/m 2_1/n 2_1/n",
+"schoenflies": "D2h^12",
+"hall": "-P 2n 2",
+"choice": "cab"
+},
+{
+"hall_number": 277,
+"number": 58,
+"short": "Pnmn",
+"full": "P 2_1/n 2/m 2_1/n",
+"schoenflies": "D2h^12",
+"hall": "-P 2n 2n",
+"choice": "bca"
+},
+{
+"hall_number": 278,
+"number": 59,
+"short": "Pmmn",
+"full": "P 2_1/m 2_1/m 2/n",
+"schoenflies": "D2h^13",
+"hall": "P 2 2ab -1ab",
+"choice": "1"
+},
+{
+"hall_number": 279,
+"number": 59,
+"short": "Pmmn",
+"full": "P 2_1/m 2_1/m 2/n",
+"schoenflies": "D2h^13",
+"hall": "-P 2ab 2a",
+"choice": "2"
+},
+{
+"hall_number": 280,
+"number": 59,
+"short": "Pnmm",
+"full": "P 2/n 2_1/m 2_1/m",
+"schoenflies": "D2h^13",
+"hall": "P 2bc 2 -1bc",
+"choice": "1cab"
+},
+{
+"hall_number": 281,
+"number": 59,
+"short": "Pnmm",
+"full": "P 2/n 2_1/m 2_1/m",
+"schoenflies": "D2h^13",
+"hall": "-P 2c 2bc",
+"choice": "2cab"
+},
+{
+"hall_number": 282,
+"number": 59,
+"short": "Pmnm",
+"full": "P 2_1/m 2/n 2_1/m",
+"schoenflies": "D2h^13",
+"hall": "P 2ac 2ac -1ac",
+"choice": "1bca"
+},
+{
+"hall_number": 283,
+"number": 59,
+"short": "Pmnm",
+"full": "P 2_1/m 2/n 2_1/m",
+"schoenflies": "D2h^13",
+"hall": "-P 2c 2a",
+"choice": "2bca"
+},
+{
+"hall_number": 284,
+"number": 60,
+"short": "Pbcn",
+"full": "P 2_1/b 2/c 2_1/n",
+"schoenflies": "D2h^14",
+"hall": "-P 2n 2ab",
+"choice": ""
+},
+{
+"hall_number": 285,
+"number": 60,
+"short": "Pcan",
+"full": "P 2/c 2_1/a 2_1/n",
+"schoenflies": "D2h^14",
+"hall": "-P 2n 2c",
+"choice": "ba-c"
+},
+{
+"hall_number": 286,
+"number": 60,
+"short": "Pnca",
+"full": "P 2_1/n 2_1/c 2/a",
+"schoenflies": "D2h^14",
+"hall": "-P 2a 2n",
+"choice": "cab"
+},
+{
+"hall_number": 287,
+"number": 60,
+"short": "Pnab",
+"full": "P 2_1/n 2/a 2_1/b",
+"schoenflies": "D2h^14",
+"hall": "-P 2bc 2n",
+"choice": "-cba"
+},
+{
+"hall_number": 288,
+"number": 60,
+"short": "Pbna",
+"full": "P 2/b 2_1/n 2_1/a",
+"schoenflies": "D2h^14",
+"hall": "-P 2ac 2b",
+"choice": "bca"
+},
+{
+"hall_number": 289,
+"number": 60,
+"short": "Pcnb",
+"full": "P 2_1/c 2_1/n 2/b",
+"schoenflies": "D2h^14",
+"hall": "-P 2b 2ac",
+"choice": "a-cb"
+},
+{
+"hall_number": 290,
+"number": 61,
+"short": "Pbca",
+"full": "P 2_1/b 2_1/c 2_1/a",
+"schoenflies": "D2h^15",
+"hall": "-P 2ac 2ab",
+"choice": ""
+},
+{
+"hall_number": 291,
+"number": 61,
+"short": "Pcab",
+"full": "P 2_1/c 2_1/a 2_1/b",
+"schoenflies": "D2h^15",
+"hall": "-P 2bc 2ac",
+"choice": "ba-c"
+},
+{
+"hall_number": 292,
+"number": 62,
+"short": "Pnma",
+"full": "P 2_1/n 2_1/m 2_1/a",
+"schoenflies": "D2h^16",
+"hall": "-P 2ac 2n",
+"choice": ""
+},
+{
+"hall_number": 293,
+"number": 62,
+"short": "Pmnb",
+"full": "P 2_1/m 2_1/n 2_1/b",
+"schoenflies": "D2h^16",
+"hall": "-P 2bc 2a",
+"choice": "ba-c"
+},
+{
+"hall_number": 294,
+"number": 62,
+"short": "Pbnm",
+"full": "P 2_1/b 2_1/n 2_1/m",
+"schoenflies": "D2h^16",
+"hall": "-P 2c 2ab",
+"choice": "cab"
+},
+{
+"hall_number": 295,
+"number": 62,
+"short": "Pcmn",
+"full": "P 2_1/c 2_1/m 2_1/n",
+"schoenflies": "D2h^16",
+"hall": "-P 2n 2ac",
+"choice": "-cba"
+},
+{
+"hall_number": 296,
+"number": 62,
+"short": "Pmcn",
+"full": "P 2_1/m 2_1/c 2_1/n",
+"schoenflies": "D2h^16",
+"hall": "-P 2n 2a",
+"choice": "bca"
+},
+{
+"hall_number": 297,
+"number": 62,
+"short": "Pnam",
+"full": "P 2_1/n 2_1/a 2_1/m",
+"schoenflies": "D2h^16",
+"hall": "-P 2c 2n",
+"choice": "a-cb"
+},
+{
+"hall_number": 298,
+"number": 63,
+"short": "Cmcm",
+"full": "C 2/m 2/c 2_1/m",
+"schoenflies": "D2h^17",
+"hall": "-C 2c 2",
+"choice": ""
+},
+{
+"hall_number": 299,
+"number": 63,
+"short": "Ccmm",
+"full": "C 2/c 2/m 2_1/m",
+"schoenflies": "D2h^17",
+"hall": "-C 2c 2c",
+"choice": "ba-c"
+},
+{
+"hall_number": 300,
+"number": 63,
+"short": "Amma",
+"full": "A 2_1/m 2/m 2/a",
+"schoenflies": "D2h^17",
+"hall": "-A 2a 2a",
+"choice": "cab"
+},
+{
+"hall_number": 301,
+"number": 63,
+"short": "Amam",
+"full": "A 2_1/m 2/a 2/m",
+"schoenflies": "D2h^17",
+"hall": "-A 2 2a",
+"choice": "-cba"
+},
+{
+"hall_number": 302,
+"number": 63,
+"short": "Bbmm",
+"full": "B 2/b 2_1/m 2/m",
+"schoenflies": "D2h^17",
+"hall": "-B 2 2b",
+"choice": "bca"
+},
+{
+"hall_number": 303,
+"number": 63,
+"short": "Bmmb",
+"full": "B 2/m 2_1/m 2/b",
+"schoenflies": "D2h^17",
+"hall": "-B 2b 2",
+"choice": "a-cb"
+},
+{
+"hall_number": 304,
+"number": 64,
+"short": "Cmce",
+"full": "C 2/m 2/c 2_1/e",
+"schoenflies": "D2h^18",
+"hall": "-C 2ac 2",
+"choice": ""
+},
+{
+"hall_number": 305,
+"number": 64,
+"short": "Ccme",
+"full": "C 2/c 2/m 2_1/e",
+"schoenflies": "D2h^18",
+"hall": "-C 2ac 2ac",
+"choice": "ba-c"
+},
+{
+"hall_number": 306,
+"number": 64,
+"short": "Aema",
+"full": "A 2_1/e 2/m 2/a",
+"schoenflies": "D2h^18",
+"hall": "-A 2ab 2ab",
+"choice": "cab"
+},
+{
+"hall_number": 307,
+"number": 64,
+"short": "Aeam",
+"full": "A 2_1/e 2/a 2/m",
+"schoenflies": "D2h^18",
+"hall": "-A 2 2ab",
+"choice": "-cba"
+},
+{
+"hall_number": 308,
+"number": 64,
+"short": "Bbem",
+"full": "B 2/b 2_1/e 2/m",
+"schoenflies": "D2h^18",
+"hall": "-B 2 2ab",
+"choice": "bca"
+},
+{
+"hall_number": 309,
+"number": 64,
+"short": "Bmeb",
+"full": "B 2/m 2_1/e 2/b",
+"schoenflies": "D2h^18",
+"hall": "-B 2ab 2",
+"choice": "a-cb"
+},
+{
+"hall_number": 310,
+"number": 65,
+"short": "Cmmm",
+"full": "C 2/m 2/m 2/m",
+"schoenflies": "D2h^19",
+"hall": "-C 2 2",
+"choice": ""
+},
+{
+"hall_number": 311,
+"number": 65,
+"short": "Ammm",
+"full": "A 2/m 2/m 2/m",
+"schoenflies": "D2h^19",
+"hall": "-A 2 2",
+"choice": "cab"
+},
+{
+"hall_number": 312,
+"number": 65,
+"short": "Bmmm",
+"full": "B 2/m 2/m 2/m",
+"schoenflies": "D2h^19",
+"hall": "-B 2 2",
+"choice": "bca"
+},
+{
+"hall_number": 313,
+"number": 66,
+"short": "Cccm",
+"full": "C 2/c 2/c 2/m",
+"schoenflies": "D2h^20",
+"hall": "-C 2 2c",
+"choice": ""
+},
+{
+"hall_number": 314,
+"number": 66,
+"short": "Amaa",
+"full": "A 2/m 2/a 2/a",
+"schoenflies": "D2h^20",
+"hall": "-A 2a 2",
+"choice": "cab"
+},
+{
+"hall_number": 315,
+"number": 66,
+"short": "Bbmb",
+"full": "B 2/b 2/m 2/b",
+"schoenflies": "D2h^20",
+"hall": "-B 2b 2b",
+"choice": "bca"
+},
+{
+"hall_number": 316,
+"number": 67,
+"short": "Cmme",
+"full": "C 2/m 2/m 2/e",
+"schoenflies": "D2h^21",
+"hall": "-C 2a 2",
+"choice": ""
+},
+{
+"hall_number": 317,
+"number": 67,
+"short": "Cmme",
+"full": "C 2/m 2/m 2/e",
+"schoenflies": "D2h^21",
+"hall": "-C 2a 2a",
+"choice": "ba-c"
+},
+{
+"hall_number": 318,
+"number": 67,
+"short": "Aemm",
+"full": "A 2/e 2/m 2/m",
+"schoenflies": "D2h^21",
+"hall": "-A 2b 2b",
+"choice": "cab"
+},
+{
+"hall_number": 319,
+"number": 67,
+"short": "Aemm",
+"full": "A 2/e 2/m 2/m",
+"schoenflies": "D2h^21",
+"hall": "-A 2 2b",
+"choice": "-cba"
+},
+{
+"hall_number": 320,
+"number": 67,
+"short": "Bmem",
+"full": "B 2/m 2/e 2/m",
+"schoenflies": "D2h^21",
+"hall": "-B 2 2a",
+"choice": "bca"
+},
+{
+"hall_number": 321,
+"number": 67,
+"short": "Bmem",
+"full": "B 2/m 2/e 2/m",
+"schoenflies": "D2h^21",
+"hall": "-B 2a 2",
+"choice": "a-cb"
+},
+{
+"hall_number": 322,
+"number": 68,
+"short": "Ccce",
+"full": "C 2/c 2/c 2/e",
+"schoenflies": "D2h^22",
+"hall": "C 2 2 -1ac",
+"choice": "1"
+},
+{
+"hall_number": 323,
+"number": 68,
+"short": "Ccce",
+"full": "C 2/c 2/c 2/e",
+"schoenflies": "D2h^22",
+"hall": "-C 2a 2ac",
+"choice": "2"
+},
+{
+"hall_number": 324,
+"number": 68,
+"short": "Ccce",
+"full": "C 2/c 2/c 2/e",
+"schoenflies": "D2h^22",
+"hall": "C 2 2 -1ac",
+"choice": "1ba-c"
+},
+{
+"hall_number": 325,
+"number": 68,
+"short": "Ccce",
+"full": "C 2/c 2/c 2/e",
+"schoenflies": "D2h^22",
+"hall": "-C 2a 2c",
+"choice": "2ba-c"
+},
+{
+"hall_number": 326,
+"number": 68,
+"short": "Aeaa",
+"full": "A 2/e 2/a 2/a",
+"schoenflies": "D2h^22",
+"hall": "A 2 2 -1ab",
+"choice": "1cab"
+},
+{
+"hall_number": 327,
+"number": 68,
+"short": "Aeaa",
+"full": "A 2/e 2/a 2/a",
+"schoenflies": "D2h^22",
+"hall": "-A 2a 2b",
+"choice": "2cab"
+},
+{
+"hall_number": 328,
+"number": 68,
+"short": "Aeaa",
+"full": "A 2/e 2/a 2/a",
+"schoenflies": "D2h^22",
+"hall": "A 2 2 -1ab",
+"choice": "1-cba"
+},
+{
+"hall_number": 329,
+"number": 68,
+"short": "Aeaa",
+"full": "A 2/e 2/a 2/a",
+"schoenflies": "D2h^22",
+"hall": "-A 2ab 2b",
+"choice": "2-cba"
+},
+{
+"hall_number": 330,
+"number": 68,
+"short": "Bbeb",
+"full": "B 2/b 2/e 2/b",
+"schoenflies": "D2h^22",
+"hall": "B 2 2 -1ab",
+"choice": "1bca"
+},
+{
+"hall_number": 331,
+"number": 68,
+"short": "Bbcb",
+"full": "B 2/b 2/e 2/b",
+"schoenflies": "D2h^22",
+"hall": "-B 2ab 2b",
+"choice": "2bca"
+},
+{
+"hall_number": 332,
+"number": 68,
+"short": "Bbeb",
+"full": "B 2/b 2/e 2/b",
+"schoenflies": "D2h^22",
+"hall": "B 2 2 -1ab",
+"choice": "1a-cb"
+},
+{
+"hall_number": 333,
+"number": 68,
+"short": "Bbeb",
+"full": "B 2/b 2/e 2/b",
+"schoenflies": "D2h^22",
+"hall": "-B 2b 2ab",
+"choice": "2a-cb"
+},
+{
+"hall_number": 334,
+"number": 69,
+"short": "Fmmm",
+"full": "F 2/m 2/m 2/m",
+"schoenflies": "D2h^23",
+"hall": "-F 2 2",
+"choice": ""
+},
+{
+"hall_number": 335,
+"number": 70,
+"short": "Fddd",
+"full": "F 2/d 2/d 2/d",
+"schoenflies": "D2h^24",
+"hall": "F 2 2 -1d",
+"choice": "1"
+},
+{
+"hall_number": 336,
+"number": 70,
+"short": "Fddd",
+"full": "F 2/d 2/d 2/d",
+"schoenflies": "D2h^24",
+"hall": "-F 2uv 2vw",
+"choice": "2"
+},
+{
+"hall_number": 337,
+"number": 71,
+"short": "Immm",
+"full": "I 2/m 2/m 2/m",
+"schoenflies": "D2h^25",
+"hall": "-I 2 2",
+"choice": ""
+},
+{
+"hall_number": 338,
+"number": 72,
+"short": "Ibam",
+"full": "I 2/b 2/a 2/m",
+"schoenflies": "D2h^26",
+"hall": "-I 2 2c",
+"choice": ""
+},
+{
+"hall_number": 339,
+"number": 72,
+"short": "Imcb",
+"full": "I 2/m 2/c 2/b",
+"schoenflies": "D2h^26",
+"hall": "-I 2a 2",
+"choice": "cab"
+},
+{
+"hall_number": 340,
+"number": 72,
+"short": "Icma",
+"full": "I 2/c 2/m 2/a",
+"schoenflies": "D2h^26",
+"hall": "-I 2b 2b",
+"choice": "bca"
+},
+{
+"hall_number": 341,
+"number": 73,
+"short": "Ibca",
+"full": "I 2/b 2/c 2/a",
+"schoenflies": "D2h^27",
+"hall": "-I 2b 2c",
+"choice": ""
+},
+{
+"hall_number": 342,
+"number": 73,
+"short": "Icab",
+"full": "I 2/c 2/a 2/b",
+"schoenflies": "D2h^27",
+"hall": "-I 2a 2b",
+"choice": "ba-c"
+},
+{
+"hall_number": 343,
+"number": 74,
+"short": "Imma",
+"full": "I 2/m 2/m 2/a",
+"schoenflies": "D2h^28",
+"hall": "-I 2b 2",
+"choice": ""
+},
+{
+"hall_number": 344,
+"number": 74,
+"short": "Immb",
+"full": "I 2/m 2/m 2/b",
+"schoenflies": "D2h^28",
+"hall": "-I 2a 2a",
+"choice": "ba-c"
+},
+{
+"hall_number": 345,
+"number": 74,
+"short": "Ibmm",
+"full": "I 2/b 2/m 2/m",
+"schoenflies": "D2h^28",
+"hall": "-I 2c 2c",
+"choice": "cab"
+},
+{
+"hall_number": 346,
+"number": 74,
+"short": "Icmm",
+"full": "I 2/c 2/m 2/m",
+"schoenflies": "D2h^28",
+"hall": "-I 2 2b",
+"choice": "-cba"
+},
+{
+"hall_number": 347,
+"number": 74,
+"short": "Imcm",
+"full": "I 2/m 2/c 2/m",
+"schoenflies": "D2h^28",
+"hall": "-I 2 2a",
+"choice": "bca"
+},
+{
+"hall_number": 348,
+"number": 74,
+"short": "Imam",
+"full": "I 2/m 2/a 2/m",
+"schoenflies": "D2h^28",
+"hall": "-I 2c 2",
+"choice": "a-cb"
+},
+{
+"hall_number": 349,
+"number": 75,
+"short": "P4",
+"full": "P 4",
+"schoenflies": "C4^1",
+"hall": "P 4",
+"choice": ""
+},
+{
+"hall_number": 350,
+"number": 76,
+"short": "P4_1",
+"full": "P 4_1",
+"schoenflies": "C4^2",
+"hall": "P 4w",
+"choice": ""
+},
+{
+"hall_number": 351,
+"number": 77,
+"short": "P4_2",
+"full": "P 4_2",
+"schoenflies": "C4^3",
+"hall": "P 4c",
+"choice": ""
+},
+{
+"hall_number": 352,
+"number": 78,
+"short": "P4_3",
+"full": "P 4_3",
+"schoenflies": "C4^4",
+"hall": "P 4cw",
+"choice": ""
+},
+{
+"hall_number": 353,
+"number": 79,
+"short": "I4",
+"full": "I 4",
+"schoenflies": "C4^5",
+"hall": "I 4",
+"choice": ""
+},
+{
+"hall_number": 354,
+"number": 80,
+"short": "I4_1",
+"full": "I 4_1",
+"schoenflies": "C4^6",
+"hall": "I 4bw",
+"choice": ""
+},
+{
+"hall_number": 355,
+"number": 81,
+"short": "P-4",
+"full": "P -4",
+"schoenflies": "S4^1",
+"hall": "P -4",
+"choice": ""
+},
+{
+"hall_number": 356,
+"number": 82,
+"short": "I-4",
+"full": "I -4",
+"schoenflies": "S4^2",
+"hall": "I -4",
+"choice": ""
+},
+{
+"hall_number": 357,
+"number": 83,
+"short": "P4/m",
+"full": "P 4/m",
+"schoenflies": "C4h^1",
+"hall": "-P 4",
+"choice": ""
+},
+{
+"hall_number": 358,
+"number": 84,
+"short": "P4_2/m",
+"full": "P 4_2/m",
+"schoenflies": "C4h^2",
+"hall": "-P 4c",
+"choice": ""
+},
+{
+"hall_number": 359,
+"number": 85,
+"short": "P4/n",
+"full": "P 4/n",
+"schoenflies": "C4h^3",
+"hall": "P 4ab -1ab",
+"choice": "1"
+},
+{
+"hall_number": 360,
+"number": 85,
+"short": "P4/n",
+"full": "P 4/n",
+"schoenflies": "C4h^3",
+"hall": "-P 4a",
+"choice": "2"
+},
+{
+"hall_number": 361,
+"number": 86,
+"short": "P4_2/n",
+"full": "P 4_2/n",
+"schoenflies": "C4h^4",
+"hall": "P 4n -1n",
+"choice": "1"
+},
+{
+"hall_number": 362,
+"number": 86,
+"short": "P4_2/n",
+"full": "P 4_2/n",
+"schoenflies": "C4h^4",
+"hall": "-P 4bc",
+"choice": "2"
+},
+{
+"hall_number": 363,
+"number": 87,
+"short": "I4/m",
+"full": "I 4/m",
+"schoenflies": "C4h^5",
+"hall": "-I 4",
+"choice": ""
+},
+{
+"hall_number": 364,
+"number": 88,
+"short": "I4_1/a",
+"full": "I 4_1/a",
+"schoenflies": "C4h^6",
+"hall": "I 4bw -1bw",
+"choice": "1"
+},
+{
+"hall_number": 365,
+"number": 88,
+"short": "I4_1/a",
+"full": "I 4_1/a",
+"schoenflies": "C4h^6",
+"hall": "-I 4ad",
+"choice": "2"
+},
+{
+"hall_number": 366,
+"number": 89,
+"short": "P422",
+"full": "P 4 2 2",
+"schoenflies": "D4^1",
+"hall": "P 4 2",
+"choice": ""
+},
+{
+"hall_number": 367,
+"number": 90,
+"short": "P42_12",
+"full": "P 4 2_1 2",
+"schoenflies": "D4^2",
+"hall": "P 4ab 2ab",
+"choice": ""
+},
+{
+"hall_number": 368,
+"number": 91,
+"short": "P4_122",
+"full": "P 4_1 2 2",
+"schoenflies": "D4^3",
+"hall": "P 4w 2c",
+"choice": ""
+},
+{
+"hall_number": 369,
+"number": 92,
+"short": "P4_12_12",
+"full": "P 4_1 2_1 2",
+"schoenflies": "D4^4",
+"hall": "P 4abw 2nw",
+"choice": ""
+},
+{
+"hall_number": 370,
+"number": 93,
+"short": "P4_222",
+"full": "P 4_2 2 2",
+"schoenflies": "D4^5",
+"hall": "P 4c 2",
+"choice": ""
+},
+{
+"hall_number": 371,
+"number": 94,
+"short": "P4_22_12",
+"full": "P 4_2 2_1 2",
+"schoenflies": "D4^6",
+"hall": "P 4n 2n",
+"choice": ""
+},
+{
+"hall_number": 372,
+"number": 95,
+"short": "P4_322",
+"full": "P 4_3 2 2",
+"schoenflies": "D4^7",
+"hall": "P 4cw 2c",
+"choice": ""
+},
+{
+"hall_number": 373,
+"number": 96,
+"short": "P4_32_12",
+"full": "P 4_3 2_1 2",
+"schoenflies": "D4^8",
+"hall": "P 4nw 2abw",
+"choice": ""
+},
+{
+"hall_number": 374,
+"number": 97,
+"short": "I422",
+"full": "I 4 2 2",
+"schoenflies": "D4^9",
+"hall": "I 4 2",
+"choice": ""
+},
+{
+"hall_number": 375,
+"number": 98,
+"short": "I4_122",
+"full": "I 4_1 2 2",
+"schoenflies": "D4^10",
+"hall": "I 4bw 2bw",
+"choice": ""
+},
+{
+"hall_number": 376,
+"number": 99,
+"short": "P4mm",
+"full": "P 4 m m",
+"schoenflies": "C4v^1",
+"hall": "P 4 -2",
+"choice": ""
+},
+{
+"hall_number": 377,
+"number": 100,
+"short": "P4bm",
+"full": "P 4 b m",
+"schoenflies": "C4v^2",
+"hall": "P 4 -2ab",
+"choice": ""
+},
+{
+"hall_number": 378,
+"number": 101,
+"short": "P4_2cm",
+"full": "P 4_2 c m",
+"schoenflies": "C4v^3",
+"hall": "P 4c -2c",
+"choice": ""
+},
+{
+"hall_number": 379,
+"number": 102,
+"short": "P4_2nm",
+"full": "P 4_2 n m",
+"schoenflies": "C4v^4",
+"hall": "P 4n -2n",
+"choice": ""
+},
+{
+"hall_number": 380,
+"number": 103,
+"short": "P4cc",
+"full": "P 4 c c",
+"schoenflies": "C4v^5",
+"hall": "P 4 -2c",
+"choice": ""
+},
+{
+"hall_number": 381,
+"number": 104,
+"short": "P4nc",
+"full": "P 4 n c",
+"schoenflies": "C4v^6",
+"hall": "P 4 -2n",
+"choice": ""
+},
+{
+"hall_number": 382,
+"number": 105,
+"short": "P4_2mc",
+"full": "P 4_2 m c",
+"schoenflies": "C4v^7",
+"hall": "P 4c -2",
+"choice": ""
+},
+{
+"hall_number": 383,
+"number": 106,
+"short": "P4_2bc",
+"full": "P 4_2 b c",
+"schoenflies": "C4v^8",
+"hall": "P 4c -2ab",
+"choice": ""
+},
+{
+"hall_number": 384,
+"number": 107,
+"short": "I4mm",
+"full": "I 4 m m",
+"schoenflies": "C4v^9",
+"hall": "I 4 -2",
+"choice": ""
+},
+{
+"hall_number": 385,
+"number": 108,
+"short": "I4cm",
+"full": "I 4 c m",
+"schoenflies": "C4v^10",
+"hall": "I 4 -2c",
+"choice": ""
+},
+{
+"hall_number": 386,
+"number": 109,
+"short": "I4_1md",
+"full": "I 4_1 m d",
+"schoenflies": "C4v^11",
+"hall": "I 4bw -2",
+"choice": ""
+},
+{
+"hall_number": 387,
+"number": 110,
+"short": "I4_1cd",
+"full": "I 4_1 c d",
+"schoenflies": "C4v^12",
+"hall": "I 4bw -2c",
+"choice": ""
+},
+{
+"hall_number": 388,
+"number": 111,
+"short": "P-42m",
+"full": "P -4 2 m",
+"schoenflies": "D2d^1",
+"hall": "P -4 2",
+"choice": ""
+},
+{
+"hall_number": 389,
+"number": 112,
+"short": "P-42c",
+"full": "P -4 2 c",
+"schoenflies": "D2d^2",
+"hall": "P -4 2c",
+"choice": ""
+},
+{
+"hall_number": 390,
+"number": 113,
+"short": "P-42_1m",
+"full": "P -4 2_1 m",
+"schoenflies": "D2d^3",
+"hall": "P -4 2ab",
+"choice": ""
+},
+{
+"hall_number": 391,
+"number": 114,
+"short": "P-42_1c",
+"full": "P -4 2_1 c",
+"schoenflies": "D2d^4",
+"hall": "P -4 2n",
+"choice": ""
+},
+{
+"hall_number": 392,
+"number": 115,
+"short": "P-4m2",
+"full": "P -4 m 2",
+"schoenflies": "D2d^5",
+"hall": "P -4 -2",
+"choice": ""
+},
+{
+"hall_number": 393,
+"number": 116,
+"short": "P-4c2",
+"full": "P -4 c 2",
+"schoenflies": "D2d^6",
+"hall": "P -4 -2c",
+"choice": ""
+},
+{
+"hall_number": 394,
+"number": 117,
+"short": "P-4b2",
+"full": "P -4 b 2",
+"schoenflies": "D2d^7",
+"hall": "P -4 -2ab",
+"choice": ""
+},
+{
+"hall_number": 395,
+"number": 118,
+"short": "P-4n2",
+"full": "P -4 n 2",
+"schoenflies": "D2d^8",
+"hall": "P -4 -2n",
+"choice": ""
+},
+{
+"hall_number": 396,
+"number": 119,
+"short": "I-4m2",
+"full": "I -4 m 2",
+"schoenflies": "D2d^9",
+"hall": "I -4 -2",
+"choice": ""
+},
+{
+"hall_number": 397,
+"number": 120,
+"short": "I-4c2",
+"full": "I -4 c 2",
+"schoenflies": "D2d^10",
+"hall": "I -4 -2c",
+"choice": ""
+},
+{
+"hall_number": 398,
+"number": 121,
+"short": "I-42m",
+"full": "I -4 2 m",
+"schoenflies": "D2d^11",
+"hall": "I -4 2",
+"choice": ""
+},
+{
+"hall_number": 399,
+"number": 122,
+"short": "I-42d",
+"full": "I -4 2 d",
+"schoenflies": "D2d^12",
+"hall": "I -4 2bw",
+"choice": ""
+},
+{
+"hall_number": 400,
+"number": 123,
+"short": "P4/mmm",
+"full": "P 4/m 2/m 2/m",
+"schoenflies": "D4h^1",
+"hall": "-P 4 2",
+"choice": ""
+},
+{
+"hall_number": 401,
+"number": 124,
+"short": "P4/mcc",
+"full": "P 4/m 2/c 2/c",
+"schoenflies": "D4h^2",
+"hall": "-P 4 2c",
+"choice": ""
+},
+{
+"hall_number": 402,
+"number": 125,
+"short": "P4/nbm",
+"full": "P 4/n 2/b 2/m",
+"schoenflies": "D4h^3",
+"hall": "P 4 2 -1ab",
+"choice": "1"
+},
+{
+"hall_number": 403,
+"number": 125,
+"short": "P4/nbm",
+"full": "P 4/n 2/b 2/m",
+"schoenflies": "D4h^3",
+"hall": "-P 4a 2b",
+"choice": "2"
+},
+{
+"hall_number": 404,
+"number": 126,
+"short": "P4/nnc",
+"full": "P 4/n 2/n 2/c",
+"schoenflies": "D4h^4",
+"hall": "P 4 2 -1n",
+"choice": "1"
+},
+{
+"hall_number": 405,
+"number": 126,
+"short": "P4/nnc",
+"full": "P 4/n 2/n 2/c",
+"schoenflies": "D4h^4",
+"hall": "-P 4a 2bc",
+"choice": "2"
+},
+{
+"hall_number": 406,
+"number": 127,
+"short": "P4/mbm",
+"full": "P 4/m 2_1/b m",
+"schoenflies": "D4h^5",
+"hall": "-P 4 2ab",
+"choice": ""
+},
+{
+"hall_number": 407,
+"number": 128,
+"short": "P4/mnc",
+"full": "P 4/m 2_1/n c",
+"schoenflies": "D4h^6",
+"hall": "-P 4 2n",
+"choice": ""
+},
+{
+"hall_number": 408,
+"number": 129,
+"short": "P4/nmm",
+"full": "P 4/n 2_1/m m",
+"schoenflies": "D4h^7",
+"hall": "P 4ab 2ab -1ab",
+"choice": "1"
+},
+{
+"hall_number": 409,
+"number": 129,
+"short": "P4/nmm",
+"full": "P 4/n 2_1/m m",
+"schoenflies": "D4h^7",
+"hall": "-P 4a 2a",
+"choice": "2"
+},
+{
+"hall_number": 410,
+"number": 130,
+"short": "P4/ncc",
+"full": "P 4/n 2_1/c c",
+"schoenflies": "D4h^8",
+"hall": "P 4ab 2n -1ab",
+"choice": "1"
+},
+{
+"hall_number": 411,
+"number": 130,
+"short": "P4/ncc",
+"full": "P 4/n 2_1/c c",
+"schoenflies": "D4h^8",
+"hall": "-P 4a 2ac",
+"choice": "2"
+},
+{
+"hall_number": 412,
+"number": 131,
+"short": "P4_2/mmc",
+"full": "P 4_2/m 2/m 2/c",
+"schoenflies": "D4h^9",
+"hall": "-P 4c 2",
+"choice": ""
+},
+{
+"hall_number": 413,
+"number": 132,
+"short": "P4_2/mcm",
+"full": "P 4_2/m 2/c 2/m",
+"schoenflies": "D4h^10",
+"hall": "-P 4c 2c",
+"choice": ""
+},
+{
+"hall_number": 414,
+"number": 133,
+"short": "P4_2/nbc",
+"full": "P 4_2/n 2/b 2/c",
+"schoenflies": "D4h^11",
+"hall": "P 4n 2c -1n",
+"choice": "1"
+},
+{
+"hall_number": 415,
+"number": 133,
+"short": "P4_2/nbc",
+"full": "P 4_2/n 2/b 2/c",
+"schoenflies": "D4h^11",
+"hall": "-P 4ac 2b",
+"choice": "2"
+},
+{
+"hall_number": 416,
+"number": 134,
+"short": "P4_2/nnm",
+"full": "P 4_2/n 2/n 2/m",
+"schoenflies": "D4h^12",
+"hall": "P 4n 2 -1n",
+"choice": "1"
+},
+{
+"hall_number": 417,
+"number": 134,
+"short": "P4_2/nnm",
+"full": "P 4_2/n 2/n 2/m",
+"schoenflies": "D4h^12",
+"hall": "-P 4ac 2bc",
+"choice": "2"
+},
+{
+"hall_number": 418,
+"number": 135,
+"short": "P4_2/mbc",
+"full": "P 4_2/m 2_1/b 2/c",
+"schoenflies": "D4h^13",
+"hall": "-P 4c 2ab",
+"choice": ""
+},
+{
+"hall_number": 419,
+"number": 136,
+"short": "P4_2/mnm",
+"full": "P 4_2/m 2_1/n 2/m",
+"schoenflies": "D4h^14",
+"hall": "-P 4n 2n",
+"choice": ""
+},
+{
+"hall_number": 420,
+"number": 137,
+"short": "P4_2/nmc",
+"full": "P 4_2/n 2_1/m 2/c",
+"schoenflies": "D4h^15",
+"hall": "P 4n 2n -1n",
+"choice": "1"
+},
+{
+"hall_number": 421,
+"number": 137,
+"short": "P4_2/nmc",
+"full": "P 4_2/n 2_1/m 2/c",
+"schoenflies": "D4h^15",
+"hall": "-P 4ac 2a",
+"choice": "2"
+},
+{
+"hall_number": 422,
+"number": 138,
+"short": "P4_2/ncm",
+"full": "P 4_2/n 2_1/c 2/m",
+"schoenflies": "D4h^16",
+"hall": "P 4n 2ab -1n",
+"choice": "1"
+},
+{
+"hall_number": 423,
+"number": 138,
+"short": "P4_2/ncm",
+"full": "P 4_2/n 2_1/c 2/m",
+"schoenflies": "D4h^16",
+"hall": "-P 4ac 2ac",
+"choice": "2"
+},
+{
+"hall_number": 424,
+"number": 139,
+"short": "I4/mmm",
+"full": "I 4/m 2/m 2/m",
+"schoenflies": "D4h^17",
+"hall": "-I 4 2",
+"choice": ""
+},
+{
+"hall_number": 425,
+"number": 140,
+"short": "I4/mcm",
+"full": "I 4/m 2/c 2/m",
+"schoenflies": "D4h^18",
+"hall": "-I 4 2c",
+"choice": ""
+},
+{
+"hall_number": 426,
+"number": 141,
+"short": "I4_1/amd",
+"full": "I 4_1/a 2/m 2/d",
+"schoenflies": "D4h^19",
+"hall": "I 4bw 2bw -1bw",
+"choice": "1"
+},
+{
+"hall_number": 427,
+"number": 141,
+"short": "I4_1/amd",
+"full": "I 4_1/a 2/m 2/d",
+"schoenflies": "D4h^19",
+"hall": "-I 4bd 2",
+"choice": "2"
+},
+{
+"hall_number": 428,
+"number": 142,
+"short": "I4_1/acd",
+"full": "I 4_1/a 2/c 2/d",
+"schoenflies": "D4h^20",
+"hall": "I 4bw 2aw -1bw",
+"choice": "1"
+},
+{
+"hall_number": 429,
+"number": 142,
+"short": "I4_1/acd",
+"full": "I 4_1/a 2/c 2/d",
+"schoenflies": "D4h^20",
+"hall": "-I 4bd 2c",
+"choice": "2"
+},
+{
+"hall_number": 430,
+"number": 143,
+"short": "P3",
+"full": "P 3",
+"schoenflies": "C3^1",
+"hall": "P 3",
+"choice": ""
+},
+{
+"hall_number": 431,
+"number": 144,
+"short": "P3_1",
+"full": "P 3_1",
+"schoenflies": "C3^2",
+"hall": "P 31",
+"choice": ""
+},
+{
+"hall_number": 432,
+"number": 145,
+"short": "P3_2",
+"full": "P 3_2",
+"schoenflies": "C3^3",
+"hall": "P 32",
+"choice": ""
+},
+{
+"hall_number": 433,
+"number": 146,
+"short": "R3",
+"full": "R 3",
+"schoenflies": "C3^4",
+"hall": "R 3",
+"choice": "H"
+},
+{
+"hall_number": 434,
+"number": 146,
+"short": "R3",
+"full": "R 3",
+"schoenflies": "C3^4",
+"hall": "P 3*",
+"choice": "R"
+},
+{
+"hall_number": 435,
+"number": 147,
+"short": "P-3",
+"full": "P -3",
+"schoenflies": "C3i^1",
+"hall": "-P 3",
+"choice": ""
+},
+{
+"hall_number": 436,
+"number": 148,
+"short": "R-3",
+"full": "R -3",
+"schoenflies": "C3i^2",
+"hall": "-R 3",
+"choice": "H"
+},
+{
+"hall_number": 437,
+"number": 148,
+"short": "R-3",
+"full": "R -3",
+"schoenflies": "C3i^2",
+"hall": "-P 3*",
+"choice": "R"
+},
+{
+"hall_number": 438,
+"number": 149,
+"short": "P312",
+"full": "P 3 1 2",
+"schoenflies": "D3^1",
+"hall": "P 3 2",
+"choice": ""
+},
+{
+"hall_number": 439,
+"number": 150,
+"short": "P321",
+"full": "P 3 2 1",
+"schoenflies": "D3^2",
+"hall": "P 3 2\"",
+"choice": ""
+},
+{
+"hall_number": 440,
+"number": 151,
+"short": "P3_112",
+"full": "P 3_1 1 2",
+"schoenflies": "D3^3",
+"hall": "P 31 2 (0 0 4)",
+"choice": ""
+},
+{
+"hall_number": 441,
+"number": 152,
+"short": "P3_121",
+"full": "P 3_1 2 1",
+"schoenflies": "D3^4",
+"hall": "P 31 2\"",
+"choice": ""
+},
+{
+"hall_number": 442,
+"number": 153,
+"short": "P3_212",
+"full": "P 3_2 1 2",
+"schoenflies": "D3^5",
+"hall": "P 32 2 (0 0 2)",
+"choice": ""
+},
+{
+"hall_number": 443,
+"number": 154,
+"short": "P3_221",
+"full": "P 3_2 2 1",
+"schoenflies": "D3^6",
+"hall": "P 32 2\"",
+"choice": ""
+},
+{
+"hall_number": 444,
+"number": 155,
+"short": "R32",
+"full": "R 3 2",
+"schoenflies": "D3^7",
+"hall": "R 3 2\"",
+"choice": "H"
+},
+{
+"hall_number": 445,
+"number": 155,
+"short": "R32",
+"full": "R 3 2",
+"schoenflies": "D3^7",
+"hall": "P 3* 2",
+"choice": "R"
+},
+{
+"hall_number": 446,
+"number": 156,
+"short": "P3m1",
+"full": "P 3 m 1",
+"schoenflies": "C3v^1",
+"hall": "P 3 -2\"",
+"choice": ""
+},
+{
+"hall_number": 447,
+"number": 157,
+"short": "P31m",
+"full": "P 3 1 m",
+"schoenflies": "C3v^2",
+"hall": "P 3 -2",
+"choice": ""
+},
+{
+"hall_number": 448,
+"number": 158,
+"short": "P3c1",
+"full": "P 3 c 1",
+"schoenflies": "C3v^3",
+"hall": "P 3 -2\"c",
+"choice": ""
+},
+{
+"hall_number": 449,
+"number": 159,
+"short": "P31c",
+"full": "P 3 1 c",
+"schoenflies": "C3v^4",
+"hall": "P 3 -2c",
+"choice": ""
+},
+{
+"hall_number": 450,
+"number": 160,
+"short": "R3m",
+"full": "R 3 m",
+"schoenflies": "C3v^5",
+"hall": "R 3 -2\"",
+"choice": "H"
+},
+{
+"hall_number": 451,
+"number": 160,
+"short": "R3m",
+"full": "R 3 m",
+"schoenflies": "C3v^5",
+"hall": "P 3* -2",
+"choice": "R"
+},
+{
+"hall_number": 452,
+"number": 161,
+"short": "R3c",
+"full": "R 3 c",
+"schoenflies": "C3v^6",
+"hall": "R 3 -2\"c",
+"choice": "H"
+},
+{
+"hall_number": 453,
+"number": 161,
+"short": "R3c",
+"full": "R 3 c",
+"schoenflies": "C3v^6",
+"hall": "P 3* -2n",
+"choice": "R"
+},
+{
+"hall_number": 454,
+"number": 162,
+"short": "P-31m",
+"full": "P -3 1 2/m",
+"schoenflies": "D3d^1",
+"hall": "-P 3 2",
+"choice": ""
+},
+{
+"hall_number": 455,
+"number": 163,
+"short": "P-31c",
+"full": "P -3 1 2/c",
+"schoenflies": "D3d^2",
+"hall": "-P 3 2c",
+"choice": ""
+},
+{
+"hall_number": 456,
+"number": 164,
+"short": "P-3m1",
+"full": "P -3 2/m 1",
+"schoenflies": "D3d^3",
+"hall": "-P 3 2\"",
+"choice": ""
+},
+{
+"hall_number": 457,
+"number": 165,
+"short": "P-3c1",
+"full": "P -3 2/c 1",
+"schoenflies": "D3d^4",
+"hall": "-P 3 2\"c",
+"choice": ""
+},
+{
+"hall_number": 458,
+"number": 166,
+"short": "R-3m",
+"full": "R -3 2/m",
+"schoenflies": "D3d^5",
+"hall": "-R 3 2\"",
+"choice": "H"
+},
+{
+"hall_number": 459,
+"number": 166,
+"short": "R-3m",
+"full": "R -3 2/m",
+"schoenflies": "D3d^5",
+"hall": "-P 3* 2",
+"choice": "R"
+},
+{
+"hall_number": 460,
+"number": 167,
+"short": "R-3c",
+"full": "R -3 2/c",
+"schoenflies": "D3d^6",
+"hall": "-R 3 2\"c",
+"choice": "H"
+},
+{
+"hall_number": 461,
+"number": 167,
+"short": "R-3c",
+"full": "R -3 2/c",
+"schoenflies": "D3d^6",
+"hall": "-P 3* 2n",
+"choice": "R"
+},
+{
+"hall_number": 462,
+"number": 168,
+"short": "P6",
+"full": "P 6",
+"schoenflies": "C6^1",
+"hall": "P 6",
+"choice": ""
+},
+{
+"hall_number": 463,
+"number": 169,
+"short": "P6_1",
+"full": "P 6_1",
+"schoenflies": "C6^2",
+"hall": "P 61",
+"choice": ""
+},
+{
+"hall_number": 464,
+"number": 170,
+"short": "P6_5",
+"full": "P 6_5",
+"schoenflies": "C6^3",
+"hall": "P 65",
+"choice": ""
+},
+{
+"hall_number": 465,
+"number": 171,
+"short": "P6_2",
+"full": "P 6_2",
+"schoenflies": "C6^4",
+"hall": "P 62",
+"choice": ""
+},
+{
+"hall_number": 466,
+"number": 172,
+"short": "P6_4",
+"full": "P 6_4",
+"schoenflies": "C6^5",
+"hall": "P 64",
+"choice": ""
+},
+{
+"hall_number": 467,
+"number": 173,
+"short": "P6_3",
+"full": "P 6_3",
+"schoenflies": "C6^6",
+"hall": "P 6c",
+"choice": ""
+},
+{
+"hall_number": 468,
+"number": 174,
+"short": "P-6",
+"full": "P -6",
+"schoenflies": "C3h^1",
+"hall": "P -6",
+"choice": ""
+},
+{
+"hall_number": 469,
+"number": 175,
+"short": "P6/m",
+"full": "P 6/m",
+"schoenflies": "C6h^1",
+"hall": "-P 6",
+"choice": ""
+},
+{
+"hall_number": 470,
+"number": 176,
+"short": "P6_3/m",
+"full": "P 6_3/m",
+"schoenflies": "C6h^2",
+"hall": "-P 6c",
+"choice": ""
+},
+{
+"hall_number": 471,
+"number": 177,
+"short": "P622",
+"full": "P 6 2 2",
+"schoenflies": "D6^1",
+"hall": "P 6 2",
+"choice": ""
+},
+{
+"hall_number": 472,
+"number": 178,
+"short": "P6_122",
+"full": "P 6_1 2 2",
+"schoenflies": "D6^2",
+"hall": "P 61 2 (0 0 5)",
+"choice": ""
+},
+{
+"hall_number": 473,
+"number": 179,
+"short": "P6_522",
+"full": "P 6_5 2 2",
+"schoenflies": "D6^3",
+"hall": "P 65 2 (0 0 1)",
+"choice": ""
+},
+{
+"hall_number": 474,
+"number": 180,
+"short": "P6_222",
+"full": "P 6_2 2 2",
+"schoenflies": "D6^4",
+"hall": "P 62 2 (0 0 4)",
+"choice": ""
+},
+{
+"hall_number": 475,
+"number": 181,
+"short": "P6_422",
+"full": "P 6_4 2 2",
+"schoenflies": "D6^5",
+"hall": "P 64 2 (0 0 2)",
+"choice": ""
+},
+{
+"hall_number": 476,
+"number": 182,
+"short": "P6_322",
+"full": "P 6_3 2 2",
+"schoenflies": "D6^6",
+"hall": "P 6c 2c",
+"choice": ""
+},
+{
+"hall_number": 477,
+"number": 183,
+"short": "P6mm",
+"full": "P 6 m m",
+"schoenflies": "C6v^1",
+"hall": "P 6 -2",
+"choice": ""
+},
+{
+"hall_number": 478,
+"number": 184,
+"short": "P6cc",
+"full": "P 6 c c",
+"schoenflies": "C6v^2",
+"hall": "P 6 -2c",
+"choice": ""
+},
+{
+"hall_number": 479,
+"number": 185,
+"short": "P6_3cm",
+"full": "P 6_3 c m",
+"schoenflies": "C6v^3",
+"hall": "P 6c -2",
+"choice": ""
+},
+{
+"hall_number": 480,
+"number": 186,
+"short": "P6_3mc",
+"full": "P 6_3 m c",
+"schoenflies": "C6v^4",
+"hall": "P 6c -2c",
+"choice": ""
+},
+{
+"hall_number": 481,
+"number": 187,
+"short": "P-6m2",
+"full": "P -6 m 2",
+"schoenflies": "D3h^1",
+"hall": "P -6 2",
+"choice": ""
+},
+{
+"hall_number": 482,
+"number": 188,
+"short": "P-6c2",
+"full": "P -6 c 2",
+"schoenflies": "D3h^2",
+"hall": "P -6c 2",
+"choice": ""
+},
+{
+"hall_number": 483,
+"number": 189,
+"short": "P-62m",
+"full": "P -6 2 m",
+"schoenflies": "D3h^3",
+"hall": "P -6 -2",
+"choice": ""
+},
+{
+"hall_number": 484,
+"number": 190,
+"short": "P-62c",
+"full": "P -6 2 c",
+"schoenflies": "D3h^4",
+"hall": "P -6c -2c",
+"choice": ""
+},
+{
+"hall_number": 485,
+"number": 191,
+"short": "P6/mmm",
+"full": "P 6/m 2/m 2/m",
+"schoenflies": "D6h^1",
+"hall": "-P 6 2",
+"choice": ""
+},
+{
+"hall_number": 486,
+"number": 192,
+"short": "P6/mcc",
+"full": "P 6/m 2/c 2/c",
+"schoenflies": "D6h^2",
+"hall": "-P 6 2c",
+"choice": ""
+},
+{
+"hall_number": 487,
+"number": 193,
+"short": "P6_3/mcm",
+"full": "P 6_3/m 2/c 2/m",
+"schoenflies": "D6h^3",
+"hall": "-P 6c 2",
+"choice": ""
+},
+{
+"hall_number": 488,
+"number": 194,
+"short": "P6_3/mmc",
+"full": "P 6_3/m 2/m 2/c",
+"schoenflies": "D6h^4",
+"hall": "-P 6c 2c",
+"choice": ""
+},
+{
+"hall_number": 489,
+"number": 195,
+"short": "P23",
+"full": "P 2 3",
+"schoenflies": "T^1",
+"hall": "P 2 2 3",
+"choice": ""
+},
+{
+"hall_number": 490,
+"number": 196,
+"short": "F23",
+"full": "F 2 3",
+"schoenflies": "T^2",
+"hall": "F 2 2 3",
+"choice": ""
+},
+{
+"hall_number": 491,
+"number": 197,
+"short": "I23",
+"full": "I 2 3",
+"schoenflies": "T^3",
+"hall": "I 2 2 3",
+"choice": ""
+},
+{
+"hall_number": 492,
+"number": 198,
+"short": "P2_13",
+"full": "P 2_1 3",
+"schoenflies": "T^4",
+"hall": "P 2ac 2ab 3",
+"choice": ""
+},
+{
+"hall_number": 493,
+"number": 199,
+"short": "I2_13",
+"full": "I 2_1 3",
+"schoenflies": "T^5",
+"hall": "I 2b 2c 3",
+"choice": ""
+},
+{
+"hall_number": 494,
+"number": 200,
+"short": "Pm-3",
+"full": "P 2/m -3",
+"schoenflies": "Th^1",
+"hall": "-P 2 2 3",
+"choice": ""
+},
+{
+"hall_number": 495,
+"number": 201,
+"short": "Pn-3",
+"full": "P 2/n -3",
+"schoenflies": "Th^2",
+"hall": "P 2 2 3 -1n",
+"choice": "1"
+},
+{
+"hall_number": 496,
+"number": 201,
+"short": "Pn-3",
+"full": "P 2/n -3",
+"schoenflies": "Th^2",
+"hall": "-P 2ab 2bc 3",
+"choice": "2"
+},
+{
+"hall_number": 497,
+"number": 202,
+"short": "Fm-3",
+"full": "F 2/m -3",
+"schoenflies": "Th^3",
+"hall": "-F 2 2 3",
+"choice": ""
+},
+{
+"hall_number": 498,
+"number": 203,
+"short": "Fd-3",
+"full": "F 2/d -3",
+"schoenflies": "Th^4",
+"hall": "F 2 2 3 -1d",
+"choice": "1"
+},
+{
+"hall_number": 499,
+"number": 203,
+"short": "Fd-3",
+"full": "F 2/d -3",
+"schoenflies": "Th^4",
+"hall": "-F 2uv 2vw 3",
+"choice": "2"
+},
+{
+"hall_number": 500,
+"number": 204,
+"short": "Im-3",
+"full": "I 2/m -3",
+"schoenflies": "Th^5",
+"hall": "-I 2 2 3",
+"choice": ""
+},
+{
+"hall_number": 501,
+"number": 205,
+"short": "Pa-3",
+"full": "P 2_1/a -3",
+"schoenflies": "Th^6",
+"hall": "-P 2ac 2ab 3",
+"choice": ""
+},
+{
+"hall_number": 502,
+"number": 206,
+"short": "Ia-3",
+"full": "I 2_1/a -3",
+"schoenflies": "Th^7",
+"hall": "-I 2b 2c 3",
+"choice": ""
+},
+{
+"hall_number": 503,
+"number": 207,
+"short": "P432",
+"full": "P 4 3 2",
+"schoenflies": "O^1",
+"hall": "P 4 2 3",
+"choice": ""
+},
+{
+"hall_number": 504,
+"number": 208,
+"short": "P4_232",
+"full": "P 4_2 3 2",
+"schoenflies": "O^2",
+"hall": "P 4n 2 3",
+"choice": ""
+},
+{
+"hall_number": 505,
+"number": 209,
+"short": "F432",
+"full": "F 4 3 2",
+"schoenflies": "O^3",
+"hall": "F 4 2 3",
+"choice": ""
+},
+{
+"hall_number": 506,
+"number": 210,
+"short": "F4_132",
+"full": "F 4_1 3 2",
+"schoenflies": "O^4",
+"hall": "F 4d 2 3",
+"choice": ""
+},
+{
+"hall_number": 507,
+"number": 211,
+"short": "I432",
+"full": "I 4 3 2",
+"schoenflies": "O^5",
+"hall": "I 4 2 3",
+"choice": ""
+},
+{
+"hall_number": 508,
+"number": 212,
+"short": "P4_332",
+"full": "P 4_3 3 2",
+"schoenflies": "O^6",
+"hall": "P 4acd 2ab 3",
+"choice": ""
+},
+{
+"hall_number": 509,
+"number": 213,
+"short": "P4_132",
+"full": "P 4_1 3 2",
+"schoenflies": "O^7",
+"hall": "P 4bd 2ab 3",
+"choice": ""
+},
+{
+"hall_number": 510,
+"number": 214,
+"short": "I4_132",
+"full": "I 4_1 3 2",
+"schoenflies": "O^8",
+"hall": "I 4bd 2c 3",
+"choice": ""
+},
+{
+"hall_number": 511,
+"number": 215,
+"short": "P-43m",
+"full": "P -4 3 m",
+"schoenflies": "Td^1",
+"hall": "P -4 2 3",
+"choice": ""
+},
+{
+"hall_number": 512,
+"number": 216,
+"short": "F-43m",
+"full": "F -4 3 m",
+"schoenflies": "Td^2",
+"hall": "F -4 2 3",
+"choice": ""
+},
+{
+"hall_number": 513,
+"number": 217,
+"short": "I-43m",
+"full": "I -4 3 m",
+"schoenflies": "Td^3",
+"hall": "I -4 2 3",
+"choice": ""
+},
+{
+"hall_number": 514,
+"number": 218,
+"short": "P-43n",
+"full": "P -4 3 n",
+"schoenflies": "Td^4",
+"hall": "P -4n 2 3",
+"choice": ""
+},
+{
+"hall_number": 515,
+"number": 219,
+"short": "F-43c",
+"full": "F -4 3 c",
+"schoenflies": "Td^5",
+"hall": "F -4a 2 3",
+"choice": ""
+},
+{
+"hall_number": 516,
+"number": 220,
+"short": "I-43d",
+"full": "I -4 3 d",
+"schoenflies": "Td^6",
+"hall": "I -4bd 2c 3",
+"choice": ""
+},
+{
+"hall_number": 517,
+"number": 221,
+"short": "Pm-3m",
+"full": "P 4/m -3 2/m",
+"schoenflies": "Oh^1",
+"hall": "-P 4 2 3",
+"choice": ""
+},
+{
+"hall_number": 518,
+"number": 222,
+"short": "Pn-3n",
+"full": "P 4/n -3 2/n",
+"schoenflies": "Oh^2",
+"hall": "P 4 2 3 -1n",
+"choice": "1"
+},
+{
+"hall_number": 519,
+"number": 222,
+"short": "Pn-3n",
+"full": "P 4/n -3 2/n",
+"schoenflies": "Oh^2",
+"hall": "-P 4a 2bc 3",
+"choice": "2"
+},
+{
+"hall_number": 520,
+"number": 223,
+"short": "Pm-3n",
+"full": "P 4_2/m -3 2/n",
+"schoenflies": "Oh^3",
+"hall": "-P 4n 2 3",
+"choice": ""
+},
+{
+"hall_number": 521,
+"number": 224,
+"short": "Pn-3m",
+"full": "P 4_2/n -3 2/m",
+"schoenflies": "Oh^4",
+"hall": "P 4n 2 3 -1n",
+"choice": "1"
+},
+{
+"hall_number": 522,
+"number": 224,
+"short": "Pn-3m",
+"full": "P 4_2/n -3 2/m",
+"schoenflies": "Oh^4",
+"hall": "-P 4bc 2bc 3",
+"choice": "2"
+},
+{
+"hall_number": 523,
+"number": 225,
+"short": "Fm-3m",
+"full": "F 4/m -3 2/m",
+"schoenflies": "Oh^5",
+"hall": "-F 4 2 3",
+"choice": ""
+},
+{
+"hall_number": 524,
+"number": 226,
+"short": "Fm-3c",
+"full": "F 4/m -3 2/c",
+"schoenflies": "Oh^6",
+"hall": "-F 4a 2 3",
+"choice": ""
+},
+{
+"hall_number": 525,
+"number": 227,
+"short": "Fd-3m",
+"full": "F 4_1/d -3 2/m",
+"schoenflies": "Oh^7",
+"hall": "F 4d 2 3 -1d",
+"choice": "1"
+},
+{
+"hall_number": 526,
+"number": 227,
+"short": "Fd-3m",
+"full": "F 4_1/d -3 2/m",
+"schoenflies": "Oh^7",
+"hall": "-F 4vw 2vw 3",
+"choice": "2"
+},
+{
+"hall_number": 527,
+"number": 228,
+"short": "Fd-3c",
+"full": "F 4_1/d -3 2/c",
+"schoenflies": "Oh^8",
+"hall": "F 4d 2 3 -1ad",
+"choice": "1"
+},
+{
+"hall_number": 528,
+"number": 228,
+"short": "Fd-3c",
+"full": "F 4_1/d -3 2/c",
+"schoenflies": "Oh^8",
+"hall": "-F 4ud 2vw 3",
+"choice": "2"
+},
+{
+"hall_number": 529,
+"number": 229,
+"short": "Im-3m",
+"full": "I 4/m -3 2/m",
+"schoenflies": "Oh^9",
+"hall": "-I 4 2 3",
+"choice": ""
+},
+{
+"hall_number": 530,
+"number": 230,
+"short": "Ia-3d",
+"full": "I 4_1/a -3 2/d",
+"schoenflies": "Oh^10",
+"hall": "-I 4bd 2c 3",
+"choice": ""
+}
+]
+}

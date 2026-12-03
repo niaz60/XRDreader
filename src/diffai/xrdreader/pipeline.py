@@ -237,7 +237,7 @@ def _log_agent_config(
 
 # Which credential each provider reads. A provider missing from this map is
 # left alone: the stage that uses it raises its own error, and refusing to
-# start on a provider we do not recognise would be worse than running.
+# start on a provider we do not recognize would be worse than running.
 _PROVIDER_KEY_ENV = {
     "gpt": "OPENAI_API_KEY",
     "grok": "XAI_API_KEY",

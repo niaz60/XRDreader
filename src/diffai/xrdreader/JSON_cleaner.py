@@ -9,6 +9,7 @@ single main material, and keeps only the fields downstream needs. Reads each
 import json
 from pathlib import Path
 
+from diffai.xrdreader.condition_fields import coerce
 from diffai.xrdreader.config import PHASE1_DIR
 from diffai.xrdreader.utils import make_safe_stem
 
@@ -134,7 +135,8 @@ def clean_global(phase2):
         if new_field not in block:
             val = regex_cand.get(new_field)
             if val not in (None, "", [], {}):
-                block[new_field] = val
+                # format v2: a regex value has no quote of its own
+                block[new_field] = coerce(new_field, val)
     return block
 
 

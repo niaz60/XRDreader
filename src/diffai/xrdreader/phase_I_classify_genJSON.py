@@ -31,6 +31,7 @@ import pdfplumber
 from openai import OpenAI
 from PIL import Image, ImageDraw
 
+from diffai.xrdreader.pdf_scripts import fitz_blocks, fitz_text
 from diffai.xrdreader.utils import make_safe_stem
 
 logging.getLogger("pdfminer").setLevel(logging.ERROR)
@@ -1492,7 +1493,7 @@ class Phase1AgentToolbox:
         if idx < 0 or idx >= self.n_pages:
             return ""
         try:
-            txt = self.doc.load_page(idx).get_text("text") or ""
+            txt = fitz_text(self.doc.load_page(idx)) or ""
         except Exception:
             txt = ""
         self._page_text_cache[page_1indexed] = txt
@@ -1535,7 +1536,7 @@ class Phase1AgentToolbox:
             return f"(error: page {target_page} out of range)"
         try:
             fitz_page = self.doc.load_page(target_page - 1)
-            blocks = fitz_page.get_text("blocks") or []
+            blocks = fitz_blocks(fitz_page) or []
         except Exception as e:
             return f"(error: {e})"
 
@@ -1930,10 +1931,11 @@ def run_phase1_agent(
 
     trace = []
     final = None
+    stop_reason = "out_of_steps"  # changed below if the loop ends another way
 
     for step in range(PHASE1_AGENT_MAX_STEPS):
         _t0 = time.time()
-        tool_calls, _ = caller.call(PHASE1_AGENT_TOOLS)
+        tool_calls, reply_text = caller.call(PHASE1_AGENT_TOOLS)
         elapsed = time.time() - _t0
 
         from diffai.xrdreader.usage_tracker import get_tracker
@@ -1949,8 +1951,19 @@ def run_phase1_agent(
 
         if not tool_calls:
             print(
-                f"{log_prefix}[agent] step {step+1}: no tool calls; stopping."
+                f"{log_prefix}[agent] step {step+1}: text reply instead "
+                "of a tool call; stopping."
             )
+            # keep what the agent wrote, so the trace shows it
+            trace.append(
+                {
+                    "step": step + 1,
+                    "tool": "_text_reply",
+                    "args": {},
+                    "observation": (reply_text or "")[:2000],
+                }
+            )
+            stop_reason = "text_reply"
             break
 
         stop_loop = False
@@ -1986,16 +1999,73 @@ def run_phase1_agent(
         if stop_loop:
             break
 
+    if final is None:
+        # The agent ended without finalize (text reply or out of steps).
+        # Ask once more in the same conversation, with finalize as the ONLY
+        # tool and forced, so it writes down what it already found.
+        print(
+            f"{log_prefix}[agent] no finalize ({stop_reason}); "
+            "asking once more with finalize forced."
+        )
+        finalize_only = [
+            t for t in PHASE1_AGENT_TOOLS if t.get("name") == "finalize"
+        ]
+        caller.add_user_message(
+            "Stop gathering evidence. Call the finalize tool now with your "
+            "decision for this candidate region. Do not answer in text."
+        )
+        try:
+            _t0 = time.time()
+            tool_calls, reply_text = caller.call(
+                finalize_only, force_tool="finalize"
+            )
+            elapsed = time.time() - _t0
+            from diffai.xrdreader.usage_tracker import get_tracker
+
+            usage = caller.get_last_call_usage()
+            get_tracker().log_call(
+                phase="phase1_agent",
+                model=model,
+                input_tokens=usage["input_tokens"],
+                output_tokens=usage["output_tokens"],
+                wall_seconds=elapsed,
+            )
+        except Exception as e:
+            print(f"{log_prefix}[agent] finalize retry failed: {repr(e)}")
+            tool_calls, reply_text = [], ""
+        for tc in tool_calls:
+            if tc["name"] == "finalize":
+                final = _parse_finalize_args(tc["arguments"])
+                trace.append(
+                    {
+                        "step": len(trace) + 1,
+                        "tool": "finalize",
+                        "args": final,
+                        "observation": f"(finalize retry after {stop_reason})",
+                    }
+                )
+                break
+        if final is None and reply_text:
+            trace.append(
+                {
+                    "step": len(trace) + 1,
+                    "tool": "_text_reply",
+                    "args": {},
+                    "observation": reply_text[:2000],
+                }
+            )
+
     steps_used = len(trace)
     if final is None:
         print(
-            f"{log_prefix}[agent] budget exhausted after {steps_used} steps."
+            f"{log_prefix}[agent] no decision for this candidate "
+            f"(reason: {stop_reason}, {steps_used} trace entries)."
         )
         final = {
             "matched_fig_num": None,
             "matched_caption_text": "",
             "confidence_match": 0.0,
-            "reason_match": f"Budget exhausted after {steps_used} steps.",
+            "reason_match": f"No finalize (reason: {stop_reason}).",
             "is_xrd": False,
             "confidence_xrd": 0.0,
             "xrd_data_type": "unclear",

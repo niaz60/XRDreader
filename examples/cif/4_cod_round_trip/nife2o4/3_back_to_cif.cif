@@ -1,0 +1,279 @@
+#\#CIF_1.1
+
+data_Page_292_from_the_b8b68d
+
+# Written by XRDreader from the text of a published paper.
+# Values are as reported by the authors (not refined by XRDreader).
+# ---- publication (standard CIF) ---------------------------------
+loop_
+ _audit_conform.dict_name
+ _audit_conform.dict_version
+ cif_core.dic  3.3.0
+ cif_core_multiblock.dic  1.1.0
+ cif_pd.dic  2.5.0
+ cif_xrdreader.dic  0.3.0
+_audit.block_code                        Page_292_from_the_b8b68d
+_audit.creation_method                   'XRDreader: text extraction from the published paper'
+_publ_section.title                      'Page 292 from the second edition of Structure of Crystals by Wyckoff R W G. Published by The Chemical Catalog Company, INC, New York in 1931 & http://jcrystal.com/steffenweber/gallery/StructureTypes/st4.html'
+
+data_Page_292_from_the_b8b68d_doc
+
+_pd_diffractogram.id                     Page_292_from_the_b8b68d_doc
+_pd_diffractogram.diffrn_id              Page_292_from_the_b8b68d_doc_D
+_diffrn.id                               Page_292_from_the_b8b68d_doc_D
+
+data_Page_292_from_the_b8b68d_doc_P0
+
+_pd_phase.id                             Page_292_from_the_b8b68d_doc_P0
+_structure.id                            Page_292_from_the_b8b68d_doc_P0
+_structure.phase_id                      Page_292_from_the_b8b68d_doc_P0
+_structure.diffrn_id                     Page_292_from_the_b8b68d_doc_D
+# ---- phase (standard CIF) ----------------------------------------------
+# single, unnamed phase
+_chemical_formula.sum                    'Fe2 Ni O4'
+# reported as: 8.34 \%A
+_cell.length_a                           8.34
+# reported as: 8.34 \%A
+_cell.length_b                           8.34
+# reported as: 8.34 \%A
+_cell.length_c                           8.34
+# reported as: 90 \%
+_cell.angle_alpha                        90
+# reported as: 90 \%
+_cell.angle_beta                         90
+# reported as: 90 \%
+_cell.angle_gamma                        90
+# reported as: 580.094 \%A^3^
+_cell.volume                             580.094
+_space_group.crystal_system              cubic
+_space_group.IT_number                   227
+_space_group.name_H-M_alt                'F d -3 m :2'
+loop_
+ _database_related.id
+ _database_related.database_id
+ _database_related.entry_code
+ # COD 5910064
+ 1  COD  5910064
+loop_
+ _space_group_symop.id
+ _space_group_symop.operation_xyz
+ 1  x,y,z
+ 2  x+1/4,-z,y+1/4
+ 3  x+1/4,z+1/4,-y
+ 4  z+1/4,y+1/4,-x
+ 5  -z,y+1/4,x+1/4
+ 6  -y,x+1/4,z+1/4
+ 7  y+1/4,-x,z+1/4
+ 8  z,x,y
+ 9  y,z,x
+ 10  -y+1/4,-z+1/4,x
+ 11  z,-x+1/4,-y+1/4
+ 12  -y+1/4,z,-x+1/4
+ 13  -z+1/4,-x+1/4,y
+ 14  -z+1/4,x,-y+1/4
+ 15  y,-z+1/4,-x+1/4
+ 16  x,-y+1/4,-z+1/4
+ 17  -x+1/4,y,-z+1/4
+ 18  -x+1/4,-y+1/4,z
+ 19  y+1/4,x+1/4,-z
+ 20  -y,-x,-z
+ 21  z+1/4,-y,x+1/4
+ 22  -z,-y,-x
+ 23  -x,z+1/4,y+1/4
+ 24  -x,-z,-y
+ 25  -x,-y,-z
+ 26  -x+3/4,z,-y+3/4
+ 27  -x+3/4,-z+3/4,y
+ 28  -z+3/4,-y+3/4,x
+ 29  z,-y+3/4,-x+3/4
+ 30  y,-x+3/4,-z+3/4
+ 31  -y+3/4,x,-z+3/4
+ 32  -z,-x,-y
+ 33  -y,-z,-x
+ 34  y+3/4,z+3/4,-x
+ 35  -z,x+3/4,y+3/4
+ 36  y+3/4,-z,x+3/4
+ 37  z+3/4,x+3/4,-y
+ 38  z+3/4,-x,y+3/4
+ 39  -y,z+3/4,x+3/4
+ 40  -x,y+3/4,z+3/4
+ 41  x+3/4,-y,z+3/4
+ 42  x+3/4,y+3/4,-z
+ 43  -y+3/4,-x+3/4,z
+ 44  y,x,z
+ 45  -z+3/4,y,-x+3/4
+ 46  z,y,x
+ 47  x,-z+3/4,-y+3/4
+ 48  x,z,y
+ 49  x,y+1/2,z+1/2
+ 50  x+1/4,-z+1/2,y+3/4
+ 51  x+1/4,z+3/4,-y+1/2
+ 52  z+1/4,y+3/4,-x+1/2
+ 53  -z,y+3/4,x+3/4
+ 54  -y,x+3/4,z+3/4
+ 55  y+1/4,-x+1/2,z+3/4
+ 56  z,x+1/2,y+1/2
+ 57  y,z+1/2,x+1/2
+ 58  -y+1/4,-z+3/4,x+1/2
+ 59  z,-x+3/4,-y+3/4
+ 60  -y+1/4,z+1/2,-x+3/4
+ 61  -z+1/4,-x+3/4,y+1/2
+ 62  -z+1/4,x+1/2,-y+3/4
+ 63  y,-z+3/4,-x+3/4
+ 64  x,-y+3/4,-z+3/4
+ 65  -x+1/4,y+1/2,-z+3/4
+ 66  -x+1/4,-y+3/4,z+1/2
+ 67  y+1/4,x+3/4,-z+1/2
+ 68  -y,-x+1/2,-z+1/2
+ 69  z+1/4,-y+1/2,x+3/4
+ 70  -z,-y+1/2,-x+1/2
+ 71  -x,z+3/4,y+3/4
+ 72  -x,-z+1/2,-y+1/2
+ 73  -x,-y+1/2,-z+1/2
+ 74  -x+3/4,z+1/2,-y+1/4
+ 75  -x+3/4,-z+1/4,y+1/2
+ 76  -z+3/4,-y+1/4,x+1/2
+ 77  z,-y+1/4,-x+1/4
+ 78  y,-x+1/4,-z+1/4
+ 79  -y+3/4,x+1/2,-z+1/4
+ 80  -z,-x+1/2,-y+1/2
+ 81  -y,-z+1/2,-x+1/2
+ 82  y+3/4,z+1/4,-x+1/2
+ 83  -z,x+1/4,y+1/4
+ 84  y+3/4,-z+1/2,x+1/4
+ 85  z+3/4,x+1/4,-y+1/2
+ 86  z+3/4,-x+1/2,y+1/4
+ 87  -y,z+1/4,x+1/4
+ 88  -x,y+1/4,z+1/4
+ 89  x+3/4,-y+1/2,z+1/4
+ 90  x+3/4,y+1/4,-z+1/2
+ 91  -y+3/4,-x+1/4,z+1/2
+ 92  y,x+1/2,z+1/2
+ 93  -z+3/4,y+1/2,-x+1/4
+ 94  z,y+1/2,x+1/2
+ 95  x,-z+1/4,-y+1/4
+ 96  x,z+1/2,y+1/2
+ 97  x+1/2,y,z+1/2
+ 98  x+3/4,-z,y+3/4
+ 99  x+3/4,z+1/4,-y+1/2
+ 100  z+3/4,y+1/4,-x+1/2
+ 101  -z+1/2,y+1/4,x+3/4
+ 102  -y+1/2,x+1/4,z+3/4
+ 103  y+3/4,-x,z+3/4
+ 104  z+1/2,x,y+1/2
+ 105  y+1/2,z,x+1/2
+ 106  -y+3/4,-z+1/4,x+1/2
+ 107  z+1/2,-x+1/4,-y+3/4
+ 108  -y+3/4,z,-x+3/4
+ 109  -z+3/4,-x+1/4,y+1/2
+ 110  -z+3/4,x,-y+3/4
+ 111  y+1/2,-z+1/4,-x+3/4
+ 112  x+1/2,-y+1/4,-z+3/4
+ 113  -x+3/4,y,-z+3/4
+ 114  -x+3/4,-y+1/4,z+1/2
+ 115  y+3/4,x+1/4,-z+1/2
+ 116  -y+1/2,-x,-z+1/2
+ 117  z+3/4,-y,x+3/4
+ 118  -z+1/2,-y,-x+1/2
+ 119  -x+1/2,z+1/4,y+3/4
+ 120  -x+1/2,-z,-y+1/2
+ 121  -x+1/2,-y,-z+1/2
+ 122  -x+1/4,z,-y+1/4
+ 123  -x+1/4,-z+3/4,y+1/2
+ 124  -z+1/4,-y+3/4,x+1/2
+ 125  z+1/2,-y+3/4,-x+1/4
+ 126  y+1/2,-x+3/4,-z+1/4
+ 127  -y+1/4,x,-z+1/4
+ 128  -z+1/2,-x,-y+1/2
+ 129  -y+1/2,-z,-x+1/2
+ 130  y+1/4,z+3/4,-x+1/2
+ 131  -z+1/2,x+3/4,y+1/4
+ 132  y+1/4,-z,x+1/4
+ 133  z+1/4,x+3/4,-y+1/2
+ 134  z+1/4,-x,y+1/4
+ 135  -y+1/2,z+3/4,x+1/4
+ 136  -x+1/2,y+3/4,z+1/4
+ 137  x+1/4,-y,z+1/4
+ 138  x+1/4,y+3/4,-z+1/2
+ 139  -y+1/4,-x+3/4,z+1/2
+ 140  y+1/2,x,z+1/2
+ 141  -z+1/4,y,-x+1/4
+ 142  z+1/2,y,x+1/2
+ 143  x+1/2,-z+3/4,-y+1/4
+ 144  x+1/2,z,y+1/2
+ 145  x+1/2,y+1/2,z
+ 146  x+3/4,-z+1/2,y+1/4
+ 147  x+3/4,z+3/4,-y
+ 148  z+3/4,y+3/4,-x
+ 149  -z+1/2,y+3/4,x+1/4
+ 150  -y+1/2,x+3/4,z+1/4
+ 151  y+3/4,-x+1/2,z+1/4
+ 152  z+1/2,x+1/2,y
+ 153  y+1/2,z+1/2,x
+ 154  -y+3/4,-z+3/4,x
+ 155  z+1/2,-x+3/4,-y+1/4
+ 156  -y+3/4,z+1/2,-x+1/4
+ 157  -z+3/4,-x+3/4,y
+ 158  -z+3/4,x+1/2,-y+1/4
+ 159  y+1/2,-z+3/4,-x+1/4
+ 160  x+1/2,-y+3/4,-z+1/4
+ 161  -x+3/4,y+1/2,-z+1/4
+ 162  -x+3/4,-y+3/4,z
+ 163  y+3/4,x+3/4,-z
+ 164  -y+1/2,-x+1/2,-z
+ 165  z+3/4,-y+1/2,x+1/4
+ 166  -z+1/2,-y+1/2,-x
+ 167  -x+1/2,z+3/4,y+1/4
+ 168  -x+1/2,-z+1/2,-y
+ 169  -x+1/2,-y+1/2,-z
+ 170  -x+1/4,z+1/2,-y+3/4
+ 171  -x+1/4,-z+1/4,y
+ 172  -z+1/4,-y+1/4,x
+ 173  z+1/2,-y+1/4,-x+3/4
+ 174  y+1/2,-x+1/4,-z+3/4
+ 175  -y+1/4,x+1/2,-z+3/4
+ 176  -z+1/2,-x+1/2,-y
+ 177  -y+1/2,-z+1/2,-x
+ 178  y+1/4,z+1/4,-x
+ 179  -z+1/2,x+1/4,y+3/4
+ 180  y+1/4,-z+1/2,x+3/4
+ 181  z+1/4,x+1/4,-y
+ 182  z+1/4,-x+1/2,y+3/4
+ 183  -y+1/2,z+1/4,x+3/4
+ 184  -x+1/2,y+1/4,z+3/4
+ 185  x+1/4,-y+1/2,z+3/4
+ 186  x+1/4,y+1/4,-z
+ 187  -y+1/4,-x+1/4,z
+ 188  y+1/2,x+1/2,z
+ 189  -z+1/4,y+1/2,-x+3/4
+ 190  z+1/2,y+1/2,x
+ 191  x+1/2,-z+1/4,-y+3/4
+ 192  x+1/2,z+1/2,y
+loop_
+ _atom_site.label
+ _atom_site.Wyckoff_symbol
+ _atom_site.site_symmetry_multiplicity
+ _atom_site.fract_x
+ _atom_site.fract_y
+ _atom_site.fract_z
+ Ni  ?  ?  0.00000  0.00000  0.00000
+ Fe  ?  ?  0.62500  0.62500  0.62500
+ O  ?  ?  0.38700  0.38700  0.38700
+# ---- XRDreader items: values as reported (cif_xrdreader.dic) -----------
+loop_
+ _xrdreader_source_evidence.id
+ _xrdreader_source_evidence.data_name
+ _xrdreader_source_evidence.as_reported
+ _xrdreader_source_evidence.quote
+ _xrdreader_source_evidence.derived
+ 1  '_chemical_formula.sum'  'Fe2 Ni O4'  ?  no
+ 2  '_cell.length_a'  '8.34 \%A'  ?  no
+ 3  '_cell.length_b'  '8.34 \%A'  ?  no
+ 4  '_cell.length_c'  '8.34 \%A'  ?  no
+ 5  '_cell.angle_alpha'  '90 \%'  ?  no
+ 6  '_cell.angle_beta'  '90 \%'  ?  no
+ 7  '_cell.angle_gamma'  '90 \%'  ?  no
+ 8  '_cell.volume'  '580.094 \%A^3^'  ?  no
+ 9  '_space_group.crystal_system'  cubic  ?  no
+ 10  '_space_group.IT_number'  227  ?  no
+ 11  '_space_group.name_H-M_alt'  'F d -3 m :2'  ?  no

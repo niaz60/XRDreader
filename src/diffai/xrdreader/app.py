@@ -163,6 +163,33 @@ def _build_parser():
         help="Do not write report.html at the end of the run "
         "(WRITE_RUN_REPORT=false).",
     )
+    c = ap.add_argument_group("CIF (no API calls)")
+    c.add_argument(
+        "--to-cif",
+        metavar="DIR|JSON",
+        nargs="?",
+        const=".",
+        help="Write the results of an existing run as CIF files and exit. "
+        "DIR is a run folder, or any folder containing final JSON files "
+        "(default: here); the CIFs go to DIR/cif/, or to -o DIR. A single "
+        "XRDreader JSON file (e.g. one written by --to-xjson) can also be "
+        "given; its CIFs go to cif/<name>/ next to it, or to -o DIR.",
+    )
+    c.add_argument(
+        "--to-xjson",
+        metavar="CIF",
+        nargs="+",
+        help="Read CIF file(s) (from COD, ICSD, ... or written by XRDreader) "
+        "into the XRDreader JSON format and exit. Each <name>.json and "
+        "<name>__cif_import_log.json is written next to its CIF, or to -o "
+        "DIR.",
+    )
+    c.add_argument(
+        "--cif",
+        action="store_true",
+        help="Also write the results as CIF files (into cif/ in the run "
+        "folder) when the run finishes (WRITE_RUN_CIF=true). Off by default.",
+    )
     ap.add_argument(
         "--ui",
         action="store_true",
@@ -239,6 +266,8 @@ def _apply_cli_flags(argv=None):
         os.environ["DISABLE_ALL_AGENTS"] = "true"
     if args.no_report:
         os.environ["WRITE_RUN_REPORT"] = "false"
+    if args.cif:
+        os.environ["WRITE_RUN_CIF"] = "true"
 
     # ---- generic escape hatch (applied last so it overrides anything above) ----
     for item in args.overrides:
@@ -334,7 +363,69 @@ def run():
         except Exception as e:
             log(f"Pipeline failed: {e}")
             raise
+        _write_cif(log)
         _write_report(log)
+
+
+def _write_cif(log):
+    """Write the run's results as CIF files (cif/ in the run folder).
+
+    Like the report, a convenience: a failure is reported, not raised.
+    """
+    from diffai.xrdreader.config import OUT_ROOT, OUTPUT_ROOT, WRITE_RUN_CIF
+
+    if not WRITE_RUN_CIF:
+        return
+    try:
+        from diffai.xrdreader.schema.to_cif import convert_tree
+
+        n = convert_tree(OUT_ROOT, OUTPUT_ROOT / "cif")
+        if n:
+            log(f"CIF: {n} paper(s) written to {OUTPUT_ROOT / 'cif'}")
+    except Exception as e:
+        log(f"[WARNING] Could not write the CIF files: {e}")
+
+
+def to_cif(folder, out=None):
+    """--to-cif: CIF files for every final JSON under folder, or for one
+    XRDreader JSON file (e.g. written by --to-xjson)."""
+    from pathlib import Path
+
+    from diffai.xrdreader.schema.to_cif import convert_tree, write_both
+
+    folder = Path(folder)
+    if not folder.exists():
+        raise SystemExit(f"No such file or folder: {folder}")
+    if folder.is_file():
+        if folder.suffix.lower() != ".json":
+            raise SystemExit(f"Not a JSON file: {folder}")
+        target = Path(out) if out else folder.parent / "cif" / folder.stem
+        write_both(folder, target)
+        print(f"{folder.name} written as CIF to {target}")
+        return
+    target = Path(out) if out else folder / "cif"
+    # a run folder: read its results/, so the layout is cif/<paper>/ as
+    # in a run
+    source = folder / "results" if (folder / "results").is_dir() else folder
+    n = convert_tree(source, target)
+    if not n:
+        raise SystemExit(f"No final JSON files found under {folder}")
+    print(f"{n} paper(s) written as CIF to {target}")
+
+
+def to_xjson(cifs, out=None):
+    """--to-xjson: XRDreader JSON (+ import log) for each CIF file."""
+    from pathlib import Path
+
+    from diffai.xrdreader.schema.from_cif import main as from_cif
+
+    cifs = [Path(c) for c in cifs]
+    missing = [str(c) for c in cifs if not c.is_file()]
+    if missing:
+        raise SystemExit("Not a file: " + ", ".join(missing))
+    for cif in cifs:
+        folder = Path(out) if out else cif.parent
+        from_cif([str(cif), str(folder / f"{cif.stem}.json")])
 
 
 def _write_report(log):
@@ -408,6 +499,10 @@ def main():
 
         print(build_report(args.report, embed=args.embed_report))
         return
+    if args.to_cif is not None:
+        return to_cif(args.to_cif, args.output_dir)
+    if args.to_xjson:
+        return to_xjson(args.to_xjson, args.output_dir)
     if args.dry_run:
         _print_dry_run()
     else:

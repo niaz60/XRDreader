@@ -1,0 +1,151 @@
+{
+ "pdf": "",
+ "title": "Refinement of the crystal structure of dicalcium ferrite, Ca2Fe2O5",
+ "doi": "10.3891/acta.chem.scand.25-3616",
+ "author": "Berggren, J.",
+ "source_type": "cif",
+ "arxiv_id": "",
+ "doi_source": "cif",
+ "published_doi": "",
+ "methods": {
+  "chemical_formula": [
+   {
+    "value": "Ca2 Fe2 O5",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _chemical_formula_sum Ca2 Fe2 O5"
+   }
+  ],
+  "space_group_number": [
+   {
+    "value": "62",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _space_group_IT_number 62"
+   }
+  ],
+  "space_group": [
+   {
+    "value": "P n m a",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _symmetry_space_group_name_H-M P n m a",
+    "symops": [
+     "x,y,z",
+     "x,1/2-y,z",
+     "-x,1/2+y,-z",
+     "1/2-x,1/2+y,1/2+z",
+     "1/2+x,1/2-y,1/2-z",
+     "1/2+x,y,1/2-z",
+     "1/2-x,-y,1/2+z",
+     "-x,-y,-z"
+    ]
+   }
+  ],
+  "formula_units_Z": [
+   {
+    "value": "4",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _cell_formula_units_Z 4"
+   }
+  ],
+  "cell_volume": [
+   {
+    "value": "448.538",
+    "unit": "Å³",
+    "note": "",
+    "evidence_span": "1_input.cif: _cell_volume 448.538"
+   }
+  ],
+  "xray_density": [
+   {
+    "value": "4.026",
+    "unit": "g/cm³",
+    "note": "",
+    "evidence_span": "1_input.cif: _exptl_crystal_density_diffrn 4.026"
+   }
+  ],
+  "database_refs": [
+   {
+    "value": "COD 9013469",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _cod_database_code 9013469"
+   }
+  ],
+  "wyckoff_positions": [
+   {
+    "value": "Ca (0.48170, 0.10800, 0.02310)",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _atom_site loop"
+   },
+   {
+    "value": "Fe1 (0.00000, 0.00000, 0.00000)",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _atom_site loop"
+   },
+   {
+    "value": "Fe2 (-0.05410, 0.25000, -0.06590)",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _atom_site loop"
+   },
+   {
+    "value": "O1 (0.26230, -0.01540, 0.23770)",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _atom_site loop"
+   },
+   {
+    "value": "O2 (0.02240, 0.14060, 0.07150)",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _atom_site loop"
+   },
+   {
+    "value": "O3 (0.59810, 0.25000, -0.12430)",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _atom_site loop"
+   }
+  ],
+  "lattice_parameters": [
+   {
+    "value": {
+     "a": {
+      "value": "5.4253",
+      "unit": "Å"
+     },
+     "b": {
+      "value": "14.7687",
+      "unit": "Å"
+     },
+     "c": {
+      "value": "5.5980",
+      "unit": "Å"
+     },
+     "α": {
+      "value": "90",
+      "unit": "°"
+     },
+     "β": {
+      "value": "90",
+      "unit": "°"
+     },
+     "γ": {
+      "value": "90",
+      "unit": "°"
+     }
+    },
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _cell_angle_alpha 90, _cell_angle_beta 90, _cell_angle_gamma 90, _cell_length_a 5.4253, _cell_length_b 14.7687, _cell_length_c 5.5980"
+   }
+  ]
+ },
+ "figures": [],
+ "main_material": "Srebrodolskite"
+}

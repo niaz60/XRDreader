@@ -459,14 +459,20 @@ class ToolCaller:
                 }
             )
 
-    def call(self, tools: List[Dict]) -> Tuple[List[Dict], str]:
+    def call(
+        self, tools: List[Dict], force_tool: Optional[str] = None
+    ) -> Tuple[List[Dict], str]:
         """
         Make one LLM call with tools.
+
+        force_tool: optional tool name the model MUST call on this call
+            (default None = the model chooses, as before).
 
         Returns:
             tool_calls: list of {"name": str, "arguments": dict, "call_id": str}
             raw_text: any non-tool text the model returned (usually empty)
         """
+        self._force_tool = force_tool
         last_err = None
         for attempt in range(self.max_retries + 1):
             try:
@@ -519,11 +525,18 @@ class ToolCaller:
     # ======================================================================
     def _call_openai(self, tools: List[Dict]) -> Tuple[List[Dict], str]:
         """Call GPT/Grok via the OpenAI Responses API."""
+        extra = {}
+        if getattr(self, "_force_tool", None):
+            extra["tool_choice"] = {
+                "type": "function",
+                "name": self._force_tool,
+            }
         resp = self._client.responses.create(
             model=self.model,
             input=self._openai_messages,
             tools=tools,
             temperature=self.temperature,
+            **extra,
         )
         self._last_resp = resp
 
@@ -624,6 +637,11 @@ class ToolCaller:
             # so the model can gather evidence FIRST, then finalize. Forcing "required"
             # makes weak models jump straight to finalize with no evidence -> bad decisions.
             kwargs["tool_choice"] = "auto"
+            if getattr(self, "_force_tool", None):
+                kwargs["tool_choice"] = {
+                    "type": "function",
+                    "function": {"name": self._force_tool},
+                }
 
         resp = self._client.chat.completions.create(**kwargs)
         self._last_resp = resp
@@ -700,6 +718,13 @@ class ToolCaller:
             ],
             "generationConfig": {"temperature": self.temperature},
         }
+        if getattr(self, "_force_tool", None):
+            payload["toolConfig"] = {
+                "functionCallingConfig": {
+                    "mode": "ANY",
+                    "allowedFunctionNames": [self._force_tool],
+                }
+            }
         if self._system:
             payload["systemInstruction"] = {"parts": [{"text": self._system}]}
 
@@ -758,6 +783,8 @@ class ToolCaller:
             "tools": _openai_tools_to_claude(tools),
             "messages": self._claude_messages,
         }
+        if getattr(self, "_force_tool", None):
+            payload["tool_choice"] = {"type": "tool", "name": self._force_tool}
         if self._system:
             payload["system"] = self._system
 

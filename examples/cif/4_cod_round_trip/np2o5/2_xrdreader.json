@@ -1,0 +1,239 @@
+{
+ "pdf": "",
+ "title": "Synthesis, Structure, and Magnetism of Np2O5",
+ "doi": "10.1021/ja069250r",
+ "author": "Tori Z. Forbes; Peter C. Burns; S. Skanthakumar; L. Soderholm",
+ "source_type": "cif",
+ "arxiv_id": "",
+ "doi_source": "cif",
+ "published_doi": "",
+ "methods": {
+  "chemical_formula": [
+   {
+    "value": "Np2 O5",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _chemical_formula_sum Np2 O5"
+   }
+  ],
+  "formula_weight": [
+   {
+    "value": "554.10",
+    "unit": "g/mol",
+    "note": "",
+    "evidence_span": "1_input.cif: _chemical_formula_weight 554.10"
+   }
+  ],
+  "space_group_number": [
+   {
+    "value": "13",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _space_group_IT_number 13"
+   }
+  ],
+  "crystal_structure": [
+   {
+    "value": "monoclinic",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _symmetry_cell_setting monoclinic"
+   }
+  ],
+  "space_group": [
+   {
+    "value": "P 1 2/c 1",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _symmetry_space_group_name_H-M P 1 2/c 1",
+    "symops": [
+     "x, y, z",
+     "-x, y, -z+1/2",
+     "-x, -y, -z",
+     "x, -y, z-1/2"
+    ]
+   }
+  ],
+  "formula_units_Z": [
+   {
+    "value": "4",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _cell_formula_units_Z 4"
+   }
+  ],
+  "cell_volume": [
+   {
+    "value": "449.81(16)",
+    "unit": "Å³",
+    "note": "",
+    "evidence_span": "1_input.cif: _cell_volume 449.81(16)"
+   }
+  ],
+  "software": [
+   {
+    "value": "SHELXL-97 (Sheldrick, 1997)",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _computing_structure_refinement SHELXL-97 (Sheldrick, 1997)"
+   }
+  ],
+  "measurement_temperature": [
+   {
+    "value": "571(2)",
+    "unit": "K",
+    "note": "",
+    "evidence_span": "1_input.cif: _diffrn_ambient_temperature 571(2)"
+   }
+  ],
+  "diffractometer": [
+   {
+    "value": "Bruker APEX CCD area-detector",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _diffrn_measurement_device_type Bruker APEX CCD area-detector"
+   }
+  ],
+  "radiation": [
+   {
+    "value": "MoKα",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _diffrn_radiation_type MoK\\a"
+   }
+  ],
+  "radiation_wavelength": [
+   {
+    "value": "0.71073",
+    "unit": "Å",
+    "note": "",
+    "evidence_span": "1_input.cif: _diffrn_radiation_wavelength 0.71073"
+   }
+  ],
+  "xray_density": [
+   {
+    "value": "8.182",
+    "unit": "g/cm³",
+    "note": "",
+    "evidence_span": "1_input.cif: _exptl_crystal_density_diffrn 8.182"
+   }
+  ],
+  "database_refs": [
+   {
+    "value": "COD 4109157",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _cod_database_code 4109157"
+   }
+  ],
+  "wyckoff_positions": [
+   {
+    "value": "Np1 (0.5000, 0.2046(5), 0.2500)",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _atom_site loop",
+    "type_symbol": "Np",
+    "occupancy": "1"
+   },
+   {
+    "value": "Np2 (0.0000, 0.2892(5), 0.2500)",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _atom_site loop",
+    "type_symbol": "Np",
+    "occupancy": "1"
+   },
+   {
+    "value": "Np3 (0.2495(5), -0.2501(3), 0.2480(3))",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _atom_site loop",
+    "type_symbol": "Np",
+    "occupancy": "1"
+   },
+   {
+    "value": "O1 (0.5000, -0.143(3), 0.2500)",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _atom_site loop",
+    "type_symbol": "O",
+    "occupancy": "1"
+   },
+   {
+    "value": "O2 (0.296(4), 0.457(3), 0.268(3))",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _atom_site loop",
+    "type_symbol": "O",
+    "occupancy": "1"
+   },
+   {
+    "value": "O3 (0.207(4), 0.044(3), 0.246(3))",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _atom_site loop",
+    "type_symbol": "O",
+    "occupancy": "1"
+   },
+   {
+    "value": "O4 (0.402(2), 0.227(2), 0.028(2))",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _atom_site loop",
+    "type_symbol": "O",
+    "occupancy": "1"
+   },
+   {
+    "value": "O5 (0.0000, 0.660(4), 0.2500)",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _atom_site loop",
+    "type_symbol": "O",
+    "occupancy": "1"
+   },
+   {
+    "value": "O6 (-0.125(2), 0.296(2), 0.025(2))",
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _atom_site loop",
+    "type_symbol": "O",
+    "occupancy": "1"
+   }
+  ],
+  "lattice_parameters": [
+   {
+    "value": {
+     "a": {
+      "value": "8.1680(17)",
+      "unit": "Å"
+     },
+     "b": {
+      "value": "6.5842(14)",
+      "unit": "Å"
+     },
+     "c": {
+      "value": "9.3127(14)",
+      "unit": "Å"
+     },
+     "α": {
+      "value": "90.00",
+      "unit": "°"
+     },
+     "β": {
+      "value": "116.089(13)",
+      "unit": "°"
+     },
+     "γ": {
+      "value": "90.00",
+      "unit": "°"
+     }
+    },
+    "unit": "",
+    "note": "",
+    "evidence_span": "1_input.cif: _cell_angle_alpha 90.00, _cell_angle_beta 116.089(13), _cell_angle_gamma 90.00, _cell_length_a 8.1680(17), _cell_length_b 6.5842(14), _cell_length_c 9.3127(14)"
+   }
+  ]
+ },
+ "figures": [],
+ "main_material": ""
+}

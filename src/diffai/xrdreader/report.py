@@ -22,7 +22,7 @@ import os
 import re
 import urllib.parse
 
-# The template carries the page's markup, styling and behaviour; this module only
+# The template carries the page's markup, styling and behavior; this module only
 # supplies its data. It ships inside the package (see pyproject package-data).
 TEMPLATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "report_template.html")
 

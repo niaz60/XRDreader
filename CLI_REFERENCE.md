@@ -34,8 +34,10 @@ Every command is `diffai-xrdreader [options]` (or, equivalently,
 12. [Advanced: set any config value](#12-advanced-set-any-config-value)
 13. [Where results go (and resuming runs)](#13-where-results-go-and-resuming-runs)
 14. [See what a run did (report.html)](#14-see-what-a-run-did-reporthtml)
-15. [Ready-made recipes](#15-ready-made-recipes)
-16. [Commands that should fail](#16-commands-that-should-fail)
+15. [CIF files: export and import](#15-cif-files-export-and-import)
+    - [Query the records](#query-the-records)
+16. [Ready-made recipes](#16-ready-made-recipes)
+17. [Commands that should fail](#17-commands-that-should-fail)
 - [Cleaning up](#cleaning-up)
 
 ---
@@ -361,7 +363,69 @@ automatic write off permanently.*
 
 ---
 
-## 15. Ready-made recipes
+## 15. CIF files: export and import
+XRDreader's results are the JSON files. The CIF adapter converts them into CIF files (coreCIF /
+pdCIF names, plus XRDreader's own `cif_xrdreader.dic` items), into `cif/` beside `report.html`:
+one folder per paper, with `README_CIF.md` explaining the blocks. CIF files are not written by
+default; ask for them with `--cif` when you run, or convert a finished run with `--to-cif`.
+Converting needs no AI and no key.
+
+```bash
+# CIF files for a run that already finished (into <run>/cif/, or -o DIR)
+diffai-xrdreader --to-cif "xrdreader_output\2026-08-07_143045"
+
+# CIF -> XRDreader JSON: <name>.json + <name>__cif_import_log.json for each file
+diffai-xrdreader --to-xjson COD_9009234.cif other.cif -o converted
+
+# one XRDreader JSON file (e.g. from --to-xjson) -> CIF (into converted/cif/COD_9009234/, or -o DIR)
+diffai-xrdreader --to-cif converted/COD_9009234.json
+
+# also write CIF files at the end of a run
+diffai-xrdreader --full-run -n 1 --cif
+```
+*An outside CIF (COD, ICSD, ...) has no figures: all its values go to `methods`, and items with no
+XRDreader field are listed under `cif_unmapped` in the import log. A CIF written by XRDreader is put
+back into its figures and phases, with the paper's wording and quotes, so CIF -> JSON -> CIF gives
+the same file. `WRITE_RUN_CIF=true` writes the CIF files at the end of every run. Examples:
+`examples/cif/`.*
+
+### Query the records
+Search the validated XRD figure records of your runs, or of the published Zenodo deposit
+(v1.0.0), and print or save the matches. Needs no AI and no key.
+
+```bash
+# point --data at a run, a folder of runs, or the deposit folder
+python -m diffai.xrdreader.query_xrdreader --data xrdreader_output --material ZnO --has lattice_parameters
+python -m diffai.xrdreader.query_xrdreader --data xrdreader_output --space-group Fm-3m --radiation Cu
+python -m diffai.xrdreader.query_xrdreader --data xrdreader_output --sample-form "thin film" --show publication figure synthesis_temperature
+python -m diffai.xrdreader.query_xrdreader --data xrdreader_output --material ZnO --evidence      # with the quote behind each value
+python -m diffai.xrdreader.query_xrdreader --data xrdreader_output --text "high-entropy" --save-csv hea.csv
+python -m diffai.xrdreader.query_xrdreader --data xrdreader_output --export-db database.csv     # everything as one table
+```
+
+| Option | Filters / does |
+|---|---|
+| `--material` | material, phases, formula, legend, caption, title |
+| `--space-group` | space group, any spelling (`Fm-3m` = `Fm3m` = `F m -3 m`) |
+| `--crystal` | crystal system / structure |
+| `--radiation` | radiation or wavelength |
+| `--sample-form` | sample form (records of this version) |
+| `--text` | any column |
+| `--has FIELD ...` | only records where these fields are filled |
+| `--show COLUMN ...` | columns to print (an unknown name lists all columns) |
+| `--evidence` | also print the quote behind each shown value |
+| `--width N` | maximum width of a printed column (default 30) |
+| `--list` | one block per record, one field per line, instead of a table |
+| `--save-csv FILE` / `--save-xlsx FILE` / `--export-db FILE` | save the matches (CSV / Excel) / the whole database |
+
+*Each row is one XRD figure record; figure-level values come first, and document-level values
+(e.g. the radiation in the Methods) fill the gaps. Values are shown with their units. The file
+`src/diffai/xrdreader/query_xrdreader.py` needs only Python and pandas, so it also runs as a copy next to
+the data (`python query_xrdreader.py ...`).*
+
+---
+
+## 16. Ready-made recipes
 Useful real-world combinations, copy-paste ready.
 
 ```bash
@@ -386,7 +450,7 @@ diffai-xrdreader --full-run -n 3 --elements "Mo OR Molybdenum" --sources arxiv -
 
 ---
 
-## 16. Commands that should fail
+## 17. Commands that should fail
 These should each print a one-line `error: …` and exit non-zero — handy for testing input validation.
 
 ```bash

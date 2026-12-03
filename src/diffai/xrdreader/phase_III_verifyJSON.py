@@ -30,6 +30,11 @@ from diffai.xrdreader.config import (
     PROVIDER,
     USE_XRD_FOCUSED_TEXT_VERIFY,
 )
+from diffai.xrdreader.pdf_scripts import (
+    fitz_blocks,
+    fitz_text,
+    fix_page_chars,
+)
 from diffai.xrdreader.utils import make_safe_stem
 
 # Agent loop knobs (env-overridable)
@@ -616,10 +621,12 @@ def _extract_wavelength_from_radiation(radiation: str) -> str:
     )
     if m:
         return m.group(1)
-    for m in re.finditer(r"\d+\.\d+", radiation):
-        v = float(m.group())
-        if 0.1 <= v <= 3.0:
-            return m.group()
+    # a bare number only counts with an explicit unit, so instrument model
+    # numbers ("DRON-3.0", "D8 2.0") are not read as wavelengths
+    for m in re.finditer(
+        r"(?<![\w.-])(\d+\.\d+)\s*(Å|Å|A˚|˚A|A(?![a-z])|nm|pm)", radiation
+    ):
+        return m.group(1) + " " + m.group(2)
     return ""
 
 
@@ -791,6 +798,63 @@ def _check_lattice_params(
     }
 
 
+_ELEMENT_NAMES = {
+    "copper": "cu",
+    "cobalt": "co",
+    "molybdenum": "mo",
+    "iron": "fe",
+    "chromium": "cr",
+    "silver": "ag",
+    "tungsten": "w",
+    "nickel": "ni",
+    "manganese": "mn",
+    "titanium": "ti",
+    "gallium": "ga",
+    "indium": "in",
+}
+_SYM = "|".join(sorted(_WAVELENGTH_DB, key=len, reverse=True))
+# a bare symbol only counts as the X-ray source when it is a whole token followed
+# by a line/source word ("Cu Kα", "Cu-Kα", "CuKα", "Cu X-ray source", "Mo anode")
+# or written after the line ("KαCu"); this stops "co" matching inside "copper"
+# and "in" matching the English word
+_SYM_SOURCE = re.compile(
+    r"(?<![a-z])("
+    + _SYM
+    + r")(?=\s*[-‐–]?\s*(?:k|x-?ray|radiation|anode|tube|"
+    r"target|source|\(|$))"
+    r"|k[ab][12]?\s*(" + _SYM + r")(?![a-z])"
+)
+_FILTER_AFTER = re.compile(r"^\s*[-‐–]?\s*filter")
+# "in" is also the English word ("radiation in X-ray diffraction",
+# "measured in (transmission) mode"): indium counts only when its line or an
+# anode word follows ("In Kα", "In anode")
+_INDIUM_SOURCE = re.compile(r"^\s*[-‐–]?\s*(?:k[ab]|anode|tube|target)")
+
+
+def _detect_source_elements(rad_lower: str) -> List[str]:
+    """Anode elements named in a radiation string (lower-case, α→a), in order.
+    Elements written as a filter ("Fe-filtered Co Kα", "Ni filter") are ignored.
+    """
+    found: List[str] = []
+    for name, sym in _ELEMENT_NAMES.items():
+        for m in re.finditer(r"(?<![a-z])" + name + r"(?![a-z])", rad_lower):
+            if not _FILTER_AFTER.match(rad_lower[m.end() :]):
+                found.append((m.start(), sym))
+    for m in _SYM_SOURCE.finditer(rad_lower):
+        sym = m.group(1) or m.group(2)
+        if sym == "in" and not (
+            m.group(1) and _INDIUM_SOURCE.match(rad_lower[m.end() :])
+        ):
+            continue
+        if not _FILTER_AFTER.match(rad_lower[m.end() :]):
+            found.append((m.start(), sym))
+    out: List[str] = []
+    for _, sym in sorted(found):
+        if sym not in out:
+            out.append(sym)
+    return out
+
+
 def _check_wavelength(radiation: str, wavelength: str) -> Dict:
     """Check a radiation label against its expected X-ray wavelength."""
     rad_lower = (
@@ -806,7 +870,11 @@ def _check_wavelength(radiation: str, wavelength: str) -> Dict:
     # --- sanity check: wavelength unit (Å vs nm) --- #
     # had some issues with it, so decided to add this
     wl_str = (wavelength or "").lower()
-    if "nm" in wl_str and "pm" not in wl_str:  # value stated in nanometres
+    if re.search(
+        r"\d\s*pm(?![a-z])", wl_str
+    ):  # picometres, e.g. 70.93 pm = 0.7093 Å
+        wl_val = wl_val / 100.0
+    elif "nm" in wl_str and "pm" not in wl_str:  # value stated in nanometres
         if wl_val < 0.35:  # e.g. 0.15406 nm -> valid, convert to Å
             wl_val = wl_val * 10.0
         else:  # e.g. 1.5406 nm -> impossible for X-rays
@@ -820,16 +888,20 @@ def _check_wavelength(radiation: str, wavelength: str) -> Dict:
                 ),
             }
 
-    element = ""
-    for el in _WAVELENGTH_DB:
-        if el in rad_lower:
-            element = el
-            break
-    if not element:
+    # Element = anode named as a whole word/symbol, not a substring: the old
+    # `if el in rad_lower` read "copper" as Co and "Fe-filtered Co" as Fe.
+    elements = _detect_source_elements(rad_lower)
+    if not elements:
         return {
             "status": "unknown_source",
             "note": f"Radiation '{radiation}' not in database",
         }
+    if len(elements) > 1:  # e.g. "Co Kα and Cu Kα": cannot pair one wavelength
+        return {
+            "status": "multiple_sources",
+            "note": f"Radiation '{radiation}' names several sources: {elements}",
+        }
+    element = elements[0]
     line = ""
     for ln in ("ka1", "ka2", "ka", "kb"):
         if ln in rad_lower:
@@ -899,17 +971,34 @@ def _post_finalize_consistency_check(
     wl = ""
     sg_number = 0
 
+    from diffai.xrdreader.condition_fields import ALL_FIELDS, plain
+
     for field, entry in verified_fields.items():
         val = entry.get("candidate_value", "")
+        if field in ALL_FIELDS:  # format v2: objects -> text with unit
+            val = plain(field, val)
+            if field not in (
+                "space_group",
+                "crystal_structure",
+                "lattice_parameters",
+            ) and isinstance(val, list):
+                val = "; ".join(val)
         # NOTE: space_group and crystal_structure arrive as LISTS from Phase II
         # (e.g. ["Fm-3m"], ["fcc"]).  Reading them only when isinstance(val, str)
-        # — the previous behaviour — silently disabled this whole safety net.
+        # — the previous behavior — silently disabled this whole safety net.
         if field == "space_group":
             sg_list = _as_str_list(val)
         elif field == "space_group_number":
             sg_number = _parse_sg_number(val)
         elif field == "crystal_structure":
             cs_systems = _systems_from_value(val)
+            # a value that is not a crystal system ("chiral helimagnet") makes the
+            # claim unresolved: skip rather than contradict a correct space group
+            if any(
+                x not in _CRYSTAL_SYSTEMS and x != "rhombohedral"
+                for x in cs_systems
+            ):
+                cs_systems = []
         elif field == "lattice_parameters" and isinstance(val, dict):
             lp = val
         elif field == "radiation":
@@ -961,11 +1050,13 @@ def _post_finalize_consistency_check(
     wl_eff = wl or _extract_wavelength_from_radiation(rad)
     if rad and wl_eff:
         result = _check_wavelength(rad, wl_eff)
+        # MISLABELED (value fits another line of the same anode, e.g. Kα1 vs Kα)
+        # is not removed: both values are what the paper reports, and the check
+        # would otherwise delete correct metadata over a line-label nuance.
         if result.get("status") in (
             "MISMATCH",
-            "MISLABELED",
             "UNIT_ERROR",
-        ):  # unit_error added
+        ):
             note = result.get("explanation") or result.get("note", "")
             for f in ("radiation", "radiation_wavelength"):
                 if (
@@ -1041,6 +1132,7 @@ def read_pdf_pages(pdf_path: str) -> List[str]:
     pages = []
     with pdfplumber.open(pdf_path) as pdf:
         for page in pdf.pages:
+            fix_page_chars(page)  # '80⁰C', '10⁻⁶', 'P6₃' read from the PDF
             txt = page.extract_text() or ""
             pages.append(txt)
     return pages
@@ -1068,7 +1160,7 @@ def build_global_context(pages_text: List[str], max_chars: int) -> str:
 def _blocks_from_page(doc: fitz.Document, page_i_1based: int):
     """Return a page's text blocks with positions."""
     page = doc.load_page(page_i_1based - 1)
-    raw = page.get_text("blocks")
+    raw = fitz_blocks(page)
     blocks = []
     for b in raw:
         if len(b) < 5:
@@ -1140,7 +1232,7 @@ def extract_figure_context(
                 parts.append(" ".join(local))
             else:
                 page = doc.load_page(page_number - 1)
-                page_text = norm(page.get_text("text"))
+                page_text = norm(fitz_text(page))
                 if caption:
                     parts.append(caption)
                 parts.append(page_text[:max_chars])
@@ -1551,6 +1643,7 @@ class Phase3AgentToolbox:
                 else:
                     target_pages = pdf.pages
                 for p in target_pages:
+                    fix_page_chars(p)
                     raw_tables = p.extract_tables()
                     for ti, tbl in enumerate(raw_tables):
                         if not tbl:
@@ -1928,6 +2021,31 @@ PHASE3_AGENT_TOOLS: List[Dict[str, Any]] = [
                         ],
                     },
                 },
+                "other_measurements": {
+                    "type": "array",
+                    "description": (
+                        "Values you mark unsupported (or drop from a "
+                        "corrected_value) because the paper gives them from a "
+                        "technique that is NOT X-ray/neutron diffraction "
+                        "(RHEED, TEM, SAED, Raman, ...): one object each, "
+                        "{quantity, value, unit, method, note, evidence_span}. "
+                        "[] if none."
+                    ),
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            k: {"type": "string"}
+                            for k in (
+                                "quantity",
+                                "value",
+                                "unit",
+                                "method",
+                                "note",
+                                "evidence_span",
+                            )
+                        },
+                    },
+                },
             },
             "required": ["verified_fields"],
             "additionalProperties": False,
@@ -1949,6 +2067,10 @@ For each field:
 - "unclear": the PDF mentions related terms but the specific value is ambiguous or conflicting.
 - corrected_value: if the PDF or a consistency check supports a BETTER value, provide it.
 - evidence_span: exact substring from the PDF text. Required for "supported" status.
+  For "unsupported" or "unclear", quote the sentence about THIS value that shows why
+  (e.g. the one naming the other technique), never a sentence that only shares a
+  word with the field (another material's or the substrate's value); leave it ""
+  if the value appears nowhere in the paper.
 
 Strategy — follow this order:
 1. TEXT SEARCH: Start with get_methods_text — most XRD parameters are in Methods/Experimental.
@@ -1983,6 +2105,52 @@ Field-specific guidance:
 - space_group + crystal_structure: ALWAYS run validate_space_group on these two fields together.
 - lattice_parameters + crystal_structure: ALWAYS run validate_lattice_params.
 - radiation + radiation_wavelength: ALWAYS run check_wavelength_consistency.
+- measurement_temperature: temperature(s) at which the XRD data were COLLECTED
+  (room temperature, 100 K, in-situ heating). synthesis_temperature: temperatures the
+  sample was prepared/annealed/sintered/grown/calcined at, with the step. A
+  temperature that labels XRD patterns of samples calcined/annealed at different
+  temperatures is synthesis_temperature, NOT measurement_temperature. "Prepared at
+  room temperature" describes the sample, not the measurement. Never move a value
+  into measurement_temperature unless the PDF says the data were collected at it.
+- sample_form (powder, thin film, single crystal, ...), measurement_pressure,
+  measurement_atmosphere, diffraction_geometry, diffractometer, facility,
+  beamline: verify against the
+  sentence about the X-ray diffraction measurement; copy the paper's wording. A
+  pressure/atmosphere of another experiment (transport, Raman, synthesis) is
+  "unsupported" for these fields, and so is any entry whose note says it is not
+  for the XRD measurement (e.g. "transport measurement", "not stated for XRD").
+- A STRUCTURAL value (lattice parameter, d-spacing, crystal structure, phase, space
+  group, cell volume, density) that the PDF gives from a technique that is NOT X-ray/
+  neutron diffraction (RHEED, LEED, SAED/electron diffraction, TEM/HRTEM, STM, AFM,
+  Raman, EXAFS) does not belong in an XRD field: remove it from that field (status
+  "unsupported", or a corrected_value without it) AND list it in finalize's
+  other_measurements as {{"quantity", "value", "unit", "method", "note",
+  "evidence_span"}}, with the PDF sentence that names the technique as
+  evidence_span, so the value is kept as a non-XRD measurement. Only values
+  measured in this work: a substrate, literature or database-card value quoted for
+  comparison, or a calculated (DFT) value, is not listed.
+- For a figure: measurement_temperature and synthesis_temperature must be the ones
+  this figure's caption/legend states, if it states any.
+- EVERY field holds a LIST of objects {{"value", "unit", "note", "evidence_span"}},
+  one per value. A lab diffractometer is never a facility or beamline.
+  diffractometer, facility and beamline: value = ONLY the name ("Bruker D8
+  ADVANCE", "CHESS", "QM2"); never merge facility into beamline (keep both
+  fields) and never add tube, detector or monochromator to value (that goes
+  in note). A correct candidate is "supported" as it is. value
+  = the value without its unit; unit = its unit as written ("" if
+  none); note = context (phase, step, sample, curve); evidence_span = exact PDF
+  text for that value. A corrected_value uses the same form: return the full
+  corrected list, dropping wrong entries and fixing value/unit/note.
+- NUMERIC fields (temperatures, pressure, wavelength, cell volume, density,
+  formula weight, Z, step size, peak positions, FWHM, lattice parameters): value
+  is ONE plain number ("1000" for "1,000 °C", "-100" for "−100 °C", "8.168(2)",
+  and digits glued to "0C" / "0c" copied as printed, never re-read: "800C"
+  can be 80 °C or 800 °C); several values are separate objects; a range
+  or limit stays as written ("10–30", "below 7"). A database-card, literature,
+  substrate, calculated (DFT) or other-technique value is "unsupported" in these
+  fields (a card number belongs in database_refs); if it is kept in a
+  corrected_value, its note starts with "reference:", "calculated:" or
+  "other technique:".
 
 Rules:
 - Do NOT use outside knowledge. Only use what the PDF says + consistency checks.
@@ -2117,11 +2285,12 @@ def run_phase3_verify_agent(
 
     trace = []
     final = None
+    stop_reason = "out_of_steps"  # changed below if the loop ends another way
 
     for step in range(PHASE3_AGENT_MAX_STEPS):
         try:
             _t0 = time.time()
-            tool_calls, _ = caller.call(PHASE3_AGENT_TOOLS)
+            tool_calls, reply_text = caller.call(PHASE3_AGENT_TOOLS)
             elapsed = time.time() - _t0
 
             from diffai.xrdreader.usage_tracker import get_tracker
@@ -2136,12 +2305,24 @@ def run_phase3_verify_agent(
             )
         except Exception as e:
             print(f"{log_prefix}[phase3_agent] API failed: {repr(e)}")
+            stop_reason = "api_error"
             break
 
         if not tool_calls:
             print(
-                f"{log_prefix}[phase3_agent] step {step+1}: no tool calls; stopping."
+                f"{log_prefix}[phase3_agent] step {step+1}: text reply instead "
+                "of a tool call; stopping."
             )
+            # keep what the agent wrote, so the trace shows it
+            trace.append(
+                {
+                    "step": step + 1,
+                    "tool": "_text_reply",
+                    "args": {},
+                    "observation": (reply_text or "")[:2000],
+                }
+            )
+            stop_reason = "text_reply"
             break
 
         stop_loop = False
@@ -2158,6 +2339,10 @@ def run_phase3_verify_agent(
                     raw_fields, candidate_block
                 )
                 final = {"verified_fields": normalized}
+                # non-XRD values moved out of XRD fields (RHEED, TEM, ...)
+                final["other_measurements"] = tc["arguments"].get(
+                    "other_measurements", []
+                )
                 trace.append(
                     {
                         "step": step + 1,
@@ -2192,10 +2377,80 @@ def run_phase3_verify_agent(
         if stop_loop:
             break
 
+    if final is None and stop_reason in ("text_reply", "out_of_steps"):
+        # The agent ended without finalize (text reply or out of steps).
+        # Ask once more in the same conversation, with finalize as the ONLY
+        # tool and forced, so it writes down what it already found.
+        print(
+            f"{log_prefix}[phase3_agent] no finalize ({stop_reason}); "
+            "asking once more with finalize forced."
+        )
+        finalize_only = [
+            t for t in PHASE3_AGENT_TOOLS if t.get("name") == "finalize"
+        ]
+        caller.add_user_message(
+            "Stop searching. Call the finalize tool now with your verdict for "
+            "every field, based on the evidence you have already gathered "
+            "(use 'unclear' where you found none). Do not answer in text."
+        )
+        try:
+            _t0 = time.time()
+            tool_calls, reply_text = caller.call(
+                finalize_only, force_tool="finalize"
+            )
+            elapsed = time.time() - _t0
+            from diffai.xrdreader.usage_tracker import get_tracker
+
+            usage = caller.get_last_call_usage()
+            get_tracker().log_call(
+                phase="phase3_agent",
+                model=model,
+                input_tokens=usage["input_tokens"],
+                output_tokens=usage["output_tokens"],
+                wall_seconds=elapsed,
+            )
+        except Exception as e:
+            print(
+                f"{log_prefix}[phase3_agent] finalize retry failed: {repr(e)}"
+            )
+            tool_calls, reply_text = [], ""
+        for tc in tool_calls:
+            if tc["name"] == "finalize":
+                raw_fields = tc["arguments"].get("verified_fields", {})
+                if not isinstance(raw_fields, dict):
+                    raw_fields = {}
+                normalized = _normalize_verified_fields(
+                    raw_fields, candidate_block
+                )
+                final = {"verified_fields": normalized}
+                # non-XRD values moved out of XRD fields (RHEED, TEM, ...)
+                final["other_measurements"] = tc["arguments"].get(
+                    "other_measurements", []
+                )
+                trace.append(
+                    {
+                        "step": len(trace) + 1,
+                        "tool": "finalize",
+                        "args": {"field_count": len(normalized)},
+                        "observation": f"(finalize retry after {stop_reason})",
+                    }
+                )
+                break
+        if final is None and reply_text:
+            trace.append(
+                {
+                    "step": len(trace) + 1,
+                    "tool": "_text_reply",
+                    "args": {},
+                    "observation": reply_text[:2000],
+                }
+            )
+
     steps_used = len(trace)
     if final is None:
         print(
-            f"{log_prefix}[phase3_agent] budget exhausted after {steps_used} steps."
+            f"{log_prefix}[phase3_agent] no verdicts (reason: {stop_reason}, "
+            f"{steps_used} trace entries); Step II values kept as 'unclear'."
         )
         fallback_fields = {}
         for field, candidate_value in candidate_block.items():
@@ -2224,22 +2479,122 @@ def run_phase3_verify_agent(
     return final
 
 
+def _is_empty(value) -> bool:
+    """No value at all: '', [], {}, None, or only such things inside
+    ([{}], {'a': ''}, [{'value': ''}])."""
+    if value is None:
+        return True
+    if isinstance(value, str):
+        return value.strip() == ""
+    if isinstance(value, (list, tuple)):
+        return all(_is_empty(v) for v in value)
+    if isinstance(value, dict):
+        if "value" in value:  # format v2 object: only its value counts
+            return _is_empty(value.get("value"))
+        return all(_is_empty(v) for v in value.values())
+    return False
+
+
+def _value_key(value) -> str:
+    """The values of a field for comparison, without notes and quotes:
+    'Mo Kα' and [{'value': 'Mo Kα', 'note': ..., 'evidence_span': ...}]
+    are the same value."""
+
+    def parts(v):
+        if isinstance(v, (list, tuple)):
+            return [p for x in v for p in parts(x)]
+        if isinstance(v, dict):
+            if "value" in v:
+                return [f"{parts(v.get('value'))}{v.get('unit') or ''}"]
+            return [f"{k}={parts(x)}" for k, x in sorted(v.items())]
+        return [str(v)]
+
+    return "|".join(
+        sorted(re.sub(r"\s+", "", p).lower() for p in parts(value))
+    )
+
+
 def choose_final_value(entry: Dict):
-    """Pick the final value for a field (verified over candidate)."""
+    """Pick the final value for a field (verified over candidate). An empty
+    correction ('', [], {}, [{}], ...) is no correction: the verdict says the
+    value is supported (or unclear), so the candidate is kept."""
     corrected = entry.get("corrected_value")
     candidate = entry.get("candidate_value")
 
-    if corrected not in ("", [], None):
+    if not _is_empty(corrected):
         return corrected
     return candidate
 
 
+def _has_evidenced_correction(entry: Dict) -> bool:
+    """An 'unsupported' verdict that still carries the right value.
+
+    The agent marks a candidate 'unsupported' when the PDF contradicts it and,
+    per its instructions, puts the value the PDF does support in
+    corrected_value with an evidence quote. Values removed by the deterministic
+    post-check (evidence 'POST-FINALIZE ...') are genuine removals.
+    """
+    corrected = entry.get("corrected_value")
+    evidence = str(entry.get("evidence_span") or "").strip()
+    if _is_empty(corrected) or not evidence:
+        return False
+    if _value_key(corrected) == _value_key(entry.get("candidate_value")):
+        # the 'correction' repeats the value the agent rejected: no
+        # correction, the field is dropped like any unsupported value
+        return False
+    return not evidence.startswith("POST-FINALIZE")
+
+
 def build_supported_only(verified_fields: Dict) -> Dict:
-    """Keep only the fields the LLM marked as supported."""
+    """Fields kept in the final record.
+
+    supported / unclear  -> corrected value if given, else the candidate
+    unsupported          -> the agent's evidenced corrected value, if any;
+                            otherwise the field is dropped
+    """
     out = {}
     for field, entry in verified_fields.items():
-        if entry.get("status") in {"supported", "unclear"}:
+        status = entry.get("status")
+        if status in {"supported", "unclear"}:
             out[field] = choose_final_value(entry)
+        elif status == "unsupported" and _has_evidenced_correction(entry):
+            out[field] = entry.get("corrected_value")
+    # format v2: every field keeps its list of {value, unit, note,
+    # evidence_span} objects, whatever shape the agent returned a corrected
+    # value in
+    from diffai.xrdreader.condition_fields import (
+        ALL_FIELDS,
+        CONDITION_FIELDS,
+        coerce,
+    )
+
+    for field in ALL_FIELDS:
+        if field not in out:
+            continue
+        entry = verified_fields.get(field) or {}
+        # a value given without its own quote gets Step III's quote for
+        # the field (not a post-check note)
+        ev = str(entry.get("evidence_span") or "")
+        val = coerce(
+            field, out[field], "" if ev.startswith("POST-FINALIZE") else ev
+        )
+        if field not in CONDITION_FIELDS:
+            # the original fields keep their scored behavior: an empty
+            # corrected value erases the field
+            if val:
+                out[field] = val
+            else:
+                del out[field]
+            continue
+        if val in ([], {}) and entry.get("status") in {"supported", "unclear"}:
+            # an empty corrected_value ({} for one-object fields) means "no
+            # correction", not "erase" (only for these fields; the original
+            # 22 keep their scored behavior)
+            val = coerce(field, entry.get("candidate_value"))
+        if val in ([], {}):
+            del out[field]
+        else:
+            out[field] = val
     return out
 
 
@@ -2267,6 +2622,42 @@ def build_log_lists(verified_fields: Dict) -> Dict:
     }
 
 
+def _split_other(candidate: Dict):
+    """(candidate without other_measurements, Step II's other_measurements).
+    Non-XRD values are not verified as XRD fields: they are taken out before
+    the agent and put back after it."""
+    from diffai.xrdreader.condition_fields import OTHER_FIELD, coerce_other
+
+    rest = {k: v for k, v in candidate.items() if k != OTHER_FIELD}
+    return rest, coerce_other(candidate.get(OTHER_FIELD))
+
+
+def _other_only(other: List[Dict]) -> Dict:
+    from diffai.xrdreader.condition_fields import OTHER_FIELD
+
+    return {OTHER_FIELD: other} if other else {}
+
+
+def _add_other(final_supported, log, other, verification) -> None:
+    """Step II's other_measurements plus the non-XRD values Step III moved
+    out of XRD fields (finalize's other_measurements)."""
+    from diffai.xrdreader.condition_fields import (
+        OTHER_FIELD,
+        coerce_other,
+        merge_other,
+    )
+
+    as_xrd = []
+    moved = coerce_other((verification or {}).get(OTHER_FIELD), as_xrd)
+    merged = merge_other(other, moved)
+    if merged:
+        final_supported[OTHER_FIELD] = merged
+    if moved:
+        log["other_measurements_moved_by_step3"] = moved
+    if as_xrd:  # filed as non-XRD with an XRD method: not kept, logged
+        log["other_measurements_dropped_xrd_method"] = as_xrd
+
+
 def verify_global_block(
     clean_json: Dict,
     pages_text: List[str],
@@ -2276,10 +2667,10 @@ def verify_global_block(
     log_prefix: str = "",
 ) -> Dict:
     """Verify the paper-level (global) metadata block."""
-    candidate = clean_json.get("global", {}) or {}
+    candidate, other = _split_other(clean_json.get("global", {}) or {})
     if not candidate:
         return {
-            "final_supported": {},
+            "final_supported": _other_only(other),
             "log": {"verified": {}, "unverified": {}},
         }
 
@@ -2306,9 +2697,12 @@ def verify_global_block(
     agent_trace = verification.get("agent_trace", [])
     steps_used = verification.get("steps_used", 0)
 
+    final_supported = build_supported_only(verified_fields)
+    log = build_log_lists(verified_fields)
+    _add_other(final_supported, log, other, verification)
     return {
-        "final_supported": build_supported_only(verified_fields),
-        "log": build_log_lists(verified_fields),
+        "final_supported": final_supported,
+        "log": log,
         "agent_trace": agent_trace,
         "steps_used": steps_used,
     }
@@ -2323,7 +2717,7 @@ def verify_figure_block(
     log_prefix: str = "",
 ) -> Dict:
     """Verify one figure's metadata block."""
-    candidate = fig.get("xrd_metadata", {}) or {}
+    candidate, other = _split_other(fig.get("xrd_metadata", {}) or {})
     figure_number = fig.get("figure_number")
     page_number = fig.get("page")
     caption = fig.get("caption", "")
@@ -2336,7 +2730,7 @@ def verify_figure_block(
             "figure_number": figure_number,
             "page": page_number,
             "caption": caption,
-            "final_supported": {},
+            "final_supported": _other_only(other),
             "log": {"verified": {}, "unverified": {}},
         }
 
@@ -2368,13 +2762,16 @@ def verify_figure_block(
     agent_trace = verification.get("agent_trace", [])
     steps_used = verification.get("steps_used", 0)
 
+    final_supported = build_supported_only(verified_fields)
+    log = build_log_lists(verified_fields)
+    _add_other(final_supported, log, other, verification)
     return {
         "figure_id": figure_id,
         "figure_number": figure_number,
         "page": page_number,
         "caption": caption,
-        "final_supported": build_supported_only(verified_fields),
-        "log": build_log_lists(verified_fields),
+        "final_supported": final_supported,
+        "log": log,
         "agent_trace": agent_trace,
         "steps_used": steps_used,
     }
@@ -2382,6 +2779,7 @@ def verify_figure_block(
 
 def verify_one_clean_json(input_clean_json: Path):
     """Verify one `*__phase2_clean.json` -> `*__verified_final.json`."""
+
     try:
         clean_json = json.loads(input_clean_json.read_text(encoding="utf-8"))
     except (json.JSONDecodeError, ValueError) as e:
@@ -2489,6 +2887,68 @@ def verify_one_clean_json(input_clean_json: Path):
     finally:
         if doc is not None:
             doc.close()
+
+    # every value: check its quote against the PDF again
+    # (corrected values from this step have no flag yet); pdfplumber or
+    # PyMuPDF text
+    from diffai.xrdreader.condition_fields import (
+        ALL_FIELDS,
+        OTHER_FIELD,
+        mark_evidence,
+        restore_space_group_subscripts,
+    )
+
+    with fitz.open(pdf_path) as _d:
+        corpus = list(pages_text) + [p.get_text() for p in _d]
+    for block in [final_json["methods"]] + [
+        f["xrd_metadata"] for f in final_json["figures"]
+    ]:
+        for field in (*ALL_FIELDS, OTHER_FIELD):
+            if block.get(field):
+                for e in (
+                    block[field]
+                    if isinstance(block[field], list)
+                    else [block[field]]
+                ):
+                    if isinstance(e, dict):
+                        e.pop("evidence_found", None)
+                mark_evidence(block[field], corpus)
+        # pdfplumber drops subscripts ('P6 /mmc'); PyMuPDF keeps them. Only
+        # the PyMuPDF text: in the pdfplumber text the plain form is found
+        # and nothing is restored
+        if block.get("space_group"):
+            restore_space_group_subscripts(
+                block["space_group"], "\n".join(corpus[len(pages_text) :])
+            )
+
+    # space group symbol vs IT number (deterministic, after the subscripts
+    # are restored): clean the numbers, flag mismatches, mark numbers the
+    # paper does not state as derived, derive a missing number from a symbol
+    from diffai.xrdreader.space_group_check import check_block
+
+    sg_log = {}
+    paper_symbols = final_json["methods"].get("space_group")
+    for label, block, fallback in [
+        ("methods", final_json["methods"], None)
+    ] + [
+        (
+            f"figure {f.get('figure_number')} (page {f.get('page')})",
+            f["xrd_metadata"],
+            paper_symbols,
+        )
+        for f in final_json["figures"]
+    ]:
+        # PyMuPDF text: it keeps subscripts, so a symbol whose subscript
+        # pdfplumber dropped ('P2 2 2' for P2_12_12_1) is not "found"
+        actions = check_block(
+            block,
+            "\n".join(corpus[len(pages_text) :]) or "\n".join(corpus),
+            fallback,
+        )
+        if actions:
+            sg_log[label] = actions
+    if sg_log:
+        log_json["space_group_number_check"] = sg_log
 
     pdf_value = clean_json.get("pdf", "")
     pdf_name = (

@@ -1,0 +1,673 @@
+#\#CIF_1.1
+
+data_Stabilization_of_the_41a81a
+
+# Written by XRDreader from the text of a published paper.
+# Values are as reported by the authors (not refined by XRDreader).
+# ---- publication (standard CIF) ---------------------------------
+loop_
+ _audit_conform.dict_name
+ _audit_conform.dict_version
+ cif_core.dic  3.3.0
+ cif_core_multiblock.dic  1.1.0
+ cif_pd.dic  2.5.0
+ cif_xrdreader.dic  0.3.0
+_audit.block_code                        Stabilization_of_the_41a81a
+_audit.creation_method                   'XRDreader: text extraction from the published paper'
+_publ_section.title                      'Stabilization of the \z-Cu10Sn3 Phase by Ni at Soldering-Relevant Temperatures'
+_journal.paper_DOI                       10.1007/s11664-020-08036-7
+_xrdreader_record.source_file            'Stabilization of the \z-Cu_10Sn_3 Phase by Ni at Soldering-Relevant Temperatures.pdf'
+
+data_Stabilization_of_the_41a81a_fig3
+
+_pd_diffractogram.id                     Stabilization_of_the_41a81a_fig3
+_pd_diffractogram.diffrn_id              Stabilization_of_the_41a81a_fig3_D
+_diffrn.id                               Stabilization_of_the_41a81a_fig3_D
+# ---- figure (XRDreader items) ------------------------------------------
+_xrdreader_figure.number                 3
+_xrdreader_figure.page                   7
+_xrdreader_figure.caption                'Fig. 3. X-ray diffraction data recorded using Co-K\a1 radiation from specimens with (a) pure Cu, (b) Cu-1at.%Ni and (c) Cu-3at.%Ni substrate material are indicated as black data points. The specimens were heat treated at 523 K for 18 h. The calculated intensity considering Cu, \e-Cu3Sn, \h-Cu6Sn5 and SnO (Pawley fit) is shown in red. The difference curves between measurement and refinement are shown in blue at the bottom. The dotted arrows in (a) indicate the reflections, which pertain to SnO and the reflections marked by drawn through arrows in (b) can be assigned to the \z phase. The visible reflections of the Cu and the \h phase are indexed with the corresponding hkls. All other reflections correspond to the \e phase.'
+_xrdreader_figure.material               Cu
+# ---- measurement (standard CIF, powder dictionary) ---------------------
+# reported as: 20-120 \%
+_pd_meas.2theta_range_min                20
+# reported as: 20-120 \%
+_pd_meas.2theta_range_max                120
+_computing.structure_refinement          TOPAS
+_pd_proc_ls.profile_function             'modified Thompson-Cox-Hastings pseudo-Voigt'
+loop_
+ _diffrn_radiation_wavelength.id
+ _diffrn_radiation_wavelength.value
+ _diffrn_radiation_wavelength.type
+ # Co K\a1
+ 1  ?  'Co K\a~1~'
+# ---- XRDreader items: legend, values not written, values as reported (cif_xrdreader.dic) ----
+loop_
+ _xrdreader_legend.id
+ _xrdreader_legend.panel
+ _xrdreader_legend.label
+ _xrdreader_legend.color
+ _xrdreader_legend.linestyle
+ 1  ?  'black data points = measured X-ray diffraction data'  ?  ?
+ 2  ?  'red curve = calculated intensity (Pawley fit)'  ?  ?
+ 3  ?  'blue curve = difference (measurement - refinement)'  ?  ?
+loop_
+ _xrdreader_source_evidence.id
+ _xrdreader_source_evidence.data_name
+ _xrdreader_source_evidence.as_reported
+ _xrdreader_source_evidence.quote
+ _xrdreader_source_evidence.derived
+ 1  '_pd_meas.2theta_range_min'  '20-120 \%'  ?  no
+ 2  '_pd_meas.2theta_range_max'  '20-120 \%'  ?  no
+ 3  '_computing.structure_refinement'  TOPAS  ?  no
+ 4  '_pd_proc_ls.profile_function'  'modified Thompson-Cox-Hastings pseudo-Voigt'  ?  no
+
+data_Stabilization_of_the_41a81a_fig3_P0
+
+_pd_phase.id                             Stabilization_of_the_41a81a_fig3_P0
+_structure.id                            Stabilization_of_the_41a81a_fig3_P0
+_structure.phase_id                      Stabilization_of_the_41a81a_fig3_P0
+_structure.diffrn_id                     Stabilization_of_the_41a81a_fig3_D
+# ---- phase (standard CIF) ----------------------------------------------
+# values not tied to a named phase
+_space_group.IT_number                   225
+# ---- XRDreader items: values as reported (cif_xrdreader.dic) -----------
+loop_
+ _xrdreader_source_evidence.id
+ _xrdreader_source_evidence.data_name
+ _xrdreader_source_evidence.as_reported
+ _xrdreader_source_evidence.quote
+ _xrdreader_source_evidence.derived
+ 1  '_space_group.IT_number'  225  ?  no
+
+data_Stabilization_of_the_41a81a_fig3_P1
+
+_pd_phase.id                             Stabilization_of_the_41a81a_fig3_P1
+_structure.id                            Stabilization_of_the_41a81a_fig3_P1
+_structure.phase_id                      Stabilization_of_the_41a81a_fig3_P1
+_structure.diffrn_id                     Stabilization_of_the_41a81a_fig3_D
+# ---- phase (standard CIF) ----------------------------------------------
+_pd_phase.name                           Cu
+# ---- XRDreader items: values as reported (cif_xrdreader.dic) -----------
+loop_
+ _xrdreader_source_evidence.id
+ _xrdreader_source_evidence.data_name
+ _xrdreader_source_evidence.as_reported
+ _xrdreader_source_evidence.quote
+ _xrdreader_source_evidence.derived
+ 1  '_pd_phase.name'  Cu  ?  no
+
+data_Stabilization_of_the_41a81a_fig3_P2
+
+_pd_phase.id                             Stabilization_of_the_41a81a_fig3_P2
+_structure.id                            Stabilization_of_the_41a81a_fig3_P2
+_structure.phase_id                      Stabilization_of_the_41a81a_fig3_P2
+_structure.diffrn_id                     Stabilization_of_the_41a81a_fig3_D
+# ---- phase (standard CIF) ----------------------------------------------
+_pd_phase.name                           \e-Cu3Sn
+# ---- XRDreader items: values as reported (cif_xrdreader.dic) -----------
+loop_
+ _xrdreader_source_evidence.id
+ _xrdreader_source_evidence.data_name
+ _xrdreader_source_evidence.as_reported
+ _xrdreader_source_evidence.quote
+ _xrdreader_source_evidence.derived
+ 1  '_pd_phase.name'  \e-Cu3Sn  ?  no
+
+data_Stabilization_of_the_41a81a_fig3_P3
+
+_pd_phase.id                             Stabilization_of_the_41a81a_fig3_P3
+_structure.id                            Stabilization_of_the_41a81a_fig3_P3
+_structure.phase_id                      Stabilization_of_the_41a81a_fig3_P3
+_structure.diffrn_id                     Stabilization_of_the_41a81a_fig3_D
+# ---- phase (standard CIF) ----------------------------------------------
+_pd_phase.name                           \h-Cu6Sn5
+# ---- XRDreader items: values as reported (cif_xrdreader.dic) -----------
+loop_
+ _xrdreader_source_evidence.id
+ _xrdreader_source_evidence.data_name
+ _xrdreader_source_evidence.as_reported
+ _xrdreader_source_evidence.quote
+ _xrdreader_source_evidence.derived
+ 1  '_pd_phase.name'  \h-Cu6Sn5  ?  no
+
+data_Stabilization_of_the_41a81a_fig3_P4
+
+_pd_phase.id                             Stabilization_of_the_41a81a_fig3_P4
+_structure.id                            Stabilization_of_the_41a81a_fig3_P4
+_structure.phase_id                      Stabilization_of_the_41a81a_fig3_P4
+_structure.diffrn_id                     Stabilization_of_the_41a81a_fig3_D
+# ---- phase (standard CIF) ----------------------------------------------
+_pd_phase.name                           SnO
+# ---- XRDreader items: values as reported (cif_xrdreader.dic) -----------
+loop_
+ _xrdreader_source_evidence.id
+ _xrdreader_source_evidence.data_name
+ _xrdreader_source_evidence.as_reported
+ _xrdreader_source_evidence.quote
+ _xrdreader_source_evidence.derived
+ 1  '_pd_phase.name'  SnO  ?  no
+
+data_Stabilization_of_the_41a81a_fig3_P5
+
+_pd_phase.id                             Stabilization_of_the_41a81a_fig3_P5
+_structure.id                            Stabilization_of_the_41a81a_fig3_P5
+_structure.phase_id                      Stabilization_of_the_41a81a_fig3_P5
+_structure.diffrn_id                     Stabilization_of_the_41a81a_fig3_D
+# ---- phase (standard CIF) ----------------------------------------------
+_pd_phase.name                           'f phase'
+# ---- XRDreader items: values as reported (cif_xrdreader.dic) -----------
+loop_
+ _xrdreader_source_evidence.id
+ _xrdreader_source_evidence.data_name
+ _xrdreader_source_evidence.as_reported
+ _xrdreader_source_evidence.quote
+ _xrdreader_source_evidence.derived
+ 1  '_pd_phase.name'  'f phase'  ?  no
+
+data_Stabilization_of_the_41a81a_fig3_P6
+
+_pd_phase.id                             Stabilization_of_the_41a81a_fig3_P6
+_structure.id                            Stabilization_of_the_41a81a_fig3_P6
+_structure.phase_id                      Stabilization_of_the_41a81a_fig3_P6
+_structure.diffrn_id                     Stabilization_of_the_41a81a_fig3_D
+# ---- phase (standard CIF) ----------------------------------------------
+_pd_phase.name                           g-Cu6Sn5
+# reported as: 4.190 \%A
+_cell.length_a                           4.190
+# reported as: 5.086 \%A
+_cell.length_c                           5.086
+# ---- XRDreader items: values as reported (cif_xrdreader.dic) -----------
+loop_
+ _xrdreader_source_evidence.id
+ _xrdreader_source_evidence.data_name
+ _xrdreader_source_evidence.as_reported
+ _xrdreader_source_evidence.quote
+ _xrdreader_source_evidence.derived
+ 1  '_pd_phase.name'  g-Cu6Sn5  ?  no
+ 2  '_cell.length_a'  '4.190 \%A'  ?  no
+ 3  '_cell.length_c'  '5.086 \%A'  ?  no
+
+data_Stabilization_of_the_41a81a_fig3_P7
+
+_pd_phase.id                             Stabilization_of_the_41a81a_fig3_P7
+_structure.id                            Stabilization_of_the_41a81a_fig3_P7
+_structure.phase_id                      Stabilization_of_the_41a81a_fig3_P7
+_structure.diffrn_id                     Stabilization_of_the_41a81a_fig3_D
+# ---- phase (standard CIF) ----------------------------------------------
+# reported as: e-Cu3Sn (superstructure model)
+_pd_phase.name                           e-Cu3Sn
+# ---- XRDreader items: values as reported (cif_xrdreader.dic) -----------
+loop_
+ _xrdreader_source_evidence.id
+ _xrdreader_source_evidence.data_name
+ _xrdreader_source_evidence.as_reported
+ _xrdreader_source_evidence.quote
+ _xrdreader_source_evidence.derived
+ 1  '_pd_phase.name'  'e-Cu3Sn (superstructure model)'  ?  no
+
+data_Stabilization_of_the_41a81a_fig3_P8
+
+_pd_phase.id                             Stabilization_of_the_41a81a_fig3_P8
+_structure.id                            Stabilization_of_the_41a81a_fig3_P8
+_structure.phase_id                      Stabilization_of_the_41a81a_fig3_P8
+_structure.diffrn_id                     Stabilization_of_the_41a81a_fig3_D
+# ---- phase (standard CIF) ----------------------------------------------
+_pd_phase.name                           'e-Cu3Sn (superstructure model)'
+# reported as: 5.520 \%A
+_cell.length_a                           5.520
+# reported as: 38.240 \%A
+_cell.length_b                           38.240
+# reported as: 4.332 \%A
+_cell.length_c                           4.332
+# ---- XRDreader items: values as reported (cif_xrdreader.dic) -----------
+loop_
+ _xrdreader_source_evidence.id
+ _xrdreader_source_evidence.data_name
+ _xrdreader_source_evidence.as_reported
+ _xrdreader_source_evidence.quote
+ _xrdreader_source_evidence.derived
+ 1  '_pd_phase.name'  'e-Cu3Sn (superstructure model)'  ?  no
+ 2  '_cell.length_a'  '5.520 \%A'  ?  no
+ 3  '_cell.length_b'  '38.240 \%A'  ?  no
+ 4  '_cell.length_c'  '4.332 \%A'  ?  no
+
+data_Stabilization_of_the_41a81a_fig4
+
+_pd_diffractogram.id                     Stabilization_of_the_41a81a_fig4
+_pd_diffractogram.diffrn_id              Stabilization_of_the_41a81a_fig4_D
+_diffrn.id                               Stabilization_of_the_41a81a_fig4_D
+# ---- figure (XRDreader items) ------------------------------------------
+_xrdreader_figure.number                 4
+_xrdreader_figure.page                   8
+_xrdreader_figure.caption                'Fig. 4. X-ray diffraction data recorded using Co-K\a1 radiation from specimens with (a) pure Cu, (b) Cu-1at.%Ni and (c) Cu-3at.%Ni substrate material are indicated as black data points. The specimens were heat treated at 573 K for 18 h. The calculated intensity, considering Cu, \e-Cu3Sn, \h-Cu6Sn5 and \z-Cu10Sn3 (Pawley fit) is shown in red. The difference curves between measurement and refinement are shown in blue at the bottom. The arrows in (b) indicate the reflections, which can be assigned to the \z phase, whereas the arrow in (c) indicates a reflection which could not be fitted using any reference from Table I. The visible reflections of the Cu and the \h phase are indexed with the corresponding hkls. All unmarked reflections correspond to the \e phase.'
+_xrdreader_figure.material               Cu
+# ---- measurement (standard CIF, powder dictionary) ---------------------
+# reported as: 20-120 \%
+_pd_meas.2theta_range_min                20
+# reported as: 20-120 \%
+_pd_meas.2theta_range_max                120
+_computing.structure_refinement          TOPAS
+_pd_proc_ls.profile_function             'modified Thompson-Cox-Hastings pseudo-Voigt (TOPAS implementation)'
+loop_
+ _diffrn_radiation_wavelength.id
+ _diffrn_radiation_wavelength.value
+ _diffrn_radiation_wavelength.type
+ # Co K\a
+ 1  ?  'Co K\a'
+# ---- XRDreader items: legend, values not written, values as reported (cif_xrdreader.dic) ----
+loop_
+ _xrdreader_source_evidence.id
+ _xrdreader_source_evidence.data_name
+ _xrdreader_source_evidence.as_reported
+ _xrdreader_source_evidence.quote
+ _xrdreader_source_evidence.derived
+ 1  '_pd_meas.2theta_range_min'  '20-120 \%'  ?  no
+ 2  '_pd_meas.2theta_range_max'  '20-120 \%'  ?  no
+ 3  '_computing.structure_refinement'  TOPAS  ?  no
+ 4  '_pd_proc_ls.profile_function'  'modified Thompson-Cox-Hastings pseudo-Voigt (TOPAS implementation)'  ?  no
+
+data_Stabilization_of_the_41a81a_fig4_P0
+
+_pd_phase.id                             Stabilization_of_the_41a81a_fig4_P0
+_structure.id                            Stabilization_of_the_41a81a_fig4_P0
+_structure.phase_id                      Stabilization_of_the_41a81a_fig4_P0
+_structure.diffrn_id                     Stabilization_of_the_41a81a_fig4_D
+# ---- phase (standard CIF) ----------------------------------------------
+# values not tied to a named phase
+# reported as: 38.240 \%A
+_cell.length_b                           38.240
+_space_group.IT_number                   225
+# ---- XRDreader items: values as reported (cif_xrdreader.dic) -----------
+loop_
+ _xrdreader_source_evidence.id
+ _xrdreader_source_evidence.data_name
+ _xrdreader_source_evidence.as_reported
+ _xrdreader_source_evidence.quote
+ _xrdreader_source_evidence.derived
+ 1  '_cell.length_b'  '38.240 \%A'  ?  no
+ 2  '_space_group.IT_number'  225  ?  no
+
+data_Stabilization_of_the_41a81a_fig4_P1
+
+_pd_phase.id                             Stabilization_of_the_41a81a_fig4_P1
+_structure.id                            Stabilization_of_the_41a81a_fig4_P1
+_structure.phase_id                      Stabilization_of_the_41a81a_fig4_P1
+_structure.diffrn_id                     Stabilization_of_the_41a81a_fig4_D
+# ---- phase (standard CIF) ----------------------------------------------
+_pd_phase.name                           Cu
+# ---- XRDreader items: values as reported (cif_xrdreader.dic) -----------
+loop_
+ _xrdreader_source_evidence.id
+ _xrdreader_source_evidence.data_name
+ _xrdreader_source_evidence.as_reported
+ _xrdreader_source_evidence.quote
+ _xrdreader_source_evidence.derived
+ 1  '_pd_phase.name'  Cu  ?  no
+
+data_Stabilization_of_the_41a81a_fig4_P2
+
+_pd_phase.id                             Stabilization_of_the_41a81a_fig4_P2
+_structure.id                            Stabilization_of_the_41a81a_fig4_P2
+_structure.phase_id                      Stabilization_of_the_41a81a_fig4_P2
+_structure.diffrn_id                     Stabilization_of_the_41a81a_fig4_D
+# ---- phase (standard CIF) ----------------------------------------------
+_pd_phase.name                           \e-Cu3Sn
+# ---- XRDreader items: values as reported (cif_xrdreader.dic) -----------
+loop_
+ _xrdreader_source_evidence.id
+ _xrdreader_source_evidence.data_name
+ _xrdreader_source_evidence.as_reported
+ _xrdreader_source_evidence.quote
+ _xrdreader_source_evidence.derived
+ 1  '_pd_phase.name'  \e-Cu3Sn  ?  no
+
+data_Stabilization_of_the_41a81a_fig4_P3
+
+_pd_phase.id                             Stabilization_of_the_41a81a_fig4_P3
+_structure.id                            Stabilization_of_the_41a81a_fig4_P3
+_structure.phase_id                      Stabilization_of_the_41a81a_fig4_P3
+_structure.diffrn_id                     Stabilization_of_the_41a81a_fig4_D
+# ---- phase (standard CIF) ----------------------------------------------
+_pd_phase.name                           \h-Cu6Sn5
+# ---- XRDreader items: values as reported (cif_xrdreader.dic) -----------
+loop_
+ _xrdreader_source_evidence.id
+ _xrdreader_source_evidence.data_name
+ _xrdreader_source_evidence.as_reported
+ _xrdreader_source_evidence.quote
+ _xrdreader_source_evidence.derived
+ 1  '_pd_phase.name'  \h-Cu6Sn5  ?  no
+
+data_Stabilization_of_the_41a81a_fig4_P4
+
+_pd_phase.id                             Stabilization_of_the_41a81a_fig4_P4
+_structure.id                            Stabilization_of_the_41a81a_fig4_P4
+_structure.phase_id                      Stabilization_of_the_41a81a_fig4_P4
+_structure.diffrn_id                     Stabilization_of_the_41a81a_fig4_D
+# ---- phase (standard CIF) ----------------------------------------------
+_pd_phase.name                           \z-Cu10Sn3
+# ---- XRDreader items: values as reported (cif_xrdreader.dic) -----------
+loop_
+ _xrdreader_source_evidence.id
+ _xrdreader_source_evidence.data_name
+ _xrdreader_source_evidence.as_reported
+ _xrdreader_source_evidence.quote
+ _xrdreader_source_evidence.derived
+ 1  '_pd_phase.name'  \z-Cu10Sn3  ?  no
+
+data_Stabilization_of_the_41a81a_fig5
+
+_pd_diffractogram.id                     Stabilization_of_the_41a81a_fig5
+_pd_diffractogram.diffrn_id              Stabilization_of_the_41a81a_fig5_D
+_diffrn.id                               Stabilization_of_the_41a81a_fig5_D
+# ---- figure (XRDreader items) ------------------------------------------
+_xrdreader_figure.number                 5
+_xrdreader_figure.page                   9
+_xrdreader_figure.caption                'Fig. 5. Powder X-ray diffraction data recorded using Co-K\a1 radiation from specimens with (a) pure Cu, (b) Cu-1at.%Ni and (c) Cu-3at.%Ni substrate material are indicated as black data points. The specimens were heat treated at 623 K for 18 h. The calculated intensity considering Cu, \e-Cu3Sn, \h-Cu6Sn5 and \z-Cu10Sn3 (Pawley fit) is shown in red. The difference curves between measurement and refinement are shown in blue at the bottom. The arrows indicate the reflections which could not be fitted using any reference from Table I and hence are fitted with single peak phases. The reflections belonging to the \z phase are marked with the corresponding hkls.'
+_xrdreader_figure.material               '(a) pure Cu'
+# ---- measurement (standard CIF, powder dictionary) ---------------------
+# reported as: 20-120 \%
+_pd_meas.2theta_range_min                20
+# reported as: 20-120 \%
+_pd_meas.2theta_range_max                120
+_computing.structure_refinement          TOPAS
+_pd_proc_ls.profile_function             'modified Thompson-Cox-Hastings pseudo-Voigt'
+loop_
+ _diffrn_radiation_wavelength.id
+ _diffrn_radiation_wavelength.value
+ _diffrn_radiation_wavelength.type
+ # Co K\a
+ 1  ?  'Co K\a'
+# ---- XRDreader items: legend, values not written, values as reported (cif_xrdreader.dic) ----
+loop_
+ _xrdreader_legend.id
+ _xrdreader_legend.panel
+ _xrdreader_legend.label
+ _xrdreader_legend.color
+ _xrdreader_legend.linestyle
+ 1  ?  'black data points = measured PXRD'  ?  ?
+ 2  ?  'red = calculated intensity / Pawley fit'  ?  ?
+ 3  ?  'blue = difference curve'  ?  ?
+loop_
+ _xrdreader_source_evidence.id
+ _xrdreader_source_evidence.data_name
+ _xrdreader_source_evidence.as_reported
+ _xrdreader_source_evidence.quote
+ _xrdreader_source_evidence.derived
+ 1  '_pd_meas.2theta_range_min'  '20-120 \%'  ?  no
+ 2  '_pd_meas.2theta_range_max'  '20-120 \%'  ?  no
+ 3  '_computing.structure_refinement'  TOPAS  ?  no
+ 4  '_pd_proc_ls.profile_function'  'modified Thompson-Cox-Hastings pseudo-Voigt'  ?  no
+
+data_Stabilization_of_the_41a81a_fig5_P0
+
+_pd_phase.id                             Stabilization_of_the_41a81a_fig5_P0
+_structure.id                            Stabilization_of_the_41a81a_fig5_P0
+_structure.phase_id                      Stabilization_of_the_41a81a_fig5_P0
+_structure.diffrn_id                     Stabilization_of_the_41a81a_fig5_D
+# ---- phase (standard CIF) ----------------------------------------------
+# values not tied to a named phase
+_space_group.crystal_system              hexagonal
+_space_group.IT_number                   225
+# ---- XRDreader items: values as reported (cif_xrdreader.dic) -----------
+loop_
+ _xrdreader_source_evidence.id
+ _xrdreader_source_evidence.data_name
+ _xrdreader_source_evidence.as_reported
+ _xrdreader_source_evidence.quote
+ _xrdreader_source_evidence.derived
+ 1  '_space_group.crystal_system'  hexagonal  ?  no
+ 2  '_space_group.IT_number'  225  ?  no
+
+data_Stabilization_of_the_41a81a_fig5_P1
+
+_pd_phase.id                             Stabilization_of_the_41a81a_fig5_P1
+_structure.id                            Stabilization_of_the_41a81a_fig5_P1
+_structure.phase_id                      Stabilization_of_the_41a81a_fig5_P1
+_structure.diffrn_id                     Stabilization_of_the_41a81a_fig5_D
+# ---- phase (standard CIF) ----------------------------------------------
+_pd_phase.name                           Cu
+# ---- XRDreader items: values as reported (cif_xrdreader.dic) -----------
+loop_
+ _xrdreader_source_evidence.id
+ _xrdreader_source_evidence.data_name
+ _xrdreader_source_evidence.as_reported
+ _xrdreader_source_evidence.quote
+ _xrdreader_source_evidence.derived
+ 1  '_pd_phase.name'  Cu  ?  no
+
+data_Stabilization_of_the_41a81a_fig5_P2
+
+_pd_phase.id                             Stabilization_of_the_41a81a_fig5_P2
+_structure.id                            Stabilization_of_the_41a81a_fig5_P2
+_structure.phase_id                      Stabilization_of_the_41a81a_fig5_P2
+_structure.diffrn_id                     Stabilization_of_the_41a81a_fig5_D
+# ---- phase (standard CIF) ----------------------------------------------
+_pd_phase.name                           f-Cu10Sn3
+# ---- XRDreader items: values as reported (cif_xrdreader.dic) -----------
+loop_
+ _xrdreader_source_evidence.id
+ _xrdreader_source_evidence.data_name
+ _xrdreader_source_evidence.as_reported
+ _xrdreader_source_evidence.quote
+ _xrdreader_source_evidence.derived
+ 1  '_pd_phase.name'  f-Cu10Sn3  ?  no
+
+data_Stabilization_of_the_41a81a_fig5_P3
+
+_pd_phase.id                             Stabilization_of_the_41a81a_fig5_P3
+_structure.id                            Stabilization_of_the_41a81a_fig5_P3
+_structure.phase_id                      Stabilization_of_the_41a81a_fig5_P3
+_structure.diffrn_id                     Stabilization_of_the_41a81a_fig5_D
+# ---- phase (standard CIF) ----------------------------------------------
+# reported as: e-Cu3Sn (superstructure model)
+_pd_phase.name                           e-Cu3Sn
+# ---- XRDreader items: values as reported (cif_xrdreader.dic) -----------
+loop_
+ _xrdreader_source_evidence.id
+ _xrdreader_source_evidence.data_name
+ _xrdreader_source_evidence.as_reported
+ _xrdreader_source_evidence.quote
+ _xrdreader_source_evidence.derived
+ 1  '_pd_phase.name'  'e-Cu3Sn (superstructure model)'  ?  no
+
+data_Stabilization_of_the_41a81a_fig5_P4
+
+_pd_phase.id                             Stabilization_of_the_41a81a_fig5_P4
+_structure.id                            Stabilization_of_the_41a81a_fig5_P4
+_structure.phase_id                      Stabilization_of_the_41a81a_fig5_P4
+_structure.diffrn_id                     Stabilization_of_the_41a81a_fig5_D
+# ---- phase (standard CIF) ----------------------------------------------
+_pd_phase.name                           g-Cu6Sn5
+# reported as: 4.190 \%A
+_cell.length_a                           4.190
+# reported as: 5.086 \%A
+_cell.length_c                           5.086
+# ---- XRDreader items: values as reported (cif_xrdreader.dic) -----------
+loop_
+ _xrdreader_source_evidence.id
+ _xrdreader_source_evidence.data_name
+ _xrdreader_source_evidence.as_reported
+ _xrdreader_source_evidence.quote
+ _xrdreader_source_evidence.derived
+ 1  '_pd_phase.name'  g-Cu6Sn5  ?  no
+ 2  '_cell.length_a'  '4.190 \%A'  ?  no
+ 3  '_cell.length_c'  '5.086 \%A'  ?  no
+
+data_Stabilization_of_the_41a81a_fig5_P5
+
+_pd_phase.id                             Stabilization_of_the_41a81a_fig5_P5
+_structure.id                            Stabilization_of_the_41a81a_fig5_P5
+_structure.phase_id                      Stabilization_of_the_41a81a_fig5_P5
+_structure.diffrn_id                     Stabilization_of_the_41a81a_fig5_D
+# ---- phase (standard CIF) ----------------------------------------------
+_pd_phase.name                           'e-Cu3Sn (superstructure model)'
+# reported as: 5.520 \%A
+_cell.length_a                           5.520
+# reported as: 38.240 \%A
+_cell.length_b                           38.240
+# reported as: 4.332 \%A
+_cell.length_c                           4.332
+# ---- XRDreader items: values as reported (cif_xrdreader.dic) -----------
+loop_
+ _xrdreader_source_evidence.id
+ _xrdreader_source_evidence.data_name
+ _xrdreader_source_evidence.as_reported
+ _xrdreader_source_evidence.quote
+ _xrdreader_source_evidence.derived
+ 1  '_pd_phase.name'  'e-Cu3Sn (superstructure model)'  ?  no
+ 2  '_cell.length_a'  '5.520 \%A'  ?  no
+ 3  '_cell.length_b'  '38.240 \%A'  ?  no
+ 4  '_cell.length_c'  '4.332 \%A'  ?  no
+
+data_Stabilization_of_the_41a81a_fig6
+
+_pd_diffractogram.id                     Stabilization_of_the_41a81a_fig6
+_pd_diffractogram.diffrn_id              Stabilization_of_the_41a81a_fig6_D
+_diffrn.id                               Stabilization_of_the_41a81a_fig6_D
+# ---- figure (XRDreader items) ------------------------------------------
+_xrdreader_figure.number                 6
+_xrdreader_figure.page                   10
+_xrdreader_figure.caption                'Fig. 6. X-ray diffraction data recorded using Cu radiation from a specimen with a Cu-3at.%Ni substrate are indicated as black data points and calculated intensity curve (Pawley refinement) in red. The specimen was heat treated at 623 K for 18 h. The calculated refinement curves, using \z-Cu10Sn3 are shown in red. Using an Eulerian cradle, an additional tilting with \c = 0\% (a), 15\% (b), 30\% (c) and 50\% (d) was performed. The reflections were indexed with the corresponding hkl and the calculated \f angle under which it should occur for an ideal texture [Eq (1)]. The non-indexed reflections belong to Cu, \e-Cu3Sn and \h-Cu6Sn5.'
+_xrdreader_figure.material               'specimen with a Cu-3at.%Ni substrate'
+# ---- measurement (standard CIF, powder dictionary) ---------------------
+# reported as: 20-120 \%
+_pd_meas.2theta_range_min                20
+# reported as: 20-120 \%
+_pd_meas.2theta_range_max                120
+_computing.structure_refinement          TOPAS
+_pd_proc_ls.profile_function             modifiedThompson-Cox-Hastingspseudo-Voigt
+# ---- XRDreader items: legend, values not written, values as reported (cif_xrdreader.dic) ----
+loop_
+ _xrdreader_legend.id
+ _xrdreader_legend.panel
+ _xrdreader_legend.label
+ _xrdreader_legend.color
+ _xrdreader_legend.linestyle
+ 1  ?  'black data points (recorded data)'  ?  ?
+ 2  ?  'red (calculated intensity curve; Pawley refinement)'  ?  ?
+loop_
+ _xrdreader_source_evidence.id
+ _xrdreader_source_evidence.data_name
+ _xrdreader_source_evidence.as_reported
+ _xrdreader_source_evidence.quote
+ _xrdreader_source_evidence.derived
+ 1  '_pd_meas.2theta_range_min'  '20-120 \%'  ?  no
+ 2  '_pd_meas.2theta_range_max'  '20-120 \%'  ?  no
+ 3  '_computing.structure_refinement'  TOPAS  ?  no
+ 4  '_pd_proc_ls.profile_function'  modifiedThompson-Cox-Hastingspseudo-Voigt  ?  no
+
+data_Stabilization_of_the_41a81a_fig6_P0
+
+_pd_phase.id                             Stabilization_of_the_41a81a_fig6_P0
+_structure.id                            Stabilization_of_the_41a81a_fig6_P0
+_structure.phase_id                      Stabilization_of_the_41a81a_fig6_P0
+_structure.diffrn_id                     Stabilization_of_the_41a81a_fig6_D
+# ---- phase (standard CIF) ----------------------------------------------
+# values not tied to a named phase
+# reported as: 5.831 \%A
+_cell.length_a                           5.831
+# reported as: 38.240 \%A
+_cell.length_b                           38.240
+# reported as: 3.182 \%A
+_cell.length_c                           3.182
+_space_group.crystal_system              hexagonal
+_space_group.IT_number                   225
+# ---- XRDreader items: values as reported (cif_xrdreader.dic) -----------
+loop_
+ _xrdreader_source_evidence.id
+ _xrdreader_source_evidence.data_name
+ _xrdreader_source_evidence.as_reported
+ _xrdreader_source_evidence.quote
+ _xrdreader_source_evidence.derived
+ 1  '_cell.length_a'  '5.831 \%A'  ?  no
+ 2  '_cell.length_b'  '38.240 \%A'  ?  no
+ 3  '_cell.length_c'  '3.182 \%A'  ?  no
+ 4  '_space_group.crystal_system'  hexagonal  ?  no
+ 5  '_space_group.IT_number'  225  ?  no
+
+data_Stabilization_of_the_41a81a_fig6_P1
+
+_pd_phase.id                             Stabilization_of_the_41a81a_fig6_P1
+_structure.id                            Stabilization_of_the_41a81a_fig6_P1
+_structure.phase_id                      Stabilization_of_the_41a81a_fig6_P1
+_structure.diffrn_id                     Stabilization_of_the_41a81a_fig6_D
+# ---- phase (standard CIF) ----------------------------------------------
+_pd_phase.name                           f-(Cu,Ni)10Sn3
+# ---- XRDreader items: values as reported (cif_xrdreader.dic) -----------
+loop_
+ _xrdreader_source_evidence.id
+ _xrdreader_source_evidence.data_name
+ _xrdreader_source_evidence.as_reported
+ _xrdreader_source_evidence.quote
+ _xrdreader_source_evidence.derived
+ 1  '_pd_phase.name'  f-(Cu,Ni)10Sn3  ?  no
+
+data_Stabilization_of_the_41a81a_fig6_P2
+
+_pd_phase.id                             Stabilization_of_the_41a81a_fig6_P2
+_structure.id                            Stabilization_of_the_41a81a_fig6_P2
+_structure.phase_id                      Stabilization_of_the_41a81a_fig6_P2
+_structure.diffrn_id                     Stabilization_of_the_41a81a_fig6_D
+# ---- phase (standard CIF) ----------------------------------------------
+_pd_phase.name                           g-Cu6Sn5
+# ---- XRDreader items: values as reported (cif_xrdreader.dic) -----------
+loop_
+ _xrdreader_source_evidence.id
+ _xrdreader_source_evidence.data_name
+ _xrdreader_source_evidence.as_reported
+ _xrdreader_source_evidence.quote
+ _xrdreader_source_evidence.derived
+ 1  '_pd_phase.name'  g-Cu6Sn5  ?  no
+
+data_Stabilization_of_the_41a81a_fig6_P3
+
+_pd_phase.id                             Stabilization_of_the_41a81a_fig6_P3
+_structure.id                            Stabilization_of_the_41a81a_fig6_P3
+_structure.phase_id                      Stabilization_of_the_41a81a_fig6_P3
+_structure.diffrn_id                     Stabilization_of_the_41a81a_fig6_D
+# ---- phase (standard CIF) ----------------------------------------------
+_pd_phase.name                           e-Cu3Sn
+# ---- XRDreader items: values as reported (cif_xrdreader.dic) -----------
+loop_
+ _xrdreader_source_evidence.id
+ _xrdreader_source_evidence.data_name
+ _xrdreader_source_evidence.as_reported
+ _xrdreader_source_evidence.quote
+ _xrdreader_source_evidence.derived
+ 1  '_pd_phase.name'  e-Cu3Sn  ?  no
+
+data_Stabilization_of_the_41a81a_fig6_P4
+
+_pd_phase.id                             Stabilization_of_the_41a81a_fig6_P4
+_structure.id                            Stabilization_of_the_41a81a_fig6_P4
+_structure.phase_id                      Stabilization_of_the_41a81a_fig6_P4
+_structure.diffrn_id                     Stabilization_of_the_41a81a_fig6_D
+# ---- phase (standard CIF) ----------------------------------------------
+_pd_phase.name                           Cu
+# ---- XRDreader items: values as reported (cif_xrdreader.dic) -----------
+loop_
+ _xrdreader_source_evidence.id
+ _xrdreader_source_evidence.data_name
+ _xrdreader_source_evidence.as_reported
+ _xrdreader_source_evidence.quote
+ _xrdreader_source_evidence.derived
+ 1  '_pd_phase.name'  Cu  ?  no
+
+data_Stabilization_of_the_41a81a_fig6_P5
+
+_pd_phase.id                             Stabilization_of_the_41a81a_fig6_P5
+_structure.id                            Stabilization_of_the_41a81a_fig6_P5
+_structure.phase_id                      Stabilization_of_the_41a81a_fig6_P5
+_structure.diffrn_id                     Stabilization_of_the_41a81a_fig6_D
+# ---- phase (standard CIF) ----------------------------------------------
+_pd_phase.name                           (b-)Sn
+# ---- XRDreader items: values as reported (cif_xrdreader.dic) -----------
+loop_
+ _xrdreader_source_evidence.id
+ _xrdreader_source_evidence.data_name
+ _xrdreader_source_evidence.as_reported
+ _xrdreader_source_evidence.quote
+ _xrdreader_source_evidence.derived
+ 1  '_pd_phase.name'  (b-)Sn  ?  no

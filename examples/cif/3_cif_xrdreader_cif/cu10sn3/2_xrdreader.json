@@ -1,0 +1,477 @@
+{
+ "pdf": "Stabilization of the ζ-Cu_10Sn_3 Phase by Ni at Soldering-Relevant Temperatures.pdf",
+ "title": "Stabilization of the ζ-Cu10Sn3 Phase by Ni at Soldering-Relevant Temperatures",
+ "doi": "10.1007/s11664-020-08036-7",
+ "author": "",
+ "source_type": "cif",
+ "arxiv_id": "",
+ "doi_source": "cif",
+ "published_doi": "",
+ "methods": {},
+ "figures": [
+  {
+   "figure_number": 3,
+   "page": 7,
+   "caption": "Fig. 3. X-ray diffraction data recorded using Co-Kα1 radiation from specimens with (a) pure Cu, (b) Cu-1at.%Ni and (c) Cu-3at.%Ni substrate material are indicated as black data points. The specimens were heat treated at 523 K for 18 h. The calculated intensity considering Cu, ε-Cu3Sn, η-Cu6Sn5 and SnO (Pawley fit) is shown in red. The difference curves between measurement and refinement are shown in blue at the bottom. The dotted arrows in (a) indicate the reflections, which pertain to SnO and the reflections marked by drawn through arrows in (b) can be assigned to the ζ phase. The visible reflections of the Cu and the η phase are indexed with the corresponding hkls. All other reflections correspond to the ε phase.",
+   "material": "Cu",
+   "xrd_metadata": {
+    "scan_range_2theta": [
+     {
+      "value": "20-120",
+      "unit": "°",
+      "note": "",
+      "evidence_span": "1_input.cif: _pd_meas.2theta_range_min 20 (max 120)"
+     }
+    ],
+    "software": [
+     {
+      "value": "TOPAS",
+      "unit": "",
+      "note": "",
+      "evidence_span": "1_input.cif: _computing.structure_refinement TOPAS"
+     }
+    ],
+    "profile_function": [
+     {
+      "value": "modified Thompson-Cox-Hastings pseudo-Voigt",
+      "unit": "",
+      "note": "",
+      "evidence_span": "1_input.cif: _pd_proc_ls.profile_function modified Thompson-Cox-Hastings pseudo-Voigt"
+     }
+    ],
+    "radiation": [
+     {
+      "value": "Co Kα1",
+      "unit": "",
+      "note": "",
+      "evidence_span": "1_input.cif: _diffrn_radiation_wavelength loop Co Kα1"
+     }
+    ],
+    "space_group_number": [
+     {
+      "value": "225",
+      "unit": "",
+      "note": "Fm-3m",
+      "evidence_span": "1_input.cif: _space_group.IT_number 225"
+     }
+    ],
+    "reported_phases": [
+     {
+      "value": "Cu",
+      "unit": "",
+      "note": "",
+      "evidence_span": "1_input.cif: _pd_phase.name Cu ... 1_input.cif: _pd_phase.name \\e-Cu3Sn ... 1_input.cif: _pd_phase.name \\h-Cu6Sn5 ... 1_input.cif: _pd_phase.name SnO ... 1_input.cif: _pd_phase.name f phase ... 1_input.cif: _pd_phase.name g-Cu6Sn5 ... 1_input.cif: _pd_phase.name e-Cu3Sn (superstructure model)"
+     },
+     {
+      "value": "ε-Cu3Sn",
+      "unit": "",
+      "note": "",
+      "evidence_span": "1_input.cif: _pd_phase.name Cu ... 1_input.cif: _pd_phase.name \\e-Cu3Sn ... 1_input.cif: _pd_phase.name \\h-Cu6Sn5 ... 1_input.cif: _pd_phase.name SnO ... 1_input.cif: _pd_phase.name f phase ... 1_input.cif: _pd_phase.name g-Cu6Sn5 ... 1_input.cif: _pd_phase.name e-Cu3Sn (superstructure model)"
+     },
+     {
+      "value": "η-Cu6Sn5",
+      "unit": "",
+      "note": "",
+      "evidence_span": "1_input.cif: _pd_phase.name Cu ... 1_input.cif: _pd_phase.name \\e-Cu3Sn ... 1_input.cif: _pd_phase.name \\h-Cu6Sn5 ... 1_input.cif: _pd_phase.name SnO ... 1_input.cif: _pd_phase.name f phase ... 1_input.cif: _pd_phase.name g-Cu6Sn5 ... 1_input.cif: _pd_phase.name e-Cu3Sn (superstructure model)"
+     },
+     {
+      "value": "SnO",
+      "unit": "",
+      "note": "",
+      "evidence_span": "1_input.cif: _pd_phase.name Cu ... 1_input.cif: _pd_phase.name \\e-Cu3Sn ... 1_input.cif: _pd_phase.name \\h-Cu6Sn5 ... 1_input.cif: _pd_phase.name SnO ... 1_input.cif: _pd_phase.name f phase ... 1_input.cif: _pd_phase.name g-Cu6Sn5 ... 1_input.cif: _pd_phase.name e-Cu3Sn (superstructure model)"
+     },
+     {
+      "value": "f phase",
+      "unit": "",
+      "note": "",
+      "evidence_span": "1_input.cif: _pd_phase.name Cu ... 1_input.cif: _pd_phase.name \\e-Cu3Sn ... 1_input.cif: _pd_phase.name \\h-Cu6Sn5 ... 1_input.cif: _pd_phase.name SnO ... 1_input.cif: _pd_phase.name f phase ... 1_input.cif: _pd_phase.name g-Cu6Sn5 ... 1_input.cif: _pd_phase.name e-Cu3Sn (superstructure model)"
+     },
+     {
+      "value": "g-Cu6Sn5",
+      "unit": "",
+      "note": "",
+      "evidence_span": "1_input.cif: _pd_phase.name Cu ... 1_input.cif: _pd_phase.name \\e-Cu3Sn ... 1_input.cif: _pd_phase.name \\h-Cu6Sn5 ... 1_input.cif: _pd_phase.name SnO ... 1_input.cif: _pd_phase.name f phase ... 1_input.cif: _pd_phase.name g-Cu6Sn5 ... 1_input.cif: _pd_phase.name e-Cu3Sn (superstructure model)"
+     },
+     {
+      "value": "e-Cu3Sn (superstructure model)",
+      "unit": "",
+      "note": "",
+      "evidence_span": "1_input.cif: _pd_phase.name Cu ... 1_input.cif: _pd_phase.name \\e-Cu3Sn ... 1_input.cif: _pd_phase.name \\h-Cu6Sn5 ... 1_input.cif: _pd_phase.name SnO ... 1_input.cif: _pd_phase.name f phase ... 1_input.cif: _pd_phase.name g-Cu6Sn5 ... 1_input.cif: _pd_phase.name e-Cu3Sn (superstructure model)"
+     }
+    ],
+    "lattice_parameters": [
+     {
+      "value": {
+       "a": {
+        "value": "4.190",
+        "unit": "Å"
+       },
+       "c": {
+        "value": "5.086",
+        "unit": "Å"
+       }
+      },
+      "unit": "",
+      "note": "g-Cu6Sn5",
+      "evidence_span": "1_input.cif: _cell.length_a 4.190, _cell.length_c 5.086 ... 1_input.cif: _cell.length_a 5.520, _cell.length_b 38.240, _cell.length_c 4.332"
+     },
+     {
+      "value": {
+       "a": {
+        "value": "5.520",
+        "unit": "Å"
+       },
+       "b": {
+        "value": "38.240",
+        "unit": "Å"
+       },
+       "c": {
+        "value": "4.332",
+        "unit": "Å"
+       }
+      },
+      "unit": "",
+      "note": "e-Cu3Sn (superstructure model)",
+      "evidence_span": "1_input.cif: _cell.length_a 4.190, _cell.length_c 5.086 ... 1_input.cif: _cell.length_a 5.520, _cell.length_b 38.240, _cell.length_c 4.332"
+     }
+    ]
+   },
+   "plot_info": {
+    "legend_entries": [
+     "black data points = measured X-ray diffraction data",
+     "red curve = calculated intensity (Pawley fit)",
+     "blue curve = difference (measurement - refinement)"
+    ]
+   }
+  },
+  {
+   "figure_number": 4,
+   "page": 8,
+   "caption": "Fig. 4. X-ray diffraction data recorded using Co-Kα1 radiation from specimens with (a) pure Cu, (b) Cu-1at.%Ni and (c) Cu-3at.%Ni substrate material are indicated as black data points. The specimens were heat treated at 573 K for 18 h. The calculated intensity, considering Cu, ε-Cu3Sn, η-Cu6Sn5 and ζ-Cu10Sn3 (Pawley fit) is shown in red. The difference curves between measurement and refinement are shown in blue at the bottom. The arrows in (b) indicate the reflections, which can be assigned to the ζ phase, whereas the arrow in (c) indicates a reflection which could not be fitted using any reference from Table I. The visible reflections of the Cu and the η phase are indexed with the corresponding hkls. All unmarked reflections correspond to the ε phase.",
+   "material": "Cu",
+   "xrd_metadata": {
+    "scan_range_2theta": [
+     {
+      "value": "20-120",
+      "unit": "°",
+      "note": "",
+      "evidence_span": "1_input.cif: _pd_meas.2theta_range_min 20 (max 120)"
+     }
+    ],
+    "software": [
+     {
+      "value": "TOPAS",
+      "unit": "",
+      "note": "",
+      "evidence_span": "1_input.cif: _computing.structure_refinement TOPAS"
+     }
+    ],
+    "profile_function": [
+     {
+      "value": "modified Thompson-Cox-Hastings pseudo-Voigt (TOPAS implementation)",
+      "unit": "",
+      "note": "",
+      "evidence_span": "1_input.cif: _pd_proc_ls.profile_function modified Thompson-Cox-Hastings pseudo-Voigt (TOPAS implementation)"
+     }
+    ],
+    "radiation": [
+     {
+      "value": "Co Kα",
+      "unit": "",
+      "note": "",
+      "evidence_span": "1_input.cif: _diffrn_radiation_wavelength loop Co Kα"
+     }
+    ],
+    "space_group_number": [
+     {
+      "value": "225",
+      "unit": "",
+      "note": "Fm-3m",
+      "evidence_span": "1_input.cif: _space_group.IT_number 225"
+     }
+    ],
+    "reported_phases": [
+     {
+      "value": "Cu",
+      "unit": "",
+      "note": "",
+      "evidence_span": "1_input.cif: _pd_phase.name Cu ... 1_input.cif: _pd_phase.name \\e-Cu3Sn ... 1_input.cif: _pd_phase.name \\h-Cu6Sn5 ... 1_input.cif: _pd_phase.name \\z-Cu10Sn3"
+     },
+     {
+      "value": "ε-Cu3Sn",
+      "unit": "",
+      "note": "",
+      "evidence_span": "1_input.cif: _pd_phase.name Cu ... 1_input.cif: _pd_phase.name \\e-Cu3Sn ... 1_input.cif: _pd_phase.name \\h-Cu6Sn5 ... 1_input.cif: _pd_phase.name \\z-Cu10Sn3"
+     },
+     {
+      "value": "η-Cu6Sn5",
+      "unit": "",
+      "note": "",
+      "evidence_span": "1_input.cif: _pd_phase.name Cu ... 1_input.cif: _pd_phase.name \\e-Cu3Sn ... 1_input.cif: _pd_phase.name \\h-Cu6Sn5 ... 1_input.cif: _pd_phase.name \\z-Cu10Sn3"
+     },
+     {
+      "value": "ζ-Cu10Sn3",
+      "unit": "",
+      "note": "f-Cu10Sn3",
+      "evidence_span": "1_input.cif: _pd_phase.name Cu ... 1_input.cif: _pd_phase.name \\e-Cu3Sn ... 1_input.cif: _pd_phase.name \\h-Cu6Sn5 ... 1_input.cif: _pd_phase.name \\z-Cu10Sn3"
+     }
+    ],
+    "lattice_parameters": [
+     {
+      "value": {
+       "b": {
+        "value": "38.240",
+        "unit": "Å"
+       }
+      },
+      "unit": "",
+      "note": "",
+      "evidence_span": "1_input.cif: _cell.length_b 38.240"
+     }
+    ]
+   },
+   "plot_info": {
+    "legend_entries": []
+   }
+  },
+  {
+   "figure_number": 5,
+   "page": 9,
+   "caption": "Fig. 5. Powder X-ray diffraction data recorded using Co-Kα1 radiation from specimens with (a) pure Cu, (b) Cu-1at.%Ni and (c) Cu-3at.%Ni substrate material are indicated as black data points. The specimens were heat treated at 623 K for 18 h. The calculated intensity considering Cu, ε-Cu3Sn, η-Cu6Sn5 and ζ-Cu10Sn3 (Pawley fit) is shown in red. The difference curves between measurement and refinement are shown in blue at the bottom. The arrows indicate the reflections which could not be fitted using any reference from Table I and hence are fitted with single peak phases. The reflections belonging to the ζ phase are marked with the corresponding hkls.",
+   "material": "(a) pure Cu",
+   "xrd_metadata": {
+    "scan_range_2theta": [
+     {
+      "value": "20-120",
+      "unit": "°",
+      "note": "",
+      "evidence_span": "1_input.cif: _pd_meas.2theta_range_min 20 (max 120)"
+     }
+    ],
+    "software": [
+     {
+      "value": "TOPAS",
+      "unit": "",
+      "note": "",
+      "evidence_span": "1_input.cif: _computing.structure_refinement TOPAS"
+     }
+    ],
+    "profile_function": [
+     {
+      "value": "modified Thompson-Cox-Hastings pseudo-Voigt",
+      "unit": "",
+      "note": "",
+      "evidence_span": "1_input.cif: _pd_proc_ls.profile_function modified Thompson-Cox-Hastings pseudo-Voigt"
+     }
+    ],
+    "radiation": [
+     {
+      "value": "Co Kα",
+      "unit": "",
+      "note": "",
+      "evidence_span": "1_input.cif: _diffrn_radiation_wavelength loop Co Kα"
+     }
+    ],
+    "crystal_structure": [
+     {
+      "value": "hexagonal",
+      "unit": "",
+      "note": "",
+      "evidence_span": "1_input.cif: _space_group.crystal_system hexagonal"
+     }
+    ],
+    "space_group_number": [
+     {
+      "value": "225",
+      "unit": "",
+      "note": "Fm-3m",
+      "evidence_span": "1_input.cif: _space_group.IT_number 225"
+     }
+    ],
+    "reported_phases": [
+     {
+      "value": "Cu",
+      "unit": "",
+      "note": "",
+      "evidence_span": "1_input.cif: _pd_phase.name Cu ... 1_input.cif: _pd_phase.name f-Cu10Sn3 ... 1_input.cif: _pd_phase.name e-Cu3Sn ... 1_input.cif: _pd_phase.name g-Cu6Sn5 ... 1_input.cif: _pd_phase.name e-Cu3Sn (superstructure model)"
+     },
+     {
+      "value": "f-Cu10Sn3",
+      "unit": "",
+      "note": "",
+      "evidence_span": "1_input.cif: _pd_phase.name Cu ... 1_input.cif: _pd_phase.name f-Cu10Sn3 ... 1_input.cif: _pd_phase.name e-Cu3Sn ... 1_input.cif: _pd_phase.name g-Cu6Sn5 ... 1_input.cif: _pd_phase.name e-Cu3Sn (superstructure model)"
+     },
+     {
+      "value": "e-Cu3Sn",
+      "unit": "",
+      "note": "",
+      "evidence_span": "1_input.cif: _pd_phase.name Cu ... 1_input.cif: _pd_phase.name f-Cu10Sn3 ... 1_input.cif: _pd_phase.name e-Cu3Sn ... 1_input.cif: _pd_phase.name g-Cu6Sn5 ... 1_input.cif: _pd_phase.name e-Cu3Sn (superstructure model)"
+     },
+     {
+      "value": "g-Cu6Sn5",
+      "unit": "",
+      "note": "",
+      "evidence_span": "1_input.cif: _pd_phase.name Cu ... 1_input.cif: _pd_phase.name f-Cu10Sn3 ... 1_input.cif: _pd_phase.name e-Cu3Sn ... 1_input.cif: _pd_phase.name g-Cu6Sn5 ... 1_input.cif: _pd_phase.name e-Cu3Sn (superstructure model)"
+     },
+     {
+      "value": "e-Cu3Sn (superstructure model)",
+      "unit": "",
+      "note": "",
+      "evidence_span": "1_input.cif: _pd_phase.name Cu ... 1_input.cif: _pd_phase.name f-Cu10Sn3 ... 1_input.cif: _pd_phase.name e-Cu3Sn ... 1_input.cif: _pd_phase.name g-Cu6Sn5 ... 1_input.cif: _pd_phase.name e-Cu3Sn (superstructure model)"
+     }
+    ],
+    "lattice_parameters": [
+     {
+      "value": {
+       "a": {
+        "value": "4.190",
+        "unit": "Å"
+       },
+       "c": {
+        "value": "5.086",
+        "unit": "Å"
+       }
+      },
+      "unit": "",
+      "note": "g-Cu6Sn5",
+      "evidence_span": "1_input.cif: _cell.length_a 4.190, _cell.length_c 5.086 ... 1_input.cif: _cell.length_a 5.520, _cell.length_b 38.240, _cell.length_c 4.332"
+     },
+     {
+      "value": {
+       "a": {
+        "value": "5.520",
+        "unit": "Å"
+       },
+       "b": {
+        "value": "38.240",
+        "unit": "Å"
+       },
+       "c": {
+        "value": "4.332",
+        "unit": "Å"
+       }
+      },
+      "unit": "",
+      "note": "e-Cu3Sn (superstructure model)",
+      "evidence_span": "1_input.cif: _cell.length_a 4.190, _cell.length_c 5.086 ... 1_input.cif: _cell.length_a 5.520, _cell.length_b 38.240, _cell.length_c 4.332"
+     }
+    ]
+   },
+   "plot_info": {
+    "legend_entries": [
+     "black data points = measured PXRD",
+     "red = calculated intensity / Pawley fit",
+     "blue = difference curve"
+    ]
+   }
+  },
+  {
+   "figure_number": 6,
+   "page": 10,
+   "caption": "Fig. 6. X-ray diffraction data recorded using Cu radiation from a specimen with a Cu-3at.%Ni substrate are indicated as black data points and calculated intensity curve (Pawley refinement) in red. The specimen was heat treated at 623 K for 18 h. The calculated refinement curves, using ζ-Cu10Sn3 are shown in red. Using an Eulerian cradle, an additional tilting with χ = 0° (a), 15° (b), 30° (c) and 50° (d) was performed. The reflections were indexed with the corresponding hkl and the calculated φ angle under which it should occur for an ideal texture [Eq (1)]. The non-indexed reflections belong to Cu, ε-Cu3Sn and η-Cu6Sn5.",
+   "material": "specimen with a Cu-3at.%Ni substrate",
+   "xrd_metadata": {
+    "scan_range_2theta": [
+     {
+      "value": "20-120",
+      "unit": "°",
+      "note": "",
+      "evidence_span": "1_input.cif: _pd_meas.2theta_range_min 20 (max 120)"
+     }
+    ],
+    "software": [
+     {
+      "value": "TOPAS",
+      "unit": "",
+      "note": "",
+      "evidence_span": "1_input.cif: _computing.structure_refinement TOPAS"
+     }
+    ],
+    "profile_function": [
+     {
+      "value": "modifiedThompson-Cox-Hastingspseudo-Voigt",
+      "unit": "",
+      "note": "",
+      "evidence_span": "1_input.cif: _pd_proc_ls.profile_function modifiedThompson-Cox-Hastingspseudo-Voigt"
+     }
+    ],
+    "crystal_structure": [
+     {
+      "value": "hexagonal",
+      "unit": "",
+      "note": "",
+      "evidence_span": "1_input.cif: _space_group.crystal_system hexagonal"
+     }
+    ],
+    "space_group_number": [
+     {
+      "value": "225",
+      "unit": "",
+      "note": "Fm-3m",
+      "evidence_span": "1_input.cif: _space_group.IT_number 225"
+     }
+    ],
+    "reported_phases": [
+     {
+      "value": "f-(Cu,Ni)10Sn3",
+      "unit": "",
+      "note": "",
+      "evidence_span": "1_input.cif: _pd_phase.name f-(Cu,Ni)10Sn3 ... 1_input.cif: _pd_phase.name g-Cu6Sn5 ... 1_input.cif: _pd_phase.name e-Cu3Sn ... 1_input.cif: _pd_phase.name Cu ... 1_input.cif: _pd_phase.name (b-)Sn"
+     },
+     {
+      "value": "g-Cu6Sn5",
+      "unit": "",
+      "note": "",
+      "evidence_span": "1_input.cif: _pd_phase.name f-(Cu,Ni)10Sn3 ... 1_input.cif: _pd_phase.name g-Cu6Sn5 ... 1_input.cif: _pd_phase.name e-Cu3Sn ... 1_input.cif: _pd_phase.name Cu ... 1_input.cif: _pd_phase.name (b-)Sn"
+     },
+     {
+      "value": "e-Cu3Sn",
+      "unit": "",
+      "note": "",
+      "evidence_span": "1_input.cif: _pd_phase.name f-(Cu,Ni)10Sn3 ... 1_input.cif: _pd_phase.name g-Cu6Sn5 ... 1_input.cif: _pd_phase.name e-Cu3Sn ... 1_input.cif: _pd_phase.name Cu ... 1_input.cif: _pd_phase.name (b-)Sn"
+     },
+     {
+      "value": "Cu",
+      "unit": "",
+      "note": "",
+      "evidence_span": "1_input.cif: _pd_phase.name f-(Cu,Ni)10Sn3 ... 1_input.cif: _pd_phase.name g-Cu6Sn5 ... 1_input.cif: _pd_phase.name e-Cu3Sn ... 1_input.cif: _pd_phase.name Cu ... 1_input.cif: _pd_phase.name (b-)Sn"
+     },
+     {
+      "value": "(b-)Sn",
+      "unit": "",
+      "note": "",
+      "evidence_span": "1_input.cif: _pd_phase.name f-(Cu,Ni)10Sn3 ... 1_input.cif: _pd_phase.name g-Cu6Sn5 ... 1_input.cif: _pd_phase.name e-Cu3Sn ... 1_input.cif: _pd_phase.name Cu ... 1_input.cif: _pd_phase.name (b-)Sn"
+     }
+    ],
+    "lattice_parameters": [
+     {
+      "value": {
+       "a": {
+        "value": "5.831",
+        "unit": "Å"
+       },
+       "b": {
+        "value": "38.240",
+        "unit": "Å"
+       },
+       "c": {
+        "value": "3.182",
+        "unit": "Å"
+       }
+      },
+      "unit": "",
+      "note": "Cu",
+      "evidence_span": "1_input.cif: _cell.length_a 5.831, _cell.length_b 38.240, _cell.length_c 3.182"
+     }
+    ]
+   },
+   "plot_info": {
+    "legend_entries": [
+     "black data points (recorded data)",
+     "red (calculated intensity curve; Pawley refinement)"
+    ]
+   }
+  }
+ ],
+ "main_material": ""
+}
